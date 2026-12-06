@@ -1,5 +1,320 @@
 [
 {
+"w": "Sehr geehrte Damen und Herren,",
+"s": "Sehr geehrte Damen und Herren, ich schreibe Ihnen wegen meiner Bestellung.",
+"m": "Dear Sir or Madam,",
+"x": "Formal opening when you don't know a name. After the comma, the next line starts lowercase.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Sehr geehrte Frau …, / Sehr geehrter Herr …,",
+"s": "Sehr geehrte Frau Berger, leider funktioniert die Heizung immer noch nicht.",
+"m": "Dear Ms … / Dear Mr …",
+"x": "Formal: geehrte for Frau, geehrter for Herr. Use the surname only.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Liebe … , / Lieber … ,",
+"s": "Liebe Katrin, vielen Dank für deine Nachricht!",
+"m": "Dear … (informal)",
+"x": "Informal: Liebe for a woman, Lieber for a man. Use du/dich/dir/dein in the whole letter.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Hallo …,",
+"s": "Hallo Max, wie geht's dir?",
+"m": "Hi …,",
+"x": "Informal, also fine for friends and colleagues. Never in a formal letter.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Mit freundlichen Grüßen",
+"s": "Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, Braun",
+"m": "Kind regards / Yours sincerely",
+"x": "Standard formal closing. No comma after it, your name on the next line. Write ß.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Viele Grüße / Liebe Grüße",
+"s": "Bis bald und liebe Grüße, Braun",
+"m": "Best wishes / Love",
+"x": "Informal closings. Viele Grüße also works for semi-formal (e.g. a teacher you know).",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Bis bald!",
+"s": "Ich freue mich auf unser Treffen. Bis bald!",
+"m": "See you soon!",
+"x": "Informal only. Too casual for an official letter.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich schreibe Ihnen, weil …",
+"s": "Ich schreibe Ihnen, weil ich mich für Ihren Deutschkurs interessiere.",
+"m": "I'm writing to you because …",
+"x": "Schreiben + Dativ (Ihnen). After weil, the verb goes to the end.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich habe Ihre Anzeige in … gelesen.",
+"s": "Ich habe Ihre Anzeige in der Zeitung gelesen und interessiere mich sehr dafür.",
+"m": "I read your ad in …",
+"x": "Typical first line for an Anfrage (request for information).",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich interessiere mich für …",
+"s": "Ich interessiere mich für den Abendkurs „Deutsch für den Beruf“.",
+"m": "I'm interested in …",
+"x": "sich interessieren für + Akkusativ. Alternative: Ich bin an … (Dativ) interessiert.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Vielen Dank für deine/Ihre Nachricht.",
+"s": "Vielen Dank für deine Nachricht, ich habe mich sehr darüber gefreut.",
+"m": "Thanks for your message.",
+"x": "Good first line when you answer a letter or e-mail.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Leider muss ich mich über … beschweren.",
+"s": "Leider muss ich mich über Ihren Lieferservice beschweren.",
+"m": "Unfortunately I have to complain about …",
+"x": "sich beschweren über + Akkusativ. Polite but clear opening for a complaint.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich wende mich an Sie, weil …",
+"s": "Ich wende mich an Sie, weil meine Bestellung nicht angekommen ist.",
+"m": "I'm contacting you because …",
+"x": "sich wenden an + Akkusativ. Sounds formal and polished.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Erstens … Zweitens … Außerdem …",
+"s": "Erstens ist der Tisch beschädigt. Zweitens fehlen Schrauben. Außerdem war die Lieferung zu spät.",
+"m": "First … Second … Also …",
+"x": "Lists several problems clearly. The verb comes right after Erstens/Zweitens/Außerdem.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Deshalb …",
+"s": "Der Kurs ist abends, deshalb kann ich nach der Arbeit kommen.",
+"m": "That's why / so …",
+"x": "deshalb takes position 1, so the verb comes next: deshalb kann ich.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Trotzdem …",
+"s": "Ich habe zweimal angerufen. Trotzdem ist niemand gekommen.",
+"m": "Nevertheless / still …",
+"x": "Verb right after trotzdem.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Obwohl …, …",
+"s": "Obwohl ich zweimal angerufen habe, ist niemand gekommen.",
+"m": "Although …",
+"x": "Verb at the end of the obwohl clause, and the main clause starts with its verb.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Zum Schluss möchte ich noch fragen, …",
+"s": "Zum Schluss möchte ich noch fragen, ob es am Ende eine Prüfung gibt.",
+"m": "Finally, I'd also like to ask …",
+"x": "Nice way into your last Leitpunkt.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Könnten Sie mir bitte sagen, …?",
+"s": "Könnten Sie mir bitte sagen, wann der Kurs beginnt?",
+"m": "Could you please tell me …?",
+"x": "Indirect question: the verb goes to the end (wann der Kurs beginnt). Sounds polite and shows B1 grammar.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich möchte gern wissen, ob …",
+"s": "Ich möchte gern wissen, ob das Lehrbuch im Preis enthalten ist.",
+"m": "I'd like to know whether …",
+"x": "ob = whether (yes/no question). Verb at the end.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich hätte noch eine Frage: …",
+"s": "Ich hätte noch eine Frage: Gibt es auch Kurse am Wochenende?",
+"m": "I have one more question: …",
+"x": "Konjunktiv II hätte makes it polite.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich bitte Sie, … zu …",
+"s": "Ich bitte Sie, so schnell wie möglich einen Handwerker zu schicken.",
+"m": "I ask you to …",
+"x": "bitten + zu + Infinitiv at the end.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich erwarte, dass Sie …",
+"s": "Ich erwarte, dass Sie mir den richtigen Schreibtisch schicken.",
+"m": "I expect you to …",
+"x": "For complaints. dass sends the verb to the end.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich wäre Ihnen dankbar, wenn …",
+"s": "Ich wäre Ihnen dankbar, wenn Sie mir bald antworten könnten.",
+"m": "I would be grateful if …",
+"x": "Very polite, good for the last request in a formal letter.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Es tut mir leid, dass …",
+"s": "Es tut mir leid, dass ich morgen nicht zum Kurs kommen kann.",
+"m": "I'm sorry that …",
+"x": "A real apology. Leider alone is not an apology.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Entschuldigen Sie bitte, dass …",
+"s": "Entschuldigen Sie bitte, dass ich mich so spät melde.",
+"m": "Please excuse that …",
+"x": "Formal apology. Informal: Entschuldige bitte, dass …",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Leider kann ich … nicht …",
+"s": "Leider kann ich am Dienstag nicht kommen, weil ich krank bin.",
+"m": "Unfortunately I can't …",
+"x": "Give the reason right after with weil or denn.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Sie erreichen mich unter …",
+"s": "Sie erreichen mich unter 0176 1234567, am besten nach 17 Uhr.",
+"m": "You can reach me at …",
+"x": "Answers wie AND wann in one sentence: number + best time.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Am besten erreichen Sie mich …",
+"s": "Am besten erreichen Sie mich vormittags per E-Mail.",
+"m": "The best way to reach me is …",
+"x": "Time/way first, then the verb in position 2.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Bitte geben Sie mir Bescheid, …",
+"s": "Bitte geben Sie mir Bescheid, wann der Handwerker kommt.",
+"m": "Please let me know …",
+"x": "Bescheid geben = to let someone know. Informal: Gib mir Bescheid!",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich freue mich auf Ihre Antwort.",
+"s": "Vielen Dank im Voraus. Ich freue mich auf Ihre Antwort.",
+"m": "I look forward to your reply.",
+"x": "sich freuen auf + Akkusativ = look forward to (future). Informal: auf deine Antwort.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Vielen Dank im Voraus.",
+"s": "Vielen Dank im Voraus für Ihre Hilfe.",
+"m": "Thank you in advance.",
+"x": "Short, polite last line before the closing.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich hoffe auf eine schnelle Lösung.",
+"s": "Ich hoffe auf eine schnelle Lösung. Mit freundlichen Grüßen, Braun",
+"m": "I hope for a quick solution.",
+"x": "Good last line for a complaint.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Ich würde mich freuen, wenn …",
+"s": "Ich würde mich freuen, wenn du mich besuchen kommst.",
+"m": "I'd be happy if …",
+"x": "Works formal and informal. wenn sends the verb to the end.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
+"w": "Melde dich, wenn …",
+"s": "Melde dich, wenn du Hilfe brauchst!",
+"m": "Get in touch if …",
+"x": "Informal closing line for friends.",
+"th": "schreiben",
+"deck": "Redemittel Brief",
+"lv": "B1"
+},
+{
 "w": "die Verwandtschaft",
 "s": "Die ganze Verwandtschaft kommt zur Hochzeit.",
 "m": "relatives (as a group)",

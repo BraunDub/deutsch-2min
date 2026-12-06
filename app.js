@@ -36,7 +36,7 @@ const lvBadge = lv => lv ? `<span class="lv ${LV_RANK[lv] <= 3 ? 'lv-ok' : 'lv-u
 const b1Focus = () => S.settings.focus !== 'all';
 /* order for new cards: in B1 focus, exam-level words first; the curated weekly words before the long
    B1-Wortliste deck; the current week's words first */
-const freshRank = x => (b1Focus() && !isExam(x) ? 100 : 0) + (x.deck === 'B1-Wortliste' ? 10 : 0) - (x.wk === S.settings.week ? 1 : 0);
+const freshRank = x => (b1Focus() && !isExam(x) ? 100 : 0) + (x.deck === 'B1-Wortliste' ? 10 : 0) - (x.wk === S.settings.week ? 1 : 0) - (x.deck === 'Redemittel Brief' ? 5 : 0); // letter phrases first until the telc exam
 const freshOrder = (a, b) => freshRank(a) - freshRank(b);
 const daysUntil = d => d ? Math.ceil((new Date(d + 'T09:00') - Date.now()) / DAY) : null;
 
