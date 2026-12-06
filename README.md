@@ -1,6 +1,6 @@
 # Deutsch in 2 Minuten
 
-A tiny, offline-first web app (PWA) for 2-minute German practice sessions, aimed at Goethe B1 → C1 and the *Leben in Deutschland* / Einbürgerungstest.
+A tiny, offline-first web app (PWA) for 2-minute German practice sessions, aimed at the telc Deutsch B1 exam (16.01.2027) → C1 and the *Leben in Deutschland* / Einbürgerungstest.
 
 ## What's inside
 - **2-Minuten-Mix**: one tap gives a balanced round (flashcards, one decode card, one civics question, one exam-style task).
@@ -10,8 +10,8 @@ A tiny, offline-first web app (PWA) for 2-minute German practice sessions, aimed
 - **Quizlet import**: paste a Quizlet export (tab between term and definition, one card per line). `Wort – Satz` on the front and `Bedeutung / Wortbildung` on the back are split automatically.
 - **Entschlüsseln**: guess a word's meaning from its parts.
 - **Leben in Deutschland**: 14 short lessons, each with its own numbered question set (417 official BAMF questions, general + your Bundesland; image questions left out for now). Rounds of 5 continue where you stopped, missed questions come back first, and the 2-Minuten-Mix picks up from the same spot.
-- **B1-Prüfung**: overview of the four Goethe B1 modules (format, timing, 60 % pass mark) with practice in exam format, including **Hören (Prüfung)** (Teil 1–4: text hidden, played once or twice like in the exam) and an optional countdown to the exam dates.
-- **Lesen, Hören (dictation), Schreiben, Sprechen** micro-tasks shaped like Goethe B1.
+- **telc B1** (exam page): the telc Deutsch B1 format (Leseverstehen 1–3, Sprachbausteine 1–2, Hörverstehen 1–3, one letter with 4 Leitpunkte, Mündlich 1–3; 60 % of 225 written and 60 % of 75 oral points) with practice in that format from `data/telc.json` (two full sets of original texts, 4 letters with model answers, speaking cards). Probetests: full written part, Lesen + Sprachbausteine, Hören, Brief, Sprechen. The older Goethe-format tasks (`mod: "Lesen 1"` etc. and `hb1`) stay in the data but are filtered out at boot while the telc exam is the goal.
+- **Lesen, Hören (dictation), Schreiben, Sprechen** micro-tasks; the daily mix includes one short telc part.
 - **Levels**: every built-in word, decode card, grammar topic and workbook unit has a CEFR level (`lv`). Words in the official Goethe A1/A2/B1 word lists also have `gl: 1`; the rest were estimated. By default (Einstellungen → Fokus: B1-Prüfung) new words up to B1 come first; B2/C1 words stay in the app and are marked as beyond B1.
 - **B1-Wortliste** deck (`data/base/b1_wortliste.json`): about 1,390 headwords from the Goethe-Zertifikat B1 word list that the curated decks don't cover, with English meanings and example sentences written for this app.
 

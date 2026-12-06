@@ -4,9 +4,9 @@
 const $app = document.getElementById('app');
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60, 120]; // days per SRS box
-const SKILLS = ['wb', 'lesen', 'hoeren', 'hb1', 'schreiben', 'sprechen', 'party'];
+const SKILLS = ['wb', 'lesen', 'hoeren', 'telc', 'schreiben', 'sprechen', 'party']; // hb1 (Goethe-format Hören) is out while the telc exam is the goal
 const STATES = { '': 'Noch nicht gewählt', BW: 'Baden-Württemberg', BY: 'Bayern', BE: 'Berlin', BB: 'Brandenburg', HB: 'Bremen', HH: 'Hamburg', HE: 'Hessen', MV: 'Mecklenburg-Vorpommern', NI: 'Niedersachsen', NW: 'Nordrhein-Westfalen', RP: 'Rheinland-Pfalz', SL: 'Saarland', SN: 'Sachsen', ST: 'Sachsen-Anhalt', SH: 'Schleswig-Holstein', TH: 'Thüringen' };
-const TYPE_LABEL = { vocab: 'Wortschatz', decode: 'Entschlüsseln', lid: 'Leben in Deutschland', lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', party: 'Party-Hören', wb: 'Arbeitsheft', hb1: 'Hören (Prüfung)' };
+const TYPE_LABEL = { vocab: 'Wortschatz', decode: 'Entschlüsseln', lid: 'Leben in Deutschland', lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', party: 'Party-Hören', wb: 'Arbeitsheft', hb1: 'Hören (Prüfung)', telc: 'telc B1' };
 
 let DATA = null;
 let S = load();
@@ -198,6 +198,7 @@ function buildMix() {
 }
 function skillItem(kind) {
   if (kind === 'wb') return wbItem();
+  if (kind === 'telc') return telcPart(pickRandom(TELC_QUICK));
   const list = DATA.tasks[kind];
   const { i, item } = leastSeen(kind, list);
   return { t: kind, c: item, i };
@@ -270,7 +271,7 @@ function home() {
       ${tile('vocab', '10 Wörter', `${dueV} zum Wiederholen · ${newV} neu${b1Focus() ? ' · B1-Fokus' : ''}`)}
       ${tile('review', 'Wiederholen', `${reviewPool().length} Wörter der letzten 2 Wochen`)}
       <button class="tile" data-go="tests"><b>📝 Probetests</b><span>B1 & Einbürgerungstest mit Ergebnis</span></button>
-      <button class="tile" data-go="exam"><b>🎯 B1-Prüfung</b><span>Lesen, Hören, Schreiben, Sprechen im Prüfungsformat</span></button>
+      <button class="tile" data-go="exam"><b>🎯 telc B1</b><span>Lesen, Sprachbausteine, Hören, Brief, Sprechen im Prüfungsformat</span></button>
       <button class="tile" data-go="lid"><b>Leben in Deutschland</b><span>Lektionen + Fragen · ${lidDone}/${lidAll.length} beantwortet</span></button>
       <button class="tile" data-go="grammar"><b>Grammatik-Training</b><span>Ein Thema, so lange du willst</span></button>
     </div>
@@ -289,8 +290,9 @@ const tile = (k, title, sub) => `<button class="tile" data-start="${k}"><b>${esc
 
 function startSession(kind) {
   if (kind.startsWith('test:')) return startTest(kind.slice(5));
+  if (kind.startsWith('telc:')) return startQueue(kind, telcModule(kind.slice(5)), {});
   const q = kind === 'mix' ? buildMix() : buildSection(kind);
-  if (kind === 'mix') q.filter(x => SKILLS.includes(x.t)).forEach(x => { if (x.i !== undefined) markSeen(x.t, x.i); (S.seen._skills ||= {})[x.t] = (S.seen._skills[x.t] || 0) + 1; save(); });
+  if (kind === 'mix') q.filter(x => SKILLS.includes(x.t)).forEach(x => { if (x.i !== undefined && x.t !== 'telc') markSeen(x.t, x.i); (S.seen._skills ||= {})[x.t] = (S.seen._skills[x.t] || 0) + 1; save(); });
   if (!q.length) { toast(kind === 'review' ? 'Noch keine gelernten Wörter. Mach zuerst eine 10-Wörter-Runde!' : 'Gerade nichts fällig. Komm später wieder!'); return; }
   startQueue(kind, q, kind === 'review' ? { practice: true } : {});
 }
@@ -345,7 +347,7 @@ function renderItem() {
   stopSpeech();
   slipInLater();
   const it = session.q[session.pos];
-  ({ vocab: (c) => vVocab(c, it.lt), decode: vDecode, lid: vLid, lesen: vLesen, hoeren: vHoeren, schreiben: vSchreiben, sprechen: vSprechen, party: vParty, wb: vWb, hb1: vHb1, tq: vTq })[it.t](it.c);
+  ({ vocab: (c) => vVocab(c, it.lt), decode: vDecode, lid: vLid, lesen: vLesen, hoeren: vHoeren, schreiben: vSchreiben, sprechen: vSprechen, party: vParty, wb: vWb, hb1: vHb1, tq: vTq, telc: vTelc })[it.t](it.c);
   window.scrollTo(0, 0);
 }
 
@@ -504,20 +506,20 @@ function vHoeren(item) {
 /* --- Schreiben --- */
 function vSchreiben(c) {
   $app.innerHTML = frame(`<div class="body">
-    <p class="big" style="font-size:20px">${esc(c.p)}</p>
+    <p class="big" style="font-size:19px;white-space:pre-line">${esc(c.p)}</p>
     <textarea id="ans" style="margin-top:14px" placeholder="Auf Deutsch schreiben …" autocapitalize="sentences" spellcheck="false"></textarea>
     ${checklist(c)}
     <div id="fb"></div>
     <button class="btn primary actions" id="chk">Musterlösung zeigen</button></div>`, 'Schreiben');
   document.getElementById('chk').onclick = function () {
-    document.getElementById('fb').innerHTML = `<div class="morph"><b>Muster:</b> ${esc(c.m)}</div>
+    document.getElementById('fb').innerHTML = `<div class="morph" style="white-space:pre-line"><b>Muster:</b> ${esc(c.m)}</div>
       <p class="feedback">💡 ${esc(c.tip)}</p>
       <p class="muted small">Vergleiche: Stimmen Verbposition, Fall und Endungen?</p>
       ${askBtn}
       <div class="rate" style="grid-template-columns:1fr 1fr">
         <button class="btn again" data-ok="0">Noch unsicher</button>
         <button class="btn easy" data-ok="1">Hab ich gut gemacht</button></div>`;
-    document.getElementById('askc').onclick = () => askClaude(c.p, document.getElementById('ans').value, c.m);
+    document.getElementById('askc').onclick = () => askClaude(c.p, document.getElementById('ans').value, c.m, c.mod === 'telc Brief' ? 'telc' : undefined);
     this.remove();
     document.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => next(b.dataset.ok === '1'));
   };
@@ -526,7 +528,7 @@ function vSchreiben(c) {
 /* Feedback on free writing: copy a ready prompt and open Claude with it. */
 function askClaude(task, text, model, kind) {
   if (!text || !text.trim()) return toast(kind === 'speak' ? 'Nimm zuerst etwas auf' : 'Schreib zuerst etwas');
-  const prompt = `Ich lerne Deutsch (Niveau B1, Ziel C1). Bitte korrigiere meinen ${kind === 'speak' ? 'gesprochenen Text (automatisch transkribiert, Satzzeichen ignorieren)' : 'Text'} wie ein freundlicher Lehrer.\n\nAufgabe: ${task}\n\nMein Text: ${text.trim()}\n\nBitte: 1) korrigierte Version, 2) jeden Fehler kurz auf Englisch erklären (warum), 3) eine natürlichere Formulierung, wie Muttersprachler es sagen würden, 4) eine Note von 1 bis 5 für Grammatik und Natürlichkeit. ${model ? `Zum Vergleich, eine Musterlösung: ${model}` : ''}`;
+  const prompt = kind === 'telc' ? `Bitte bewerte meinen Brief wie ein Prüfer bei telc Deutsch B1 (Schriftlicher Ausdruck, max. 45 Punkte): Aufgabenbewältigung (A=15, B=9, C=3), Kommunikative Gestaltung, Wortschatz und Strukturelle Richtigkeit (je A=10, B=6, C=2). Prüfe, ob alle vier Leitpunkte behandelt sind und Anrede und Gruß passen. Dann: die wichtigsten Fehler mit Erklärung auf Englisch und eine verbesserte Version.\n\nAufgabe: ${task}\n\nMein Brief: ${text.trim()}` : `Ich lerne Deutsch (Niveau B1, Ziel C1). Bitte korrigiere meinen ${kind === 'speak' ? 'gesprochenen Text (automatisch transkribiert, Satzzeichen ignorieren)' : 'Text'} wie ein freundlicher Lehrer.\n\nAufgabe: ${task}\n\nMein Text: ${text.trim()}\n\nBitte: 1) korrigierte Version, 2) jeden Fehler kurz auf Englisch erklären (warum), 3) eine natürlichere Formulierung, wie Muttersprachler es sagen würden, 4) eine Note von 1 bis 5 für Grammatik und Natürlichkeit. ${model ? `Zum Vergleich, eine Musterlösung: ${model}` : ''}`;
   const url = 'https://claude.ai/new?q=' + encodeURIComponent(prompt);
   if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(() => {});
   window.open(url, '_blank');
@@ -536,7 +538,7 @@ const askBtn = '<button class="btn ghost" id="askc" style="margin-top:10px">✨ 
 /* --- Sprechen --- */
 function vSprechen(c) {
   $app.innerHTML = frame(`<div class="body">
-    <p class="big" style="font-size:21px">${esc(c.p)}</p>
+    <p class="big" style="font-size:20px;white-space:pre-line">${esc(c.p)}</p>
     <button class="speak" id="say">🔊 Frage anhören</button>
     ${Recog ? `<button class="mic" id="mic" aria-label="Aufnehmen">🎤</button><p class="muted small" style="text-align:center" id="hint">Tippen und laut antworten</p>`
       : `<p class="muted small" style="margin-top:16px">Sag deine Antwort laut (ca. 20 Sekunden), dann vergleiche mit dem Muster.</p>`}
@@ -787,12 +789,13 @@ function progressView() {
 
 /* --- Probetests: exam-like tests with a score at the end --- */
 const TESTS = [
+  { id: 'tw', t: 'telc B1 schriftlich (ohne Brief)', sub: 'Leseverstehen 1–3, Sprachbausteine 1–2, Hörverstehen 1–3: 60 Aufgaben, 180 Punkte, ca. 2 Std. Ziel: 60 %', pass: m => Math.ceil(m * 0.6) },
+  { id: 'tl', t: 'telc Lesen + Sprachbausteine', sub: '5 Teile, 40 Aufgaben, 105 Punkte, 90 Min. Ziel: 60 %', pass: m => Math.ceil(m * 0.6) },
+  { id: 'th', t: 'telc Hörverstehen', sub: '3 Teile, 20 Aufgaben, 75 Punkte, ca. 30 Min. Ziel: 60 %', pass: m => Math.ceil(m * 0.6) },
+  { id: 'tb', t: 'telc Brief', sub: 'Ein Brief, 4 Leitpunkte, 30 Min., 45 Punkte. Mit Muster und Claude-Bewertung' },
+  { id: 'ts', t: 'telc Sprechen', sub: 'Teil 1–3 laut üben, mit Muster' },
   { id: 'lid', t: 'Einbürgerungstest', sub: '33 Fragen wie im echten Test (30 allgemein + 3 Bundesland), 60 Min., bestanden ab 17 richtig', pass: m => Math.ceil(m * 17 / 33) },
-  { id: 'lesen', t: 'B1 Lesen', sub: 'Teil 1–5, je ein Text. Bestanden ab 60 %', pass: m => Math.ceil(m * 0.6) },
-  { id: 'hoeren', t: 'B1 Hören', sub: 'Teil 1–4, Text nur hören. Bestanden ab 60 %', pass: m => Math.ceil(m * 0.6) },
-  { id: 'wg', t: 'Wortschatz & Grammatik B1', sub: '20 Fragen: 10 Wörter, 10 Grammatik', pass: m => Math.ceil(m * 0.6) },
-  { id: 'schreiben', t: 'B1 Schreiben', sub: 'Teil 1–3 hintereinander (60 Min.), mit Musterlösung und Claude-Feedback' },
-  { id: 'sprechen', t: 'B1 Sprechen', sub: 'Teil 1–3 laut üben, mit Muster' }
+  { id: 'wg', t: 'Wortschatz & Grammatik B1', sub: '20 Fragen: 10 Wörter, 10 Grammatik', pass: m => Math.ceil(m * 0.6) }
 ];
 /* least-seen task of one exam part, so tests rotate through all texts */
 function byMod(kind, mod) {
@@ -809,7 +812,12 @@ function startTest(id) {
   if (id === 'lid') {
     const all = DATA.lid.map(x => ({ ...x, k: 'l:' + x.id }));
     q = [...shuffle(all.filter(x => !x.s)).slice(0, 30), ...shuffle(all.filter(x => x.s === S.settings.state)).slice(0, 3)].map(c => ({ t: 'lid', c }));
-  } else if (id === 'lesen' || id === 'schreiben' || id === 'sprechen') {
+  } else if (id === 'tw') q = [...telcModule('lesen'), ...telcModule('sb'), ...telcModule('hoeren')];
+  else if (id === 'tl') q = [...telcModule('lesen'), ...telcModule('sb')];
+  else if (id === 'th') q = telcModule('hoeren');
+  else if (id === 'tb') { const x = byMod('schreiben', 'telc Brief'); if (x) q = [{ t: 'schreiben', c: x.c, i: x.i }]; }
+  else if (id === 'ts') q = ['telc Sprechen 1', 'telc Sprechen 2', 'telc Sprechen 3'].map(m => byMod('sprechen', m)).filter(Boolean).map(x => ({ t: 'sprechen', c: x.c, i: x.i }));
+  else if (id === 'lesen' || id === 'schreiben' || id === 'sprechen') {
     const n = { lesen: 5, schreiben: 3, sprechen: 3 }[id], name = { lesen: 'Lesen', schreiben: 'Schreiben', sprechen: 'Sprechen' }[id];
     for (let p = 1; p <= n; p++) { const x = byMod(id, `${name} ${p}`); if (x) q.push({ t: id, c: x.c, i: x.i }); }
   } else if (id === 'hoeren') {
@@ -851,7 +859,7 @@ function testsView() {
   const last = id => { const h = hist.find(x => x.id === id); return h ? ` · zuletzt ${h.p}/${h.m} (${Math.round(h.p / h.m * 100)} %)` : ''; };
   $app.innerHTML = `
     <div class="top"><button class="iconbtn" data-go="home" aria-label="Zurück">←</button><h1 style="flex:1">Probetests</h1></div>
-    <p class="small muted" style="margin:10px 0">Jeder Test wird neu gemischt. Am Ende siehst du Punkte, ob du bestanden hättest und welche Fragen falsch waren.</p>
+    <p class="small muted" style="margin:10px 0">Deine Prüfung: telc Deutsch B1. Schriftlich brauchst du 60 % von 225 Punkten (Lesen, Sprachbausteine, Hören und Brief zusammen), mündlich 60 % von 75. Jeder Test wird neu gemischt. Am Ende siehst du Punkte, ob du bestanden hättest und welche Fragen falsch waren.</p>
     <div class="stack">${TESTS.map(t => `<button class="tile" data-start="test:${t.id}" style="width:100%;min-height:0"><b>${t.t}</b><span>${t.sub}${last(t.id)}</span></button>`).join('')}</div>
     ${hist.length ? `<h2>Deine Ergebnisse</h2>${hist.slice(0, 12).map(h => { const T = TESTS.find(t => t.id === h.id); const ok = T && T.pass && h.p >= T.pass(h.m); return `<div class="statline"><span>${new Date(h.d).toLocaleDateString('de-DE')} · ${T ? T.t : h.id}</span><span style="color:${ok ? 'var(--good)' : 'var(--bad)'}">${h.p}/${h.m}</span></div>`; }).join('')}` : ''}`;
 }
@@ -864,33 +872,101 @@ function countdownRow() {
   return `<div class="row" style="margin:-6px 0 14px;flex:none" data-go="settings">${pill('🎯 B1', b)}${pill('🇩🇪 LiD', l)}</div>`;
 }
 
-/* --- B1-Prüfung: the four modules with exam-format practice --- */
+/* --- B1-Prüfung: telc Deutsch B1, the exam Braun is booked for --- */
 const EXAM = [
-  { k: 'lesen', t: 'Lesen', time: '65 Min.', parts: ['Teil 1: Blog oder E-Mail, richtig/falsch', 'Teil 2: zwei Zeitungsartikel, a/b/c', 'Teil 3: Situationen und Anzeigen zuordnen', 'Teil 4: Meinungen in einem Forum, ja/nein (dafür oder dagegen?)', 'Teil 5: Hausordnung oder Regeln, a/b/c'] },
-  { k: 'hb1', t: 'Hören', time: '40 Min.', parts: ['Teil 1: fünf kurze Texte (Ansagen, Mailbox), richtig/falsch + a/b/c, zweimal', 'Teil 2: ein Vortrag oder eine Führung, a/b/c, einmal', 'Teil 3: ein Gespräch, richtig/falsch, einmal', 'Teil 4: eine Radiodiskussion: Wer sagt was? Zweimal'] },
-  { k: 'schreiben', t: 'Schreiben', time: '60 Min.', parts: ['Teil 1: E-Mail an einen Freund, ca. 80 Wörter, drei Punkte', 'Teil 2: Meinung in einem Forum, ca. 80 Wörter', 'Teil 3: höfliche E-Mail (z. B. Termin absagen), ca. 40 Wörter'] },
-  { k: 'sprechen', t: 'Sprechen', time: '15 Min. (zu zweit)', parts: ['Teil 1: gemeinsam etwas planen', 'Teil 2: ein Thema präsentieren (5 Folien)', 'Teil 3: auf die Präsentation reagieren und eine Frage stellen'] }
+  { k: 'telc:lesen', t: 'Leseverstehen', time: '90 Min. (mit Sprachbausteinen) · 75 Punkte', parts: ['Teil 1: 5 kurze Texte, 10 Überschriften zuordnen', 'Teil 2: ein längerer Zeitungstext, 5 × a/b/c', 'Teil 3: 10 Situationen, 12 Anzeigen zuordnen (x = keine passt)'] },
+  { k: 'telc:sb', t: 'Sprachbausteine', time: '30 Punkte', parts: ['Teil 1: Brief mit 10 Lücken, je a/b/c', 'Teil 2: Text mit 10 Lücken, 15 Wörter zur Auswahl'] },
+  { k: 'telc:hoeren', t: 'Hörverstehen', time: 'ca. 30 Min. · 75 Punkte', parts: ['Teil 1: 5 kurze Aussagen, richtig/falsch, nur einmal hören', 'Teil 2: ein Interview, 10 × richtig/falsch, zweimal', 'Teil 3: 5 Ansagen und Nachrichten, richtig/falsch, zweimal'] },
+  { k: 'test:tb', t: 'Schriftlicher Ausdruck', time: '30 Min. · 45 Punkte', parts: ['Ein Brief oder eine E-Mail mit 4 Leitpunkten, mindestens ca. 100 Wörter', 'Punkte: Leitpunkte 15, Aufbau 10, Wortschatz 10, Grammatik 10'] },
+  { k: 'test:ts', t: 'Mündliche Prüfung', time: 'ca. 15 Min. zu zweit + 20 Min. Vorbereitung · 75 Punkte', parts: ['Teil 1: Kontaktaufnahme (sich kennenlernen)', 'Teil 2: Gespräch über ein Thema (kurzer Text, Meinung, Erfahrung)', 'Teil 3: gemeinsam etwas planen'] }
 ];
 function examView() {
   stopSpeech();
   const d = daysUntil(S.settings.b1Date);
   const words = vocabPool().filter(isExam); const sure = words.filter(x => (srsGet(x.k) || {}).b >= 3).length;
   $app.innerHTML = `
-    <div class="top"><button class="iconbtn" data-go="home" aria-label="Zurück">←</button><h1 style="flex:1">B1-Prüfung</h1></div>
-    <p class="small muted" style="margin:10px 0">Goethe-Zertifikat B1: vier Module, jedes zählt einzeln. Bestanden ab <b>60 %</b> pro Modul (60 von 100 Punkten). ${d !== null && d >= 0 ? `Deine Prüfung: in <b>${d} Tagen</b>.` : '<button class="pill" data-go="settings" style="background:none">📅 Datum eintragen</button>'}</p>
+    <div class="top"><button class="iconbtn" data-go="home" aria-label="Zurück">←</button><h1 style="flex:1">telc Deutsch B1</h1></div>
+    <p class="small muted" style="margin:10px 0">Schriftlich (Lesen, Sprachbausteine, Hören, Brief) zählt zusammen: bestanden ab <b>135 von 225</b> Punkten (60 %). Mündlich extra: ab <b>45 von 75</b>. ${d !== null && d >= 0 ? `Deine Prüfung: in <b>${d} Tagen</b>.` : '<button class="pill" data-go="settings" style="background:none">📅 Datum eintragen</button>'}</p>
     <div class="stack">${EXAM.map(m => `<div class="tile" style="min-height:0">
       <b>${m.t} <span class="muted small">· ${m.time}</span></b>
       ${m.parts.map(p => `<span>${esc(p)}</span>`).join('')}
       <button class="btn" data-start="${m.k}" style="margin-top:10px;padding:12px">${m.t} üben</button></div>`).join('')}</div>
     <button class="btn primary" data-go="tests" style="margin-top:12px">📝 Probetests mit Ergebnis</button>
     <h2>Was du dafür brauchst</h2>
-    <div class="statline"><span>B1-Wörter (Goethe-Wortliste + Kurs)</span><span>${sure} von ${words.length} sicher</span></div>
+    <div class="statline"><span>B1-Wörter (Wortliste + Kurs)</span><span>${sure} von ${words.length} sicher</span></div>
     ${bar([[sure, 'var(--good)']], words.length)}
     <div class="row" style="margin-top:10px"><button class="btn" data-start="vocab">10 Wörter</button><button class="btn" data-go="grammar">Grammatik</button></div>
-    <p class="small muted" style="margin-top:14px">Tipp: Schreiben und Sprechen bekommen die meisten Punkte für Struktur und Redemittel. Lerne die Redemittel-Karten und nutze „Mit Claude prüfen“ für Feedback.</p>`;
+    <p class="small muted" style="margin-top:14px">Tipp: Lesen und Hören bringen 150 der 225 schriftlichen Punkte. Wenn du dort sicher bist, gleicht das einen schwächeren Brief aus. Für den Brief gilt: alle vier Leitpunkte, feste Anrede und Gruß.</p>`;
 }
 
-/* --- Hören im Prüfungsformat: text hidden, questions after listening --- */
+/* --- telc Deutsch B1: exam-format parts (data/telc.json) --- */
+const TELC_MODS = {
+  lesen: { t: 'Leseverstehen', ks: ['lesen1', 'lesen2', 'lesen3'], time: '90 Min. mit Sprachbausteinen', pts: 75 },
+  sb: { t: 'Sprachbausteine', ks: ['sb1', 'sb2'], time: 'in den 90 Min. Lesen', pts: 30 },
+  hoeren: { t: 'Hörverstehen', ks: ['hoeren1', 'hoeren2', 'hoeren3'], time: 'ca. 30 Min.', pts: 75 }
+};
+const TELC_QUICK = ['lesen2', 'sb1', 'hoeren1', 'hoeren3']; // short enough for the daily mix
+function telcPart(k) {
+  const list = DATA.telc.parts.map((c, i) => ({ c, i })).filter(x => x.c.k === k);
+  if (!list.length) return null;
+  const seen = S.seen.telc || {};
+  const min = Math.min(...list.map(x => seen[x.i] || 0));
+  const x = pickRandom(list.filter(x => (seen[x.i] || 0) === min));
+  markSeen('telc', x.i);
+  return { t: 'telc', c: x.c, i: x.i };
+}
+function telcModule(m) { return TELC_MODS[m].ks.map(telcPart).filter(Boolean); }
+const nl2p = s => String(s).split('\n').map(l => `<p style="margin:4px 0">${l}</p>`).join(''); // trusted app text, may hold <b>
+function vTelc(c) {
+  const plays = {};
+  const items = c.clips ? c.clips.flatMap(cl => cl.items) : c.items;
+  let n = c.n0 - 1;
+  const itemHtml = it => {
+    const no = ++n, id = 'ti' + no;
+    const ctl = it.o
+      ? `<div class="tchoices">${it.o.map((o, k) => `<label class="opt" style="margin-top:6px;display:flex;gap:8px;align-items:flex-start"><input type="radio" name="${id}" value="${k}" style="width:auto;margin-top:4px"><span>${it.o.length > 2 ? 'abc'[k] + ') ' : ''}${esc(o)}</span></label>`).join('')}</div>`
+      : `<select name="${id}" style="margin-top:6px"><option value="">–</option>${c.opts.map((o, k) => `<option value="${k}">${esc(o)}</option>`).join('')}</select>`;
+    return `<div class="titem" data-n="${no}" style="margin-top:14px"><b>${no}.</b> ${esc(it.q)}${ctl}<div class="tfb small"></div></div>`;
+  };
+  const body = c.clips
+    ? c.clips.map((cl, ci) => `<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:10px">
+        <div class="row"><button class="btn" data-play="${ci}">🔊 ${c.clips.length > 1 ? 'Text ' + (ci + 1) : 'Abspielen'} <span class="muted small" id="pc${ci}">(0/${c.plays})</span></button></div>
+        ${cl.items.map(itemHtml).join('')}
+        <details class="ttr" style="display:none;background:var(--card2)"><summary class="small">Transkript</summary>${cl.lines.map(l => `<p class="small"><b>${esc(l.sp)}:</b> ${esc(l.t)}</p>`).join('')}</details></div>`).join('')
+    : `${c.text ? `<div style="font-size:16px;background:var(--card2);padding:12px 14px;border-radius:14px;margin-top:10px">${nl2p(c.text)}</div>` : ''}
+       ${c.opts && !c.text ? `<div style="font-size:15px;background:var(--card2);padding:12px 14px;border-radius:14px;margin-top:10px">${c.opts.map(o => `<p style="margin:3px 0">${esc(o)}</p>`).join('')}</div>` : ''}
+       ${c.opts && c.text && c.k === 'sb2' ? `<p class="small muted" style="margin-top:10px">${c.opts.map(esc).join(' · ')}</p>` : ''}
+       ${items.map(itemHtml).join('')}`;
+  $app.innerHTML = frame(`<div class="body" style="justify-content:flex-start">
+    <p class="small muted">${esc(c.intro)} ${c.plays ? `In der Prüfung hörst du jeden Text <b>${c.plays === 1 ? 'nur einmal' : 'zweimal'}</b>.` : ''}</p>
+    ${body}<div id="fb"></div>
+    <button class="btn primary actions" id="chk">Auswerten</button></div>`, `telc B1 · ${c.mod} · ${items.length * c.w} Punkte`);
+  document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => {
+    const ci = +b.dataset.play; plays[ci] = (plays[ci] || 0) + 1;
+    document.getElementById('pc' + ci).textContent = `(${plays[ci]}/${c.plays})`;
+    playLines(c.clips[ci].lines, 1.0);
+  });
+  document.getElementById('chk').onclick = function () {
+    stopSpeech();
+    let ok = 0;
+    document.querySelectorAll('.titem').forEach((el, j) => {
+      const it = items[j], v = (el.querySelector('input:checked') || el.querySelector('select') || {}).value;
+      const right = v !== undefined && v !== '' && +v === it.a; if (right) ok++;
+      const ans = it.o ? (it.o.length > 2 ? 'abc'[it.a] + ') ' : '') + it.o[it.a] : c.opts[it.a];
+      el.querySelector('.tfb').innerHTML = right ? '<span style="color:var(--good)">✓ richtig</span>' : `<span style="color:var(--bad)">✗ Lösung: ${esc(ans)}</span>`;
+      if (session.test && !right) session.missed.push(`${c.mod}, Nr. ${el.dataset.n}: ${it.q.length > 90 ? it.q.slice(0, 90) + ' …' : it.q} → ${ans}`);
+      el.querySelectorAll('input,select').forEach(x => x.disabled = true);
+    });
+    session.max += items.length * c.w; session.pts += ok * c.w;
+    document.querySelectorAll('.ttr').forEach(d => d.style.display = '');
+    document.getElementById('fb').innerHTML = `<div class="feedback"><b>${ok} von ${items.length} richtig</b> · ${String(ok * c.w).replace('.', ',')} von ${items.length * c.w} Punkten${ok / items.length >= 0.6 ? ' ✅' : ' (Ziel: 60 %)'}</div>
+      <button class="btn primary actions" id="nx">Weiter</button>`;
+    this.remove();
+    document.getElementById('nx').onclick = () => next(ok / items.length >= 0.6);
+  };
+}
+
+/* --- Hören im Prüfungsformat (Goethe format, kept for later): text hidden, questions after listening --- */
 function vHb1(c) {
   let qi = 0, score = 0, plays = 0;
   const max = c.mod === 'Hören 2' || c.mod === 'Hören 3' ? 1 : 2;
@@ -992,7 +1068,7 @@ function settingsView() {
         <select id="st">${Object.entries(STATES).map(([k, v]) => `<option value="${k}" ${k === S.settings.state ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
       <label>Fokus
         <select id="focus"><option value="b1" ${b1Focus() ? 'selected' : ''}>B1-Prüfung: neue Wörter bis B1 zuerst</option><option value="all" ${b1Focus() ? '' : 'selected'}>Alles: auch B2/C1-Wörter</option></select></label>
-      <div class="row"><label>Termin B1-Prüfung<input type="date" id="b1d" value="${esc(S.settings.b1Date)}"></label>
+      <div class="row"><label>Termin telc B1<input type="date" id="b1d" value="${esc(S.settings.b1Date)}"></label>
         <label>Termin Einbürgerungstest<input type="date" id="lidd" value="${esc(S.settings.lidDate)}"></label></div>
       <label>Lernwoche (1–12, steuert die Themen im Mix)
         <select id="wk">${Array.from({ length: 12 }, (_, i) => i + 1).map(n => `<option ${n === S.settings.week ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
@@ -1010,7 +1086,7 @@ function settingsView() {
     <p class="small muted">Dein Fortschritt wird nur auf diesem Gerät gespeichert. Exportiere ab und zu eine Sicherung.</p>
     <div class="row"><button class="btn" id="exp">Exportieren</button><button class="btn" id="impb">Wiederherstellen</button></div>
     <input type="file" id="file" accept="application/json" hidden>
-    <p class="small muted" style="margin-top:24px">Fragen „Leben in Deutschland“: offizieller Fragenkatalog des BAMF (ohne Bildfragen). Prüfungsformat angelehnt an Goethe-Zertifikat B1.</p>`;
+    <p class="small muted" style="margin-top:24px">Fragen „Leben in Deutschland“: offizieller Fragenkatalog des BAMF (ohne Bildfragen). Prüfungsformat: telc Deutsch B1 (eigene Übungstexte, kein offizielles Material).</p>`;
   document.getElementById('st').onchange = e => { S.settings.state = e.target.value; save(); };
   document.getElementById('focus').onchange = e => { S.settings.focus = e.target.value; save(); };
   document.getElementById('b1d').onchange = e => { S.settings.b1Date = e.target.value; save(); };
@@ -1042,8 +1118,12 @@ document.addEventListener('click', e => {
 async function boot() {
   $app.innerHTML = '<p class="muted">Lädt …</p>';
   const get = f => fetch(`data/${f}.json`).then(r => r.json());
-  const [vocab, decode, lid, tasks, missions, workbook, grammar, lessons] = await Promise.all(['vocab', 'decode', 'lid', 'tasks', 'missions', 'workbook', 'grammar', 'lessons'].map(get));
-  DATA = { vocab, decode, lid, tasks, missions, workbook, grammar, lessons };
+  const [vocab, decode, lid, tasks, missions, workbook, grammar, lessons, telc] = await Promise.all(['vocab', 'decode', 'lid', 'tasks', 'missions', 'workbook', 'grammar', 'lessons', 'telc'].map(get));
+  DATA = { vocab, decode, lid, tasks, missions, workbook, grammar, lessons, telc };
+  // Exam focus = telc B1: drop Goethe-format tasks (mod "Lesen 1" … "Sprechen 3") from the pools, add telc letters and speaking.
+  for (const k of ['lesen', 'schreiben', 'sprechen']) tasks[k] = tasks[k].filter(x => !x.mod);
+  tasks.schreiben.push(...telc.letters); tasks.sprechen.push(...telc.sprechen);
+  if (!S.settings.b1Date) { S.settings.b1Date = '2027-01-16'; save(); }
   linkLessons();
   seedLearned();
   home();

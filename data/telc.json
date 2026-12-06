@@ -1,0 +1,1497 @@
+{
+ "parts": [
+  {
+   "id": "L1-1",
+   "k": "lesen1",
+   "mod": "Leseverstehen 1",
+   "n0": 1,
+   "w": 5,
+   "intro": "Lesen Sie die Überschriften a–j und die Texte 1–5. Finden Sie für jeden Text die passende Überschrift. Sie können jede Überschrift nur einmal verwenden.",
+   "opts": [
+    "a) Neue Radwege sollen Unfälle verhindern",
+    "b) Stadt sucht Ehrenamtliche für Leseprojekt",
+    "c) Bäckerei schließt nach 120 Jahren",
+    "d) Mehr Fahrraddiebstähle am Bahnhof",
+    "e) Kostenloser Eintritt für Familien am Sonntag",
+    "f) Junge Firma bringt Brot mit dem Lastenrad",
+    "g) Bibliothek verlängert Öffnungszeiten",
+    "h) Museum wird wegen Renovierung geschlossen",
+    "i) Rentner lesen Kindern vor",
+    "j) Weniger Unfälle dank Tempo 30"
+   ],
+   "items": [
+    {
+     "q": "Jeden Dienstagnachmittag wird es in der Kita „Sonnenschein“ ganz still. Dann kommen Helga (72) und Werner (75) und holen ihre Bücher aus der Tasche. Seit drei Jahren lesen die beiden Rentner den Kindern Geschichten vor – ohne Geld, einfach aus Freude. „Die Kinder warten schon an der Tür auf uns“, erzählt Helga. Die Erzieherinnen sind begeistert, denn viele Kinder haben zu Hause kaum Bücher.",
+     "a": 8
+    },
+    {
+     "q": "Frische Brötchen zum Frühstück, ohne das Haus zu verlassen: Das bietet das Start-up „Brotzeit“ aus Augsburg. Die drei Gründer holen jeden Morgen um fünf Uhr Backwaren bei kleinen Bäckereien ab und bringen sie mit elektrischen Lastenrädern zu ihren Kunden. Ein Auto brauchen sie nicht. Inzwischen haben sie über 400 Kunden und suchen weitere Fahrerinnen und Fahrer.",
+     "a": 5
+    },
+    {
+     "q": "Vor zwei Jahren hat die Stadt in vielen Wohnstraßen Tempo 30 eingeführt. Viele Autofahrer haben sich damals beschwert. Jetzt zeigt eine Statistik der Polizei: In diesen Straßen gibt es fast ein Drittel weniger Unfälle als vorher. Vor allem Kinder und ältere Menschen sind jetzt sicherer unterwegs. Die Stadt plant deshalb, Tempo 30 auch vor allen Schulen einzuführen.",
+     "a": 9
+    },
+    {
+     "q": "Das Stadtmuseum möchte mehr junge Besucher gewinnen. Deshalb müssen Familien mit Kindern ab sofort jeden ersten Sonntag im Monat keinen Eintritt mehr bezahlen. An diesen Tagen gibt es außerdem Führungen speziell für Kinder und eine Malecke im Erdgeschoss. Die Aktion läuft zunächst bis Ende des Jahres.",
+     "a": 4
+    },
+    {
+     "q": "Gute Nachricht für alle, die tagsüber arbeiten: Die Stadtbibliothek ist ab März auch abends geöffnet. Von Montag bis Freitag kann man jetzt bis 21 Uhr Bücher ausleihen, lernen oder Zeitung lesen. Am Samstag öffnet die Bibliothek schon um neun statt um zehn Uhr. Möglich wird das durch zwei neue Mitarbeiterinnen.",
+     "a": 6
+    }
+   ]
+  },
+  {
+   "id": "L2-1",
+   "k": "lesen2",
+   "mod": "Leseverstehen 2",
+   "n0": 6,
+   "w": 5,
+   "intro": "Lesen Sie den Text und die Aufgaben 6–10. Welche Lösung (a, b oder c) ist jeweils richtig?",
+   "text": "<b>Reparieren statt wegwerfen</b>\nEin kaputter Toaster, eine Hose mit Loch, ein Fahrrad, das nicht mehr richtig bremst – früher hätte Michael Hartmann solche Dinge einfach weggeworfen. Heute bringt er sie ins Repair-Café in seinem Stadtteil. Dort treffen sich jeden zweiten Samstag Menschen, die gemeinsam Dinge reparieren. Die Idee kommt ursprünglich aus den Niederlanden; inzwischen gibt es in Deutschland über 1.000 solcher Treffpunkte.\n„Am Anfang war ich skeptisch“, erzählt der 46-Jährige. „Ich dachte, man muss Techniker sein, um mitzumachen.“ Doch das stimmt nicht. Die Besucher reparieren ihre Sachen selbst – ehrenamtliche Helferinnen und Helfer zeigen ihnen, wie es geht. Viele der Helfer sind Rentner, die früher als Elektriker, Schneiderin oder Mechaniker gearbeitet haben. „Ich freue mich, wenn ich mein Wissen weitergeben kann“, sagt Ingrid Maier, 68, die früher eine Nähwerkstatt hatte.\nGeld kostet der Besuch nicht. Wer möchte, kann etwas in eine Spendenkasse werfen. Davon werden Werkzeug und Ersatzteile gekauft. Kaffee und Kuchen gibt es auch – den Kuchen backen die Besucher selbst.\nNicht alles lässt sich retten. Etwa ein Drittel der Geräte ist so kaputt, dass sich eine Reparatur nicht mehr lohnt oder Ersatzteile fehlen. Ein großes Problem sind moderne Geräte, die so gebaut sind, dass man sie kaum öffnen kann. Die Organisatoren fordern deshalb, dass Hersteller ihre Produkte reparaturfreundlicher machen.\nFür Michael Hartmann geht es aber nicht nur ums Reparieren. „Ich habe hier viele Nachbarn kennengelernt, mit denen ich früher kein Wort gesprochen habe“, sagt er. Inzwischen hilft er selbst mit – bei Fahrrädern kennt er sich jetzt richtig gut aus.",
+   "items": [
+    {
+     "q": "Im Repair-Café …",
+     "o": [
+      "reparieren Fachleute die Geräte für die Besucher.",
+      "lernen die Besucher, ihre Sachen selbst zu reparieren.",
+      "kann man gebrauchte Geräte kaufen."
+     ],
+     "a": 1
+    },
+    {
+     "q": "Michael Hartmann dachte am Anfang, dass …",
+     "o": [
+      "man technisches Wissen braucht.",
+      "die Reparatur zu teuer ist.",
+      "nur Rentner mitmachen dürfen."
+     ],
+     "a": 0
+    },
+    {
+     "q": "Die Spenden …",
+     "o": [
+      "bekommen die Helfer als Lohn.",
+      "werden für Kaffee und Kuchen verwendet.",
+      "werden für Werkzeug und Ersatzteile genutzt."
+     ],
+     "a": 2
+    },
+    {
+     "q": "Ein Problem ist, dass …",
+     "o": [
+      "zu wenige Besucher kommen.",
+      "sich manche modernen Geräte schwer öffnen lassen.",
+      "es nicht genug Helfer gibt."
+     ],
+     "a": 1
+    },
+    {
+     "q": "Für Michael Hartmann ist das Repair-Café auch wichtig, weil …",
+     "o": [
+      "er dort Kontakt zu Nachbarn gefunden hat.",
+      "er dort Geld verdient.",
+      "er dort einen neuen Job gefunden hat."
+     ],
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "L3-1",
+   "k": "lesen3",
+   "mod": "Leseverstehen 3",
+   "n0": 11,
+   "w": 2.5,
+   "intro": "Lesen Sie die Situationen 11–20 und die Anzeigen a–l. Finden Sie für jede Situation die passende Anzeige. Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie dann x.",
+   "text": "<b>a) Fahrradverleih am Seeufer</b> Räder und E-Bikes ab 12 € pro Tag, Kindersitze kostenlos. Täglich 9–19 Uhr.\n<b>b) Schwimmkurse für Erwachsene</b> Keine Angst vor dem Wasser! Kleine Gruppen, Anfänger willkommen. Hallenbad Nord, mittwochs 19 Uhr.\n<b>c) Nachhilfe Mathe und Physik</b> Studentin hilft Schülern der Klassen 5–10. 15 € pro Stunde, auch online.\n<b>d) Second-Hand-Kinderbasar</b> Kleidung, Spielzeug und Bücher für Kinder. Samstag 10–14 Uhr, Gemeindehaus.\n<b>e) Yoga im Park</b> Jeden Sonntag um 10 Uhr, kostenlos, bitte eigene Matte mitbringen. Nur bei gutem Wetter.\n<b>f) Umzugshilfe Kraft</b> Wir tragen, packen und fahren – auch am Wochenende. Kostenloses Angebot unter 0881 123456.\n<b>g) Deutsch-Stammtisch</b> Deutsch sprechen in lockerer Atmosphäre. Jeden Donnerstag ab 19 Uhr im Café Mitte. Alle Niveaus willkommen.\n<b>h) Computerkurs für Senioren</b> E-Mails schreiben, Fotos verschicken, sicher im Internet. Vormittags, Volkshochschule.\n<b>i) Restaurant „Zur Linde“</b> Bayerische Küche, großer Biergarten, Räume für Feiern bis 80 Personen.\n<b>j) Kinderbetreuung im Fitnessstudio</b> Trainieren Sie in Ruhe – wir passen auf Ihre Kinder auf (2–8 Jahre). Mo–Fr 9–12 Uhr.\n<b>k) Tanzkurs für Paare</b> Walzer, Tango, Discofox. Jetzt anmelden für den Kurs im Januar, 8 Abende.\n<b>l) Fundbüro der Stadt</b> Etwas verloren? Fragen Sie bei uns nach. Rathaus, Zimmer 12, Mo–Fr 8–12 Uhr.",
+   "opts": [
+    "a) Fahrradverleih am Seeufer",
+    "b) Schwimmkurse für Erwachsene",
+    "c) Nachhilfe Mathe und Physik",
+    "d) Second-Hand-Kinderbasar",
+    "e) Yoga im Park",
+    "f) Umzugshilfe Kraft",
+    "g) Deutsch-Stammtisch",
+    "h) Computerkurs für Senioren",
+    "i) Restaurant „Zur Linde“",
+    "j) Kinderbetreuung im Fitnessstudio",
+    "k) Tanzkurs für Paare",
+    "l) Fundbüro der Stadt",
+    "x) keine passende Anzeige"
+   ],
+   "items": [
+    {
+     "q": "Ihre Nachbarin ist 45 und möchte endlich schwimmen lernen.",
+     "a": 1
+    },
+    {
+     "q": "Sie möchten mehr Deutsch sprechen und neue Leute kennenlernen.",
+     "a": 6
+    },
+    {
+     "q": "Ihr Sohn (14) hat Probleme in Mathe.",
+     "a": 2
+    },
+    {
+     "q": "Sie möchten mit Ihrer Familie einen Fahrradausflug machen, haben aber keine Räder.",
+     "a": 0
+    },
+    {
+     "q": "Sie haben Ihren Schlüssel im Bus verloren.",
+     "a": 11
+    },
+    {
+     "q": "Ihr Vater (70) möchte lernen, wie man Fotos per E-Mail schickt.",
+     "a": 7
+    },
+    {
+     "q": "Sie wollen mit Ihrem Partner vor der Hochzeit tanzen lernen.",
+     "a": 10
+    },
+    {
+     "q": "Sie möchten den 60. Geburtstag Ihrer Schwiegermutter mit 50 Gästen feiern.",
+     "a": 8
+    },
+    {
+     "q": "Sie suchen günstige Winterkleidung für Ihre Tochter.",
+     "a": 3
+    },
+    {
+     "q": "Sie suchen einen Babysitter für Samstagabend.",
+     "a": 12
+    }
+   ]
+  },
+  {
+   "id": "SB1-1",
+   "k": "sb1",
+   "mod": "Sprachbausteine 1",
+   "n0": 21,
+   "w": 1.5,
+   "intro": "Lesen Sie den Text und schließen Sie die Lücken 21–30. Welche Lösung (a, b oder c) ist jeweils richtig?",
+   "text": "Liebe Sandra,\nvielen Dank für deine E-Mail! Ich habe mich sehr <b>(21)</b> gefreut. Es ist schön, dass es dir in Hamburg so gut gefällt. Bei <b>(22)</b> gibt es auch Neuigkeiten: Seit Oktober arbeite ich in einer neuen Firma. Die Arbeit ist interessant, <b>(23)</b> ich muss jeden Tag eine Stunde mit dem Zug fahren. Meine Kollegen sind sehr nett, besonders Thomas, <b>(24)</b> mir am Anfang viel geholfen hat.\nDu hast gefragt, <b>(25)</b> ich im Dezember Zeit habe. Leider muss ich bis zum 20. arbeiten, aber <b>(26)</b> Weihnachten habe ich zwei Wochen Urlaub. Ich würde gern ein paar Tage bei <b>(27)</b> wohnen. Ich war noch nie in Hamburg und würde mich freuen, <b>(28)</b> du mir die Stadt zeigst.\nSchreib mir doch bitte, <b>(29)</b> Tage für dich am besten passen. Dann kaufe ich gleich ein Zugticket, denn <b>(30)</b> Weihnachten werden die Tickets schnell teurer.\nLiebe Grüße\nAnna",
+   "items": [
+    {
+     "q": "Lücke 21",
+     "o": [
+      "darauf",
+      "darüber",
+      "dafür"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Lücke 22",
+     "o": [
+      "mich",
+      "meiner",
+      "mir"
+     ],
+     "a": 2
+    },
+    {
+     "q": "Lücke 23",
+     "o": [
+      "aber",
+      "denn",
+      "deshalb"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Lücke 24",
+     "o": [
+      "den",
+      "der",
+      "dem"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Lücke 25",
+     "o": [
+      "dass",
+      "wenn",
+      "ob"
+     ],
+     "a": 2
+    },
+    {
+     "q": "Lücke 26",
+     "o": [
+      "seit",
+      "nach",
+      "bis"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Lücke 27",
+     "o": [
+      "dich",
+      "dir",
+      "deiner"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Lücke 28",
+     "o": [
+      "als",
+      "weil",
+      "wenn"
+     ],
+     "a": 2
+    },
+    {
+     "q": "Lücke 29",
+     "o": [
+      "welche",
+      "welcher",
+      "welches"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Lücke 30",
+     "o": [
+      "ab",
+      "seit",
+      "vor"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  {
+   "id": "SB2-1",
+   "k": "sb2",
+   "mod": "Sprachbausteine 2",
+   "n0": 31,
+   "w": 1.5,
+   "intro": "Lesen Sie den Text und schließen Sie die Lücken 31–40. Benutzen Sie die Wörter a–o. Jedes Wort passt nur einmal.",
+   "text": "Liebe Kursteilnehmerinnen und Kursteilnehmer,\nab nächster Woche <b>(31)</b> unser Deutschkurs in einem anderen Raum statt. Der neue Raum <b>(32)</b> im zweiten Stock, direkt neben der Bibliothek. Bitte denken Sie daran, <b>(33)</b> der Aufzug im Moment kaputt ist. Wir bitten Sie <b>(34)</b>, die Treppe zu benutzen.\nAußerdem möchten wir Sie an die Prüfung erinnern. Sie findet am 16. Januar statt. <b>(35)</b> Sie teilnehmen möchten, müssen Sie sich bis Ende Dezember anmelden. Das Formular bekommen Sie im Sekretariat <b>(36)</b> auf unserer Homepage. Die Prüfungsgebühr müssen Sie spätestens zwei Wochen <b>(37)</b> der Prüfung bezahlen.\nFür alle, die noch üben möchten, bieten wir einen zusätzlichen Kurs an. Er findet jeden Samstag von 10 <b>(38)</b> 13 Uhr statt. Die Teilnahme ist kostenlos, aber die Zahl der Plätze ist <b>(39)</b>. Melden Sie sich deshalb bitte schnell an.\nBei Fragen können Sie sich jederzeit an uns <b>(40)</b>.\nIhr Team der Sprachschule",
+   "opts": [
+    "a) BEGRENZT",
+    "b) BIS",
+    "c) DASS",
+    "d) DESHALB",
+    "e) FINDET",
+    "f) LIEGT",
+    "g) NACH",
+    "h) OB",
+    "i) ODER",
+    "j) SCHREIBEN",
+    "k) STEHT",
+    "l) TROTZDEM",
+    "m) VOR",
+    "n) WENDEN",
+    "o) WENN"
+   ],
+   "items": [
+    {
+     "q": "Lücke 31",
+     "a": 4
+    },
+    {
+     "q": "Lücke 32",
+     "a": 5
+    },
+    {
+     "q": "Lücke 33",
+     "a": 2
+    },
+    {
+     "q": "Lücke 34",
+     "a": 3
+    },
+    {
+     "q": "Lücke 35",
+     "a": 14
+    },
+    {
+     "q": "Lücke 36",
+     "a": 8
+    },
+    {
+     "q": "Lücke 37",
+     "a": 12
+    },
+    {
+     "q": "Lücke 38",
+     "a": 1
+    },
+    {
+     "q": "Lücke 39",
+     "a": 0
+    },
+    {
+     "q": "Lücke 40",
+     "a": 13
+    }
+   ]
+  },
+  {
+   "id": "H1-1",
+   "k": "hoeren1",
+   "mod": "Hörverstehen 1",
+   "n0": 41,
+   "w": 5,
+   "plays": 1,
+   "intro": "Sie hören fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie, ob die Aussagen 41–45 richtig oder falsch sind. Lesen Sie zuerst die Aussagen.",
+   "clips": [
+    {
+     "lines": [
+      {
+       "sp": "Frau",
+       "t": "Ich wohne jetzt seit fünf Jahren in München. Am Anfang fand ich die Stadt viel zu teuer, und ehrlich gesagt finde ich das immer noch. Aber ich habe hier so gute Freunde gefunden, dass ich nicht mehr wegziehen möchte. Am Wochenende fahren wir oft zusammen in die Berge."
+      }
+     ],
+     "items": [
+      {
+       "q": "Die Frau findet München inzwischen nicht mehr teuer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Mann",
+       "t": "Ich habe lange überlegt, ob ich ein Auto kaufen soll. Jetzt habe ich mich für ein E-Bike entschieden. Damit fahre ich jeden Tag zur Arbeit, auch im Winter. Das ist billiger, und ich bin viel fitter als früher."
+      }
+     ],
+     "items": [
+      {
+       "q": "Der Mann fährt mit dem E-Bike zur Arbeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Frau",
+       "t": "Meine Kinder wollten unbedingt einen Hund. Ich war dagegen, weil wir beide arbeiten und tagsüber niemand zu Hause ist. Jetzt haben wir eine Lösung gefunden: Am Wochenende kümmern wir uns um den Hund unserer Nachbarin."
+      }
+     ],
+     "items": [
+      {
+       "q": "Die Familie hat sich einen Hund gekauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Mann",
+       "t": "Seit ich in Rente bin, habe ich endlich Zeit für mein Hobby. Ich koche jeden Tag, und zweimal pro Woche helfe ich in der Küche eines Restaurants, ganz ohne Bezahlung. Meine Frau sagt, ich koche jetzt besser als sie."
+      }
+     ],
+     "items": [
+      {
+       "q": "Der Mann arbeitet ohne Bezahlung in einem Restaurant.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Frau",
+       "t": "Letztes Jahr habe ich einen Sprachkurs in Spanien gemacht. Die Lehrer waren gut, aber in meiner Klasse waren fast nur Deutsche. Deshalb habe ich in den Pausen leider wenig Spanisch gesprochen. Nächstes Mal wohne ich lieber in einer Gastfamilie."
+      }
+     ],
+     "items": [
+      {
+       "q": "Die Frau hat im Kurs viele Leute aus anderen Ländern kennengelernt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H2-1",
+   "k": "hoeren2",
+   "mod": "Hörverstehen 2",
+   "n0": 46,
+   "w": 2.5,
+   "plays": 2,
+   "intro": "Sie hören ein Interview. Sie hören das Interview zweimal. Entscheiden Sie, ob die Aussagen 46–55 richtig oder falsch sind. Lesen Sie zuerst die Aussagen.",
+   "clips": [
+    {
+     "lines": [
+      {
+       "sp": "Moderatorin",
+       "t": "Herzlich willkommen zu unserer Sendung „Menschen in der Stadt“. Heute ist Herr Emre Kaya bei mir im Studio. Herr Kaya, Sie haben vor drei Jahren einen Gemeinschaftsgarten gegründet. Wie kam es dazu?"
+      },
+      {
+       "sp": "Herr Kaya",
+       "t": "Ich wohne mit meiner Familie in einem großen Mietshaus ohne Balkon. Hinter dem Haus gab es eine Wiese, die niemand benutzt hat. Da hatte ich die Idee, dort Gemüse anzubauen – aber nicht allein, sondern mit den Nachbarn."
+      },
+      {
+       "sp": "Moderatorin",
+       "t": "Und die Nachbarn waren sofort begeistert?"
+      },
+      {
+       "sp": "Herr Kaya",
+       "t": "Nein, gar nicht. Am Anfang haben nur zwei Familien mitgemacht. Viele haben gesagt, sie haben keine Zeit oder keine Ahnung von Gartenarbeit. Aber als im ersten Sommer die Tomaten und Zucchini gewachsen sind, sind immer mehr Leute dazugekommen. Heute sind wir über dreißig Personen."
+      },
+      {
+       "sp": "Moderatorin",
+       "t": "Brauchten Sie eine Erlaubnis für den Garten?"
+      },
+      {
+       "sp": "Herr Kaya",
+       "t": "Ja, natürlich. Die Wiese gehört der Wohnungsgesellschaft. Wir haben einen Brief geschrieben und nach zwei Monaten die Erlaubnis bekommen. Wir zahlen keine Miete, aber wir müssen uns um die Wiese kümmern."
+      },
+      {
+       "sp": "Moderatorin",
+       "t": "Wie organisieren Sie die Arbeit?"
+      },
+      {
+       "sp": "Herr Kaya",
+       "t": "Jede Familie hat ein eigenes kleines Beet. Um die gemeinsamen Flächen, zum Beispiel die Kräuter und die Obstbäume, kümmern wir uns zusammen. Einmal im Monat treffen wir uns und besprechen, was zu tun ist. Im Sommer gießen wir abwechselnd, jeder ist eine Woche dran."
+      },
+      {
+       "sp": "Moderatorin",
+       "t": "Was gefällt Ihnen am meisten an dem Projekt?"
+      },
+      {
+       "sp": "Herr Kaya",
+       "t": "Ehrlich gesagt ist das Gemüse gar nicht das Wichtigste. Früher haben wir uns im Treppenhaus nur kurz gegrüßt. Jetzt kennen sich alle, die Kinder spielen zusammen, und im Herbst feiern wir ein großes Erntefest. Meine Frau sagt, dass sie sich zum ersten Mal hier wirklich zu Hause fühlt."
+      },
+      {
+       "sp": "Moderatorin",
+       "t": "Gibt es auch Probleme?"
+      },
+      {
+       "sp": "Herr Kaya",
+       "t": "Manchmal schon. Letzten Sommer hat jemand nachts Gemüse gestohlen. Und natürlich gibt es auch mal Streit, wenn jemand nicht gießt. Aber das klären wir bei unseren Treffen."
+      },
+      {
+       "sp": "Moderatorin",
+       "t": "Was planen Sie für die Zukunft?"
+      },
+      {
+       "sp": "Herr Kaya",
+       "t": "Wir möchten im nächsten Jahr Gartenkurse für Schulkinder anbieten. Viele Kinder in der Stadt wissen nicht, wie eine Kartoffel wächst. Eine Schule in der Nähe hat schon Interesse gezeigt."
+      },
+      {
+       "sp": "Moderatorin",
+       "t": "Vielen Dank, Herr Kaya, und weiterhin viel Erfolg!"
+      }
+     ],
+     "items": [
+      {
+       "q": "Herr Kaya baut Gemüse auf seinem Balkon an.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Am Anfang wollten nur wenige Nachbarn mitmachen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Heute machen mehr als dreißig Personen im Garten mit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Die Gruppe zahlt Miete für die Wiese.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Jede Familie hat ein eigenes Beet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Die Gruppe trifft sich jede Woche.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Für Herrn Kaya ist der Kontakt zu den Nachbarn wichtiger als das Gemüse.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Im Garten gab es noch nie Probleme.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Herr Kaya möchte Kurse für Kinder anbieten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Eine Schule hat schon einen Vertrag unterschrieben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H3-1",
+   "k": "hoeren3",
+   "mod": "Hörverstehen 3",
+   "n0": 56,
+   "w": 5,
+   "plays": 2,
+   "intro": "Sie hören fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie, ob die Aussagen 56–60 richtig oder falsch sind. Lesen Sie zuerst die Aussagen.",
+   "clips": [
+    {
+     "lines": [
+      {
+       "sp": "Ansage",
+       "t": "Information zu Gleis 4: Der Intercity nach Stuttgart, planmäßige Abfahrt 14 Uhr 12, fährt heute ausnahmsweise von Gleis 7 ab. Bitte beachten Sie die Gleisänderung."
+      }
+     ],
+     "items": [
+      {
+       "q": "Der Zug nach Stuttgart fährt heute von einem anderen Gleis ab.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Mann",
+       "t": "Guten Tag, Herr Schulz, hier ist die Autowerkstatt Meier. Ihr Auto ist leider noch nicht fertig, weil wir ein Ersatzteil bestellen mussten. Sie können es aber am Mittwochnachmittag abholen. Bis dann!"
+      }
+     ],
+     "items": [
+      {
+       "q": "Herr Schulz kann sein Auto heute abholen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Ansage",
+       "t": "Liebe Kundinnen und Kunden, unser Markt schließt heute wegen einer Betriebsfeier schon um 18 Uhr. Morgen sind wir wie gewohnt von 7 bis 22 Uhr für Sie da."
+      }
+     ],
+     "items": [
+      {
+       "q": "Der Supermarkt schließt heute früher als sonst.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Mann",
+       "t": "Und jetzt der Verkehr: Auf der A95 von Garmisch Richtung München gibt es nach einem Unfall zehn Kilometer Stau. Die Polizei empfiehlt, die Autobahn bei Murnau zu verlassen."
+      }
+     ],
+     "items": [
+      {
+       "q": "Auf der A95 Richtung München gibt es keinen Stau.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Frau",
+       "t": "Praxis Doktor Huber, guten Tag. Unsere Praxis ist vom 23. Dezember bis zum 6. Januar geschlossen. In dringenden Fällen wenden Sie sich bitte an den ärztlichen Bereitschaftsdienst unter der Nummer 116 117."
+      }
+     ],
+     "items": [
+      {
+       "q": "In der Weihnachtszeit kann man in Notfällen den Bereitschaftsdienst anrufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L1-2",
+   "k": "lesen1",
+   "mod": "Leseverstehen 1",
+   "n0": 1,
+   "w": 5,
+   "intro": "Lesen Sie die Überschriften a–j und die Texte 1–5. Finden Sie für jeden Text die passende Überschrift. Sie können jede Überschrift nur einmal verwenden.",
+   "opts": [
+    "a) Hotel bietet Zimmer für Hunde an",
+    "b) Schüler gründen eigene Firma",
+    "c) Neues Schwimmbad bleibt leer",
+    "d) Tierheim sucht Spaziergänger",
+    "e) Stadtfest muss wegen Regen ausfallen",
+    "f) Unbekannter bezahlt Einkäufe von Fremden",
+    "g) Schulessen wird gesünder",
+    "h) Kino zeigt Filme in Originalsprache",
+    "i) Jugendliche verkaufen selbstgemachte Seife",
+    "j) Supermarkt verschenkt Lebensmittel"
+   ],
+   "items": [
+    {
+     "q": "Viele Hunde im Tierheim warten den ganzen Tag auf Bewegung. Die Mitarbeiter haben aber zu wenig Zeit, um mit allen Tieren rauszugehen. Deshalb bittet das Tierheim jetzt um Hilfe: Wer Lust hat, kann am Wochenende mit einem Hund spazieren gehen. Man muss nur vorher an einem kurzen Kurs teilnehmen.",
+     "a": 3
+    },
+    {
+     "q": "In der Klasse 9b der Realschule Penzberg riecht es nach Lavendel und Orange. Im Fach Wirtschaft stellen die Schülerinnen und Schüler Seife her und verkaufen sie auf dem Wochenmarkt. Mit dem Geld wollen sie ihre Klassenfahrt nach Berlin bezahlen. Bis jetzt haben sie schon über 800 Euro verdient.",
+     "a": 8
+    },
+    {
+     "q": "Eine Kassiererin in einem Supermarkt in Rosenheim staunte nicht schlecht: Ein älterer Herr gab ihr 200 Euro und bat sie, damit die Einkäufe der nächsten Kunden zu bezahlen. Seinen Namen wollte er nicht sagen. „Ich hatte im Leben viel Glück“, sagte er nur. Die Kunden freuten sich sehr über die Überraschung.",
+     "a": 5
+    },
+    {
+     "q": "Wer seine Englischkenntnisse verbessern möchte, kann das ab sofort im Kino tun: Das Kino „Lichtspiele“ zeigt jeden Montag und Donnerstag aktuelle Filme auf Englisch mit deutschen Untertiteln. Die Karten kosten an diesen Tagen nur sieben Euro.",
+     "a": 7
+    },
+    {
+     "q": "Weniger Fleisch, mehr Gemüse und jeden Tag frisches Obst: An den Grundschulen der Stadt gibt es ab Januar ein neues Mittagessen. Eine Ernährungsberaterin hat den Speiseplan zusammen mit Eltern und Köchen entwickelt. Der Preis für ein Essen bleibt gleich.",
+     "a": 6
+    }
+   ]
+  },
+  {
+   "id": "L2-2",
+   "k": "lesen2",
+   "mod": "Leseverstehen 2",
+   "n0": 6,
+   "w": 5,
+   "intro": "Lesen Sie den Text und die Aufgaben 6–10. Welche Lösung (a, b oder c) ist jeweils richtig?",
+   "text": "<b>Mit 52 zurück in den Hörsaal</b>\nAls Sabine Krüger ihren Kindern erzählte, dass sie studieren möchte, haben die beiden zuerst gelacht. „Sie dachten, das ist ein Witz“, erzählt die 52-Jährige. Doch es war ernst gemeint: Seit Oktober studiert die gelernte Bürokauffrau Soziale Arbeit an der Hochschule München.\nDen Wunsch hatte sie schon lange. Nach dem Abitur wollte sie eigentlich studieren, aber ihre Eltern hatten nicht genug Geld. Also machte sie eine Ausbildung und arbeitete fast dreißig Jahre im Büro einer Baufirma. „Die Arbeit war in Ordnung, aber ich wollte immer mit Menschen arbeiten“, sagt sie. Als ihre Kinder ausgezogen waren, hatte sie endlich Zeit.\nLeicht ist das Studium nicht. Am meisten Probleme hat sie mit der Technik: Alle Unterlagen gibt es nur online, und die Studenten organisieren sich in Chatgruppen. „Am Anfang habe ich die Hälfte der Nachrichten nicht verstanden“, lacht sie. Ihre jungen Kommilitonen haben ihr aber geholfen. Dafür hilft sie ihnen bei Hausarbeiten – denn Texte schreiben kann sie nach dreißig Jahren im Büro sehr gut.\nFinanziell ist es nicht einfach. Weil sie über 45 ist, bekommt sie kein BAföG, also keine staatliche Unterstützung für Studenten. Sie arbeitet deshalb an zwei Tagen pro Woche weiter in ihrer alten Firma. Ihr Chef war sofort einverstanden, ihre Arbeitszeit zu verkürzen.\nNach dem Studium möchte Sabine Krüger mit Jugendlichen arbeiten, die Probleme in der Schule haben. „Ich werde vielleicht nur zehn Jahre in diesem Beruf arbeiten“, sagt sie. „Aber es werden zehn gute Jahre sein.“",
+   "items": [
+    {
+     "q": "Die Kinder von Frau Krüger …",
+     "o": [
+      "haben ihr geraten zu studieren.",
+      "haben ihren Plan zuerst nicht ernst genommen.",
+      "studieren an derselben Hochschule."
+     ],
+     "a": 1
+    },
+    {
+     "q": "Nach dem Abitur hat Frau Krüger nicht studiert, weil …",
+     "o": [
+      "ihre Familie das Studium nicht bezahlen konnte.",
+      "sie keinen Studienplatz bekommen hat.",
+      "sie lieber Geld verdienen wollte."
+     ],
+     "a": 0
+    },
+    {
+     "q": "Schwierig ist für Frau Krüger vor allem …",
+     "o": [
+      "das Schreiben von Texten.",
+      "der Umgang mit der Technik.",
+      "der Kontakt zu den jüngeren Studenten."
+     ],
+     "a": 1
+    },
+    {
+     "q": "Frau Krüger finanziert ihr Studium, indem sie …",
+     "o": [
+      "BAföG bekommt.",
+      "Geld von ihren Kindern bekommt.",
+      "weiter in Teilzeit arbeitet."
+     ],
+     "a": 2
+    },
+    {
+     "q": "Nach dem Studium möchte Frau Krüger …",
+     "o": [
+      "Jugendlichen mit Schulproblemen helfen.",
+      "in ihre alte Firma zurückgehen.",
+      "an der Hochschule unterrichten."
+     ],
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "L3-2",
+   "k": "lesen3",
+   "mod": "Leseverstehen 3",
+   "n0": 11,
+   "w": 2.5,
+   "intro": "Lesen Sie die Situationen 11–20 und die Anzeigen a–l. Finden Sie für jede Situation die passende Anzeige. Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie dann x.",
+   "text": "<b>a) Babysitter-Börse</b> Geprüfte Babysitter für abends und am Wochenende. Vermittlung über unsere App, ab 12 € pro Stunde.\n<b>b) Gitarrenunterricht</b> Für Kinder und Erwachsene, Anfänger und Fortgeschrittene. Einzelstunden, flexible Termine.\n<b>c) Wanderverein Ammersee</b> Jeden Sonntag geführte Touren in den Bergen, Gäste willkommen. Treffpunkt Bahnhof Weilheim, 8 Uhr.\n<b>d) Steuerberatung Klein</b> Wir helfen bei Ihrer Steuererklärung, auch auf Englisch. Termine nach Vereinbarung.\n<b>e) Möbel zu verschenken</b> Sofa, Esstisch und Kinderbett, alles gut erhalten. Nur Selbstabholung.\n<b>f) Erste-Hilfe-Kurs</b> Pflicht für den Führerschein! Samstag 9–17 Uhr, 45 €.\n<b>g) Fahrschule Blitz</b> Führerschein in 6 Wochen, Intensivkurse in den Ferien.\n<b>h) Kochkurs „Bayerisch für Anfänger“</b> Knödel, Schweinebraten, Apfelstrudel. Freitag 18 Uhr.\n<b>i) Hundeschule Pfote</b> Erziehungskurse für junge Hunde, Gruppen- und Einzeltraining.\n<b>j) Mietwagen Huber</b> Transporter ab 49 € pro Tag – ideal für Ihren Umzug.\n<b>k) Fotokurs</b> Bessere Fotos mit dem Handy. Zwei Abende, VHS Weilheim.\n<b>l) Zahnarztpraxis Dr. Roth</b> Neue Patienten willkommen, Notdienst am Wochenende.",
+   "opts": [
+    "a) Babysitter-Börse",
+    "b) Gitarrenunterricht",
+    "c) Wanderverein Ammersee",
+    "d) Steuerberatung Klein",
+    "e) Möbel zu verschenken",
+    "f) Erste-Hilfe-Kurs",
+    "g) Fahrschule Blitz",
+    "h) Kochkurs „Bayerisch für Anfänger“",
+    "i) Hundeschule Pfote",
+    "j) Mietwagen Huber",
+    "k) Fotokurs",
+    "l) Zahnarztpraxis Dr. Roth",
+    "x) keine passende Anzeige"
+   ],
+   "items": [
+    {
+     "q": "Sie möchten am Sonntag mit anderen Leuten in die Berge gehen.",
+     "a": 2
+    },
+    {
+     "q": "Ihr Freund zieht um und braucht ein großes Auto.",
+     "a": 9
+    },
+    {
+     "q": "Sie haben einen jungen Hund, der nicht gehorcht.",
+     "a": 8
+    },
+    {
+     "q": "Sie möchten lernen, bayerische Gerichte zu kochen.",
+     "a": 7
+    },
+    {
+     "q": "Für den Führerschein brauchen Sie noch einen Erste-Hilfe-Kurs.",
+     "a": 5
+    },
+    {
+     "q": "Sie brauchen Hilfe bei der Steuererklärung.",
+     "a": 3
+    },
+    {
+     "q": "Ihre Tochter (10) möchte ein Instrument lernen.",
+     "a": 1
+    },
+    {
+     "q": "Sie haben am Samstag starke Zahnschmerzen.",
+     "a": 11
+    },
+    {
+     "q": "Sie möchten Ihre Urlaubsfotos verkaufen.",
+     "a": 12
+    },
+    {
+     "q": "Sie suchen ein günstiges Bett für Ihr Kind.",
+     "a": 4
+    }
+   ]
+  },
+  {
+   "id": "SB1-2",
+   "k": "sb1",
+   "mod": "Sprachbausteine 1",
+   "n0": 21,
+   "w": 1.5,
+   "intro": "Lesen Sie den Text und schließen Sie die Lücken 21–30. Welche Lösung (a, b oder c) ist jeweils richtig?",
+   "text": "Sehr geehrte Damen und Herren,\nich habe Ihre Anzeige in der Zeitung gelesen und interessiere mich <b>(21)</b> die Wohnung in der Gartenstraße. Ich bin 34 Jahre alt und arbeite als Ingenieur bei einer Firma in München. <b>(22)</b> suche ich eine Wohnung in der Nähe meines Arbeitsplatzes.\nIch hätte noch einige Fragen. Könnten Sie mir bitte sagen, <b>(23)</b> hoch die Nebenkosten sind? Außerdem möchte ich wissen, ob es in der Wohnung eine Einbauküche gibt. Ich habe nämlich keine <b>(24)</b> Möbel für die Küche.\nIch wohne zusammen mit meiner Frau, <b>(25)</b> ab Februar ebenfalls in München arbeitet. Wir haben keine Haustiere und rauchen <b>(26)</b>.\nIch würde die Wohnung gern so schnell wie möglich besichtigen. Am besten passt es mir am Wochenende, <b>(27)</b> unter der Woche arbeite ich bis 18 Uhr. Sie <b>(28)</b> mich jederzeit unter der Nummer 0176 3456789 erreichen.\nIch freue mich <b>(29)</b> Ihre Antwort und danke Ihnen im <b>(30)</b>.\nMit freundlichen Grüßen\nDavid Brown",
+   "items": [
+    {
+     "q": "Lücke 21",
+     "o": [
+      "für",
+      "an",
+      "über"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Lücke 22",
+     "o": [
+      "Trotzdem",
+      "Deshalb",
+      "Obwohl"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Lücke 23",
+     "o": [
+      "was",
+      "wie",
+      "wo"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Lücke 24",
+     "o": [
+      "eigene",
+      "eigenen",
+      "eigener"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Lücke 25",
+     "o": [
+      "der",
+      "die",
+      "den"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Lücke 26",
+     "o": [
+      "nicht",
+      "kein",
+      "keine"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Lücke 27",
+     "o": [
+      "weil",
+      "denn",
+      "deshalb"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Lücke 28",
+     "o": [
+      "kann",
+      "können",
+      "könnt"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Lücke 29",
+     "o": [
+      "über",
+      "für",
+      "auf"
+     ],
+     "a": 2
+    },
+    {
+     "q": "Lücke 30",
+     "o": [
+      "Voraus",
+      "Voran",
+      "Vorher"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "SB2-2",
+   "k": "sb2",
+   "mod": "Sprachbausteine 2",
+   "n0": 31,
+   "w": 1.5,
+   "intro": "Lesen Sie den Text und schließen Sie die Lücken 31–40. Benutzen Sie die Wörter a–o. Jedes Wort passt nur einmal.",
+   "text": "<b>Neu in der Stadt? So finden Sie schnell Anschluss</b>\nWer in eine neue Stadt zieht, kennt das Problem: Man <b>(31)</b> niemanden und fühlt sich am Anfang oft allein. Doch es gibt viele Möglichkeiten, neue Leute kennenzulernen.\nEine gute Idee ist es, <b>(32)</b> einem Verein mitzumachen. In Deutschland gibt es Vereine für fast alles: Sport, Musik, Kochen oder Wandern. <b>(33)</b> man regelmäßig zu den Treffen geht, findet man schnell Freunde.\nAuch die Volkshochschule bietet viele Kurse an. Dort lernt man nicht nur etwas Neues, <b>(34)</b> trifft auch Menschen mit ähnlichen Interessen. Die Kurse sind meistens nicht sehr <b>(35)</b>.\nWer Kinder hat, lernt andere Eltern oft auf dem Spielplatz oder im Kindergarten kennen. Und auch die Nachbarn sollte man nicht <b>(36)</b>: Ein kurzes Gespräch im Treppenhaus kann der Anfang einer Freundschaft sein.\nViele Städte haben außerdem spezielle Angebote für Neubürger, zum Beispiel Stadtführungen oder Stammtische. Informationen <b>(37)</b> gibt es meistens im Rathaus oder auf der Internetseite der Stadt.\nDas Wichtigste ist aber: Man muss selbst aktiv werden. Niemand klingelt an der Tür und fragt, <b>(38)</b> man Lust auf einen Kaffee hat. Also: Seien Sie mutig und sprechen Sie andere Menschen <b>(39)</b>! Am Anfang kostet es vielleicht etwas Überwindung, <b>(40)</b> es lohnt sich.",
+   "opts": [
+    "a) ABER",
+    "b) AN",
+    "c) BEI",
+    "d) DAFÜR",
+    "e) DARÜBER",
+    "f) KENNT",
+    "g) LERNT",
+    "h) NOCH",
+    "i) OB",
+    "j) SONDERN",
+    "k) TEUER",
+    "l) VERGESSEN",
+    "m) VERGLEICHEN",
+    "n) WENN",
+    "o) WISSEN"
+   ],
+   "items": [
+    {
+     "q": "Lücke 31",
+     "a": 5
+    },
+    {
+     "q": "Lücke 32",
+     "a": 2
+    },
+    {
+     "q": "Lücke 33",
+     "a": 13
+    },
+    {
+     "q": "Lücke 34",
+     "a": 9
+    },
+    {
+     "q": "Lücke 35",
+     "a": 10
+    },
+    {
+     "q": "Lücke 36",
+     "a": 11
+    },
+    {
+     "q": "Lücke 37",
+     "a": 4
+    },
+    {
+     "q": "Lücke 38",
+     "a": 8
+    },
+    {
+     "q": "Lücke 39",
+     "a": 1
+    },
+    {
+     "q": "Lücke 40",
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "H1-2",
+   "k": "hoeren1",
+   "mod": "Hörverstehen 1",
+   "n0": 41,
+   "w": 5,
+   "plays": 1,
+   "intro": "Sie hören fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie, ob die Aussagen 41–45 richtig oder falsch sind. Lesen Sie zuerst die Aussagen.",
+   "clips": [
+    {
+     "lines": [
+      {
+       "sp": "Mann",
+       "t": "Ich arbeite seit zwei Jahren im Homeoffice. Am Anfang fand ich das super, aber inzwischen fehlen mir die Kollegen. Deshalb gehe ich jetzt zweimal pro Woche wieder ins Büro, obwohl ich das gar nicht müsste."
+      }
+     ],
+     "items": [
+      {
+       "q": "Der Mann muss jetzt wieder jeden Tag ins Büro.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Frau",
+       "t": "Mein Mann und ich haben letzten Sommer geheiratet. Wir wollten eigentlich nur eine kleine Feier, aber am Ende waren es doch 120 Gäste. Die Hälfte davon kannte ich vorher gar nicht – das war die Familie meines Mannes!"
+      }
+     ],
+     "items": [
+      {
+       "q": "Die Hochzeit war größer als geplant.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Mann",
+       "t": "Ich lese jeden Abend, bevor ich schlafe. Früher waren es Krimis, aber jetzt lese ich fast nur noch Bücher über Geschichte. Am liebsten kaufe ich sie gebraucht auf dem Flohmarkt."
+      }
+     ],
+     "items": [
+      {
+       "q": "Der Mann liest am liebsten Krimis.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Frau",
+       "t": "Im Januar mache ich meine B1-Prüfung. Ich lerne jeden Tag eine Stunde, meistens morgens im Zug. Am schwierigsten finde ich das Schreiben, besonders formelle Briefe."
+      }
+     ],
+     "items": [
+      {
+       "q": "Die Frau findet das Schreiben schwierig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Mann",
+       "t": "Wir sind vor einem Jahr aufs Land gezogen. Die Wohnung ist größer und billiger, aber ohne Auto geht hier gar nichts. Der Bus fährt nur alle zwei Stunden."
+      }
+     ],
+     "items": [
+      {
+       "q": "Auf dem Land braucht der Mann kein Auto.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H2-2",
+   "k": "hoeren2",
+   "mod": "Hörverstehen 2",
+   "n0": 46,
+   "w": 2.5,
+   "plays": 2,
+   "intro": "Sie hören ein Interview. Sie hören das Interview zweimal. Entscheiden Sie, ob die Aussagen 46–55 richtig oder falsch sind. Lesen Sie zuerst die Aussagen.",
+   "clips": [
+    {
+     "lines": [
+      {
+       "sp": "Moderator",
+       "t": "Willkommen zu „Bayern am Nachmittag“. Bei mir ist heute Petra Lang. Sie ist Krankenschwester und arbeitet in ihrer Freizeit bei der Bergwacht. Frau Lang, was macht die Bergwacht eigentlich?"
+      },
+      {
+       "sp": "Frau Lang",
+       "t": "Wir retten Menschen, die in den Bergen in Not sind. Zum Beispiel Wanderer, die sich verletzt haben, oder Skifahrer nach einem Unfall. Im Sommer haben wir mehr Einsätze als im Winter, weil dann viel mehr Leute unterwegs sind."
+      },
+      {
+       "sp": "Moderator",
+       "t": "Und das machen Sie ehrenamtlich?"
+      },
+      {
+       "sp": "Frau Lang",
+       "t": "Ja, genau. Fast alle bei der Bergwacht arbeiten ohne Bezahlung. Wir haben ganz normale Berufe – ich bin Krankenschwester, andere sind Lehrer oder Handwerker. Wenn ein Notruf kommt, bekommen wir eine Nachricht aufs Handy und fahren los."
+      },
+      {
+       "sp": "Moderator",
+       "t": "Auch nachts?"
+      },
+      {
+       "sp": "Frau Lang",
+       "t": "Natürlich. Unfälle passieren leider zu jeder Zeit. Mein Arbeitgeber weiß Bescheid und hat Verständnis, wenn ich nach einem langen Einsatz mal später komme."
+      },
+      {
+       "sp": "Moderator",
+       "t": "Wie wird man Bergretterin?"
+      },
+      {
+       "sp": "Frau Lang",
+       "t": "Die Ausbildung dauert etwa drei Jahre. Man lernt Klettern, Erste Hilfe und wie man mit dem Hubschrauber arbeitet. Man muss sehr fit sein. Ich habe die Ausbildung mit 35 angefangen, das ist eher spät."
+      },
+      {
+       "sp": "Moderator",
+       "t": "Was sind die häufigsten Fehler der Wanderer?"
+      },
+      {
+       "sp": "Frau Lang",
+       "t": "Viele unterschätzen die Berge. Sie gehen mit Turnschuhen los oder ohne Regenjacke. Und viele starten zu spät am Tag. Wenn es dann dunkel wird, finden sie den Weg nicht mehr. Mein Tipp: Immer vorher das Wetter prüfen und jemandem sagen, wohin man geht."
+      },
+      {
+       "sp": "Moderator",
+       "t": "Hatten Sie schon einmal Angst bei einem Einsatz?"
+      },
+      {
+       "sp": "Frau Lang",
+       "t": "Ja, einmal. Wir mussten bei einem Gewitter einen Kletterer retten. Aber wir sind ein gutes Team, und am Ende ist alles gut gegangen. Danach war ich sehr stolz."
+      },
+      {
+       "sp": "Moderator",
+       "t": "Frau Lang, vielen Dank für das Gespräch."
+      }
+     ],
+     "items": [
+      {
+       "q": "Die Bergwacht hat im Winter die meisten Einsätze.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Die meisten Bergretter bekommen kein Geld für ihre Arbeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Frau Lang arbeitet hauptberuflich als Lehrerin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Bei einem Notruf werden die Helfer über das Handy informiert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Frau Langs Arbeitgeber hat kein Verständnis für ihr Ehrenamt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Die Ausbildung dauert ungefähr drei Jahre.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Frau Lang hat ihre Ausbildung sehr jung begonnen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Viele Wanderer haben nicht die richtige Kleidung dabei.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Frau Lang empfiehlt, vor einer Wanderung das Wetter zu prüfen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Frau Lang hatte noch nie Angst bei einem Einsatz.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H3-2",
+   "k": "hoeren3",
+   "mod": "Hörverstehen 3",
+   "n0": 56,
+   "w": 5,
+   "plays": 2,
+   "intro": "Sie hören fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie, ob die Aussagen 56–60 richtig oder falsch sind. Lesen Sie zuerst die Aussagen.",
+   "clips": [
+    {
+     "lines": [
+      {
+       "sp": "Ansage",
+       "t": "Achtung, eine Durchsage für Passagiere des Fluges LH 2024 nach Berlin: Ihr Flug hat Verspätung. Die neue Abflugzeit ist 17 Uhr 45. Das Boarding beginnt um 17 Uhr 15 an Gate B 12."
+      }
+     ],
+     "items": [
+      {
+       "q": "Der Flug nach Berlin startet später als geplant.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Frau",
+       "t": "Guten Tag, hier ist die Hausverwaltung Schmid. Am Donnerstag wird zwischen 8 und 12 Uhr das Wasser abgestellt, weil Rohre repariert werden. Bitte füllen Sie sich vorher etwas Wasser ab. Vielen Dank."
+      }
+     ],
+     "items": [
+      {
+       "q": "Am Donnerstagvormittag gibt es kein Wasser.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Mann",
+       "t": "Das Wetter für morgen: Im Süden Bayerns scheint den ganzen Tag die Sonne, die Temperaturen steigen auf 25 Grad. Erst am Abend kann es in den Bergen einzelne Gewitter geben."
+      }
+     ],
+     "items": [
+      {
+       "q": "Morgen regnet es den ganzen Tag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Ansage",
+       "t": "Liebe Kunden, der kleine Leon, vier Jahre alt, sucht seine Eltern. Leon wartet an der Information im Erdgeschoss."
+      }
+     ],
+     "items": [
+      {
+       "q": "Die Eltern von Leon sollen in den vierten Stock kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "lines": [
+      {
+       "sp": "Frau",
+       "t": "Hallo Frau Okafor, hier ist Martina von der Sprachschule Lingua. Ihr Kurs am Dienstag fällt leider aus, weil die Lehrerin krank ist. Die Stunde wird am Freitag zur gleichen Zeit nachgeholt."
+      }
+     ],
+     "items": [
+      {
+       "q": "Die Kursstunde wird an einem anderen Tag nachgeholt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "a": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "letters": [
+  {
+   "id": "t1",
+   "p": "Sie haben vor zwei Wochen bei der Firma „MöbelDirekt“ online einen Schreibtisch bestellt. Er ist heute angekommen, aber es gibt Probleme.\nSchreiben Sie an den Kundenservice:\n– Grund für Ihr Schreiben\n– Welche Probleme gibt es?\n– Was erwarten Sie jetzt von der Firma?\n– Wie und wann kann man Sie erreichen?\nSchreiben Sie etwas zu allen vier Punkten. Vergessen Sie nicht Anrede, Einleitung und Gruß. (mindestens ca. 100 Wörter, 30 Minuten)",
+   "m": "Sehr geehrte Damen und Herren,\nvor zwei Wochen habe ich bei Ihnen online einen Schreibtisch (Bestellnummer 48213) bestellt. Heute ist er angekommen, aber leider bin ich sehr unzufrieden.\nErstens ist die Tischplatte an einer Ecke beschädigt. Zweitens fehlen mehrere Schrauben, deshalb kann ich den Schreibtisch nicht aufbauen. Außerdem hat die Lieferung fünf Tage länger gedauert als versprochen.\nIch möchte Sie bitten, mir so schnell wie möglich eine neue Tischplatte und die fehlenden Schrauben zu schicken. Wenn das nicht möglich ist, möchte ich den Schreibtisch zurückgeben und mein Geld zurückbekommen.\nSie können mich unter der Nummer 0176 1234567 erreichen, am besten nach 17 Uhr. Natürlich können Sie mir auch eine E-Mail schreiben.\nIch freue mich auf Ihre baldige Antwort.\nMit freundlichen Grüßen\nBraun",
+   "tip": "In the telc letter, the four points carry the most marks (15 of 45). Use one short paragraph per point and the fixed opening and closing.",
+   "chk": [
+    "All four points covered, each in at least one sentence?",
+    "Right greeting and closing (formal: Sehr geehrte … / Mit freundlichen Grüßen)?",
+    "Linking words: deshalb, außerdem, trotzdem, weil, dass?",
+    "Verb in 2nd place, and at the end after weil/dass/wenn?",
+    "Umlauts and capital letters on nouns?"
+   ],
+   "mod": "telc Brief"
+  },
+  {
+   "id": "t2",
+   "p": "Sie haben in der Zeitung eine Anzeige für einen Abendkurs „Deutsch für den Beruf“ gelesen. Sie möchten mehr Informationen.\nSchreiben Sie an die Sprachschule:\n– Grund für Ihr Schreiben\n– Ihre Deutschkenntnisse und warum Sie den Kurs machen möchten\n– Fragen zu Kurszeiten und Kosten\n– Ob es eine Prüfung am Ende gibt\nSchreiben Sie etwas zu allen vier Punkten. Vergessen Sie nicht Anrede, Einleitung und Gruß. (mindestens ca. 100 Wörter, 30 Minuten)",
+   "m": "Sehr geehrte Damen und Herren,\nich habe in der Zeitung Ihre Anzeige für den Abendkurs „Deutsch für den Beruf“ gelesen und interessiere mich sehr dafür.\nIch lerne seit drei Jahren Deutsch und habe ungefähr das Niveau B1. Im Alltag komme ich gut zurecht, aber bei der Arbeit muss ich oft E-Mails schreiben und an Besprechungen teilnehmen. Deshalb möchte ich mein Deutsch für den Beruf verbessern.\nKönnten Sie mir bitte sagen, an welchen Tagen und um wie viel Uhr der Kurs stattfindet? Ich arbeite bis 17:30 Uhr. Außerdem möchte ich wissen, wie viel der Kurs kostet und ob das Lehrbuch im Preis enthalten ist.\nZum Schluss noch eine Frage: Gibt es am Ende des Kurses eine Prüfung oder ein Zertifikat?\nVielen Dank im Voraus für Ihre Antwort.\nMit freundlichen Grüßen\nBraun",
+   "tip": "In the telc letter, the four points carry the most marks (15 of 45). Use one short paragraph per point and the fixed opening and closing.",
+   "chk": [
+    "All four points covered, each in at least one sentence?",
+    "Right greeting and closing (formal: Sehr geehrte … / Mit freundlichen Grüßen)?",
+    "Linking words: deshalb, außerdem, trotzdem, weil, dass?",
+    "Verb in 2nd place, and at the end after weil/dass/wenn?",
+    "Umlauts and capital letters on nouns?"
+   ],
+   "mod": "telc Brief"
+  },
+  {
+   "id": "t3",
+   "p": "Ihre Freundin Katrin hat Ihnen geschrieben: Sie zieht nächsten Monat nach München und sucht eine Wohnung. Sie fragt, ob Sie ihr helfen können.\nAntworten Sie Katrin:\n– Freude über ihren Umzug\n– Tipps zur Wohnungssuche in München\n– Ihr Angebot: Wie können Sie helfen?\n– Vorschlag für ein Treffen\nSchreiben Sie etwas zu allen vier Punkten. Vergessen Sie nicht Anrede, Einleitung und Gruß. (mindestens ca. 100 Wörter, 30 Minuten)",
+   "m": "Liebe Katrin,\nvielen Dank für deine Nachricht! Ich freue mich riesig, dass du nach München ziehst. Endlich wohnen wir nicht mehr so weit voneinander entfernt!\nLeider ist die Wohnungssuche in München nicht einfach, weil die Mieten sehr hoch sind. Mein Tipp: Schau jeden Tag auf den bekannten Internetseiten und schreib sofort, wenn du eine gute Anzeige findest. Außerdem lohnt es sich, auch in kleineren Orten mit S-Bahn-Anschluss zu suchen, zum Beispiel in Weilheim. Dort ist es billiger.\nNatürlich helfe ich dir gern! Ich kann für dich Wohnungen besichtigen, wenn du noch nicht hier bist. Und wenn du am Anfang nichts findest, kannst du ein paar Tage bei uns wohnen.\nWollen wir uns treffen, wenn du hier bist? Wir könnten zusammen in einen Biergarten gehen.\nLiebe Grüße\nBraun",
+   "tip": "In the telc letter, the four points carry the most marks (15 of 45). Use one short paragraph per point and the fixed opening and closing.",
+   "chk": [
+    "All four points covered, each in at least one sentence?",
+    "Right greeting and closing (formal: Sehr geehrte … / Mit freundlichen Grüßen)?",
+    "Linking words: deshalb, außerdem, trotzdem, weil, dass?",
+    "Verb in 2nd place, and at the end after weil/dass/wenn?",
+    "Umlauts and capital letters on nouns?"
+   ],
+   "mod": "telc Brief"
+  },
+  {
+   "id": "t4",
+   "p": "In Ihrem Haus funktioniert seit einer Woche die Heizung nicht richtig. Sie haben den Hausmeister schon zweimal angerufen, aber nichts ist passiert.\nSchreiben Sie an Ihre Vermieterin, Frau Berger:\n– Grund für Ihr Schreiben\n– Was ist bis jetzt passiert?\n– Folgen für Sie und Ihre Familie\n– Was soll die Vermieterin jetzt tun?\nSchreiben Sie etwas zu allen vier Punkten. Vergessen Sie nicht Anrede, Einleitung und Gruß. (mindestens ca. 100 Wörter, 30 Minuten)",
+   "m": "Sehr geehrte Frau Berger,\nleider muss ich mich heute bei Ihnen beschweren, weil die Heizung in meiner Wohnung seit einer Woche nicht richtig funktioniert.\nIch habe den Hausmeister schon zweimal angerufen, zuletzt am Montag. Er hat versprochen, sich darum zu kümmern, aber bis heute ist niemand gekommen.\nFür uns ist das ein großes Problem. In der Wohnung sind es nur noch 16 Grad, und meine Frau ist schon erkältet. Abends sitzen wir mit Jacken im Wohnzimmer.\nDeshalb bitte ich Sie, so schnell wie möglich einen Handwerker zu schicken. Ich bin jeden Tag ab 16 Uhr zu Hause. Falls die Reparatur länger dauert, wäre ich Ihnen dankbar, wenn Sie uns eine elektrische Heizung leihen könnten.\nIch hoffe auf eine schnelle Lösung.\nMit freundlichen Grüßen\nBraun",
+   "tip": "In the telc letter, the four points carry the most marks (15 of 45). Use one short paragraph per point and the fixed opening and closing.",
+   "chk": [
+    "All four points covered, each in at least one sentence?",
+    "Right greeting and closing (formal: Sehr geehrte … / Mit freundlichen Grüßen)?",
+    "Linking words: deshalb, außerdem, trotzdem, weil, dass?",
+    "Verb in 2nd place, and at the end after weil/dass/wenn?",
+    "Umlauts and capital letters on nouns?"
+   ],
+   "mod": "telc Brief"
+  }
+ ],
+ "sprechen": [
+  {
+   "mod": "telc Sprechen 1",
+   "p": "Teil 1 · Kontaktaufnahme (ca. 3 Min.): Lernen Sie Ihre Gesprächspartnerin oder Ihren Gesprächspartner kennen. Sprechen Sie über: Name, Herkunft, Wohnort, Familie, Beruf, Sprachen, Freizeit, Pläne. Stellen Sie auch Fragen.",
+   "m": "Ich heiße Braun und komme aus den USA. Seit einigen Jahren wohne ich in Bayern, in der Nähe von Weilheim. Ich arbeite als … und bald heirate ich meine Partnerin. Deutsch lerne ich, weil ich hier richtig ankommen möchte. In meiner Freizeit wandere ich gern in den Bergen. Und du? Woher kommst du, und was machst du beruflich? Wie lange lernst du schon Deutsch?",
+   "tip": "Teil 1 is a conversation, not a monologue: after 2 or 3 sentences, ask a question back (Und du? Wie ist das bei dir?).",
+   "chk": [
+    "Did you give at least 5 facts about yourself?",
+    "Did you ask your partner at least 2 questions?",
+    "Did you react to their answers (Ach, interessant! Das kenne ich auch.)?"
+   ]
+  },
+  {
+   "mod": "telc Sprechen 2",
+   "p": "Teil 2 · Gespräch über ein Thema (ca. 6 Min.): Sie haben einen kurzen Text gelesen: „Immer mehr Familien kaufen Lebensmittel online. Das spart Zeit, aber kleine Geschäfte verlieren Kunden.“ Erzählen Sie, worum es in Ihrem Text geht. Sagen Sie Ihre Meinung, erzählen Sie von Ihren Erfahrungen, und fragen Sie Ihren Partner nach seiner Meinung.",
+   "m": "In meinem Text geht es darum, dass immer mehr Familien ihre Lebensmittel im Internet bestellen. Ein Vorteil ist, dass man viel Zeit spart. Ein Nachteil ist aber, dass kleine Geschäfte Kunden verlieren. Ich persönlich kaufe lieber im Supermarkt oder auf dem Markt ein, weil ich Obst und Gemüse vorher sehen möchte. Nur schwere Sachen wie Getränke bestelle ich manchmal online. Wie ist das bei dir? Kaufst du auch online ein?",
+   "tip": "Structure: 1) Worum geht es? 2) Meinung mit weil. 3) Eigene Erfahrung. 4) Frage an den Partner. Then react to what they say.",
+   "chk": [
+    "Did you summarise the text in 1–2 sentences (In meinem Text geht es um …)?",
+    "Did you give your opinion with a reason?",
+    "Did you talk about your own experience?",
+    "Did you ask your partner for their opinion?"
+   ]
+  },
+  {
+   "mod": "telc Sprechen 2",
+   "p": "Teil 2 · Gespräch über ein Thema (ca. 6 Min.): Sie haben einen kurzen Text gelesen: „Viele junge Erwachsene wohnen bis 25 oder länger bei ihren Eltern. Sie sparen Geld, werden aber später selbstständig.“ Erzählen Sie, worum es in Ihrem Text geht. Sagen Sie Ihre Meinung, erzählen Sie von Ihren Erfahrungen, und fragen Sie Ihren Partner nach seiner Meinung.",
+   "m": "In meinem Text geht es darum, dass viele junge Leute sehr lange bei ihren Eltern wohnen. Einerseits sparen sie viel Geld, weil die Mieten so hoch sind. Andererseits lernen sie später, selbst zu kochen, zu putzen und ihre Rechnungen zu bezahlen. Ich bin mit 19 ausgezogen, und das war am Anfang schwer, aber ich habe viel gelernt. Ich finde, man sollte ausziehen, wenn man genug verdient. Wie war das bei dir? Wann bist du ausgezogen?",
+   "tip": "Einerseits … andererseits … is a great B1 structure for showing both sides quickly.",
+   "chk": [
+    "Did you summarise the text?",
+    "Did you give both sides (einerseits/andererseits)?",
+    "Did you share your own experience?",
+    "Did you ask your partner a question?"
+   ]
+  },
+  {
+   "mod": "telc Sprechen 3",
+   "p": "Teil 3 · Gemeinsam eine Aufgabe lösen (ca. 6 Min.): Eine Kollegin geht in Rente. Planen Sie zusammen eine kleine Abschiedsfeier im Büro. Sprechen Sie über: Wann? Wo? Essen und Getränke? Geschenk? Wer macht was?",
+   "m": "Ich schlage vor, dass wir die Feier am Freitagnachmittag machen, dann haben alle Zeit. Was meinst du? … Gute Idee, im Besprechungsraum ist genug Platz. Beim Essen finde ich, jeder könnte etwas mitbringen, zum Beispiel Kuchen oder Salat. Und als Geschenk? Sie fährt doch gern Fahrrad – wie wäre es mit einem Gutschein für eine Radtour? … Das finde ich nicht so gut, das ist zu teuer. Lass uns lieber … Okay, also: Ich kümmere mich um das Geschenk, und du schreibst die Einladung. Einverstanden?",
+   "tip": "Teil 3 marks your interaction: suggest (Ich schlage vor …), react (Gute Idee! / Das finde ich nicht so gut, weil …), and agree on who does what at the end.",
+   "chk": [
+    "Did you make at least 3 suggestions?",
+    "Did you agree AND disagree politely at least once?",
+    "Did you end with a clear plan (Ich mache …, du machst …)?"
+   ]
+  },
+  {
+   "mod": "telc Sprechen 3",
+   "p": "Teil 3 · Gemeinsam eine Aufgabe lösen (ca. 6 Min.): Ein Freund zieht nächsten Samstag um. Planen Sie zusammen, wie Sie ihm helfen. Sprechen Sie über: Wann treffen Sie sich? Transport? Was bringen Sie mit? Essen für die Helfer? Wer hilft noch?",
+   "m": "Wollen wir uns am Samstag schon um acht Uhr treffen? Dann sind wir am Nachmittag fertig. … Stimmt, acht ist vielleicht zu früh, sagen wir halb neun. Für den Transport könnten wir einen Transporter mieten. Ich habe einen Führerschein, ich kann fahren. Kannst du Kartons und Werkzeug mitbringen? Mittags könnten wir Pizza bestellen. Und wer hilft noch? Ich frage Thomas, und du fragst deinen Bruder, okay?",
+   "tip": "Use modal verbs for suggestions: Wir könnten …, Sollen wir …?, Kannst du …? and close with a summary.",
+   "chk": [
+    "Did you cover all five points?",
+    "Did you react to your partner before giving your own idea?",
+    "Did you summarise the plan at the end?"
+   ]
+  }
+ ]
+}
