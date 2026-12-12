@@ -189,10 +189,11 @@ function nextSkill() {
 function buildMix() {
   const n = S.settings.mix;
   const q = [];
-  balanced(vocabPool().filter(x => !heldBack(x.k)), Math.max(2, n - 3), x => x.k).forEach(c => q.push({ t: 'vocab', c }));
+  balanced(vocabPool().filter(x => !heldBack(x.k)), Math.max(2, n - ((DATA.grammar.fehler || []).length ? 4 : 3)), x => x.k).forEach(c => q.push({ t: 'vocab', c }));
   choose(decodePool(), 1, x => x.k).forEach(c => q.push({ t: 'decode', c }));
   const lidLeft = Math.max(1, Math.min(2, 5 - ((S.days[today()] || {}).lid || 0)));
   lidPick(lidLeft).forEach(c => q.push({ t: 'lid', c })); // continues where the lessons left off
+  if ((DATA.grammar.fehler || []).length) q.push({ t: 'fe', c: fehlerPick() }); // one of Braun's own letter mistakes per mix
   const sk = nextSkill(); q.push(skillItem(sk));
   return q;
 }
@@ -273,6 +274,7 @@ function home() {
       <button class="tile" data-go="tests"><b>📝 Probetests</b><span>B1 & Einbürgerungstest mit Ergebnis</span></button>
       <button class="tile" data-go="exam"><b>🎯 telc B1</b><span>Lesen, Sprachbausteine, Hören, Brief, Sprechen im Prüfungsformat</span></button>
       <button class="tile" data-go="lid"><b>Leben in Deutschland</b><span>Lektionen + Fragen · ${lidDone}/${lidAll.length} beantwortet</span></button>
+      <button class="tile" data-go="fehler"><b>✍️ Meine Fehler</b><span>${(DATA.grammar.fehler || []).length} Sätze aus deinen Briefen · ${fehlerWeak()} noch schwach</span></button>
       <button class="tile" data-go="grammar"><b>Grammatik-Training</b><span>Ein Thema, so lange du willst</span></button>
     </div>
     <details style="margin-top:12px"><summary>Mehr üben</summary>
@@ -347,7 +349,7 @@ function renderItem() {
   stopSpeech();
   slipInLater();
   const it = session.q[session.pos];
-  ({ vocab: (c) => vVocab(c, it.lt), decode: vDecode, lid: vLid, lesen: vLesen, hoeren: vHoeren, schreiben: vSchreiben, sprechen: vSprechen, party: vParty, wb: vWb, hb1: vHb1, tq: vTq, telc: vTelc })[it.t](it.c);
+  ({ vocab: (c) => vVocab(c, it.lt), decode: vDecode, lid: vLid, lesen: vLesen, hoeren: vHoeren, schreiben: vSchreiben, sprechen: vSprechen, party: vParty, wb: vWb, hb1: vHb1, tq: vTq, telc: vTelc, fe: vFe })[it.t](it.c);
   window.scrollTo(0, 0);
 }
 
@@ -418,6 +420,12 @@ const stripTags = h => { const d = document.createElement('div'); d.innerHTML = 
 function vTq(c) {
   mc({ tag: c.tag, head: `<p class="sentence" style="font-size:20px">${c.html}</p>`, options: c.o, answer: c.a,
     after: c.why ? `<p class="small" style="margin-top:8px">${c.why}</p>` : '', onDone: ok => next(ok) });
+}
+
+/* --- Meine Fehler (one item in the mix) --- */
+function vFe(c) {
+  mc({ tag: `Meine Fehler · ${c.c}`, head: `<p class="sentence" style="font-size:19px">${c.t.replace(/___/g, '<b>_____</b>')}</p>`, options: c.o, answer: 0,
+    after: `<p class="small" style="margin-top:8px">${esc(c.w)}</p>${yourSlip(c)}`, onDone: ok => { fehlerRecord(c.id, ok); next(ok); } });
 }
 
 /* --- Entschlüsseln --- */
@@ -1112,7 +1120,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-start]'); if (s) return startSession(s.dataset.start);
   const g = e.target.closest('[data-go]'); if (!g) return;
   clearInterval(window._tick);
-  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView })[g.dataset.go]();
+  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler') })[g.dataset.go]();
 });
 
 async function boot() {

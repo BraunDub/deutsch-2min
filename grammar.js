@@ -144,6 +144,38 @@ BANK_TOPICS.forEach(([id, title, sub, lv, rule]) => TOPICS.push({
   }
 }));
 
+/* Meine Fehler: Braun's own slips from graded telc letters (data/grammar.json → fehler).
+   Weighted pick: unseen 3, each miss adds weight, each right answer lowers it, so weak spots come back most. */
+function fehlerPick(excludeId) {
+  const L = G().fehler || [], st = S.fe || {};
+  const w = x => { const s = st[x.id]; return s ? (1 + 3 * s.miss) / (1 + s.ok) : 3; };
+  const pool = L.length > 1 ? L.filter(x => x.id !== excludeId) : L;
+  let r = Math.random() * pool.reduce((a, x) => a + w(x), 0);
+  for (const x of pool) { r -= w(x); if (r <= 0) return x; }
+  return pool[pool.length - 1];
+}
+function fehlerRecord(id, ok) { const s = (S.fe ||= {})[id] ||= { ok: 0, miss: 0 }; if (ok) s.ok++; else s.miss++; save(); }
+function fehlerWeak() { const st = S.fe || {}; return (G().fehler || []).filter(x => st[x.id] && st[x.id].miss > st[x.id].ok).length; }
+const yourSlip = x => x.y ? `<p class="small muted" style="margin-top:6px">Dein Fehler im Brief: <s>${esc(x.y)}</s></p>` : '';
+const FEHLER_RULE = `<p><b>Vor dem Abgeben prüfen:</b></p><ol class="small" style="padding-left:20px;margin:6px 0">
+  <li><b>Verb an Position 2</b> nach Deshalb, Deswegen, Leider, Außerdem, Heute: <i>Deswegen <b>hat</b> mein Arzt …</i></li>
+  <li><b>Verb am Ende</b> nach weil, dass, wenn, ob, obwohl: <i>…, dass ich keinen Sport machen <b>darf</b>.</i></li>
+  <li><b>Präposition → Kasus:</b> aus, bei, mit, nach, seit, von, zu + Dativ · durch, für, gegen, ohne, um + Akkusativ</li>
+  <li><b>Groß:</b> Satzanfang, Nomen, formelles Sie/Ihnen/Ihr. Nach dem Komma in der Anrede klein weiter.</li>
+  <li><b>Schreibung:</b> sch (nie sh), ü ö ä ß von Hand (nie ue/oe), Arzt</li></ol>
+  <p class="small"><a href="https://claude.ai/artifact/CtBhXBhpAqbcyW7a7zj9aV" target="_blank" rel="noopener">Ganzer Spickzettel ↗</a></p>`;
+TOPICS.unshift({
+  id: 'fehler', lv: 'B1', title: 'Meine Fehler', sub: 'Deine typischen Fehler aus den Briefen',
+  rule: FEHLER_RULE,
+  gen() {
+    const last = drillState && drillState.it && drillState.it.src;
+    const x = fehlerPick(last && last.id);
+    const why = esc(x.w) + yourSlip(x);
+    if (x.s && Math.random() < 0.5) return { order: { m: x.m, c: x.conj, s: x.s, en: x.en }, a: x.s.join(' '), why, src: x, fe: true };
+    return { mc: x.o, html: x.t, tag: x.c, a: x.o[0], exact: true, why, src: x, fe: true };
+  }
+});
+
 function artTable() {
   return `<table class="gt"><tr><th></th><th>m</th><th>f</th><th>n</th></tr>
     <tr><td>Nom.</td><td>der / ein</td><td>die / eine</td><td>das / ein</td></tr>
@@ -169,9 +201,9 @@ function grammarHome() {
   $app.innerHTML = `
     <div class="top"><button class="iconbtn" data-go="home" aria-label="Zurück">←</button><h1 style="flex:1">Grammatik-Training</h1></div>
     <p class="small muted" style="margin:10px 0 14px">Wähle ein Thema und übe so lange du willst. Alle Themen gehören zur Grammatik der B1-Prüfung (A1/A2 = Grundlagen, die im B1-Test vorausgesetzt werden).</p>
-    ${[['B1-Themen', t => t.lv === 'B1'], ['Grundlagen (A1–A2)', t => t.lv !== 'B1']].map(([h, f]) => `<h2>${h}</h2>
+    ${[['Meine Fehler', t => t.id === 'fehler'], ['B1-Themen', t => t.lv === 'B1' && t.id !== 'fehler'], ['Grundlagen (A1–A2)', t => t.lv !== 'B1']].map(([h, f]) => `<h2>${h}</h2>
     <div class="stack">${TOPICS.filter(f).map(t => { const s = st[t.id]; return `<button class="tile" data-drill="${t.id}" style="width:100%;min-height:0">
-      <b>${t.title} ${lvBadge(t.lv)}</b><span>${t.sub}${s ? ` · ${s.ok}/${s.n} richtig` : ''}</span></button>`; }).join('')}</div>`).join('')}`;
+      <b>${t.title} ${lvBadge(t.lv)}</b><span>${t.id === 'fehler' ? `${(G().fehler || []).length} Sätze aus deinen Briefen · ${fehlerWeak()} noch schwach` : t.sub}${s ? ` · ${s.ok}/${s.n} richtig` : ''}</span></button>`; }).join('')}</div>`).join('')}`;
   document.querySelectorAll('[data-drill]').forEach(b => b.onclick = () => drill(b.dataset.drill));
 }
 
@@ -191,6 +223,9 @@ function drillNext(showRule) {
       <p class="small muted">${esc(it.order.en)}. Tippe die Wörter in der richtigen Reihenfolge.</p>
       <div id="bank">${shuffle(it.order.s.map((w, i) => i)).map(i => `<button class="chip" data-w="${esc(it.order.s[i])}">${esc(it.order.s[i])}</button>`).join('')}</div>
       <button class="btn ghost small" id="undo" style="margin-top:10px;padding:8px">↺ Zurücksetzen</button>`;
+  } else if (it.mc) {
+    body = `<p class="small muted">${esc(it.tag)}</p><p class="sentence" style="font-size:19px">${it.html.replace(/___/g, '<b>_____</b>')}</p>
+      <div id="opts">${shuffle(it.mc.map((o, i) => i)).map(i => `<button class="opt" data-i="${i}">${esc(it.mc[i])}</button>`).join('')}</div>`;
   } else if (it.inline) {
     body = `<p class="sentence" style="font-size:20px;line-height:2.2">${it.html}</p>`;
   } else {
@@ -215,20 +250,26 @@ function drillNext(showRule) {
     document.querySelectorAll('.chip').forEach(ch => ch.onclick = () => { built.push(ch.dataset.w); ch.disabled = true; draw(); });
     document.getElementById('undo').onclick = () => { built.length = 0; document.querySelectorAll('.chip').forEach(c => c.disabled = false); draw(); };
     drillState.getAnswer = () => built.join(' ');
+  } else if (it.mc) {
+    document.getElementById('chk').style.display = 'none';
+    document.querySelectorAll('#opts .opt').forEach(b => b.onclick = () => { drillState.picked = +b.dataset.i; drillCheck(); });
+    drillState.getAnswer = () => it.mc[drillState.picked];
   } else drillState.getAnswer = () => [...document.querySelectorAll('.gap')].map(g => g.value.trim()).join(' ');
   document.getElementById('chk').onclick = drillCheck;
 }
 function drillCheck() {
   const { it, t } = drillState;
   const got = drillState.getAnswer();
-  const ok = norm(got) === norm(it.a) || (it.alt || []).some(a => norm(a) === norm(got));
+  const ok = it.exact ? got === it.a : norm(got) === norm(it.a) || (it.alt || []).some(a => norm(a) === norm(got));
+  if (it.fe) fehlerRecord(it.src.id, ok);
+  if (it.mc) document.querySelectorAll('#opts .opt').forEach(b => { b.disabled = true; if (+b.dataset.i === 0) b.classList.add('right'); else if (+b.dataset.i === drillState.picked) b.classList.add('wrong'); });
   drillState.n++; if (ok) drillState.ok++;
   const s = (S.gram ||= {})[t.id] ||= { n: 0, ok: 0 }; s.n++; if (ok) s.ok++;
   recordItem(ok, 'gram');
   document.querySelectorAll('.gap').forEach(gap => { gap.classList.add(ok ? 'right' : 'wrong'); gap.disabled = true; });
   document.querySelector('.pill').textContent = `${drillState.ok}/${drillState.n}`;
   document.getElementById('fb').innerHTML = `<p class="feedback">${ok ? '✅ Richtig!' : `❌ Richtig wäre: <b>${esc(it.a)}</b>`}</p><p class="small">${it.why}</p>`;
-  const b = document.getElementById('chk'); b.textContent = 'Weiter →'; b.onclick = () => drillNext(false);
+  const b = document.getElementById('chk'); b.style.display = ''; b.textContent = 'Weiter →'; b.onclick = () => drillNext(false);
   b.focus({ preventScroll: true });
 }
 function drillDone() {
