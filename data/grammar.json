@@ -1937,5 +1937,757 @@
 "w": "Nebensatz: werden am Ende"
 }
 ]
+},
+"fehler": [
+{
+"c": "Verbposition",
+"m": "",
+"conj": "Deswegen",
+"s": [
+"muss",
+"ich",
+"zu Hause",
+"bleiben"
+],
+"en": "That's why I have to stay at home",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(That's why I have to stay at home)</span>",
+"o": [
+"Deswegen muss ich zu Hause bleiben.",
+"Deswegen ich muss zu Hause bleiben.",
+"Deswegen, ich muss zu Hause bleiben."
+],
+"w": "Deswegen takes position 1, so the verb comes straight after it (position 2), then the subject.",
+"y": "Deswegen, mein Arzt hat mir gesagt …",
+"id": "f1"
+},
+{
+"c": "Verbposition",
+"m": "",
+"conj": "Leider",
+"s": [
+"kann",
+"ich",
+"nicht",
+"trainieren"
+],
+"en": "Unfortunately I can't train",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(Unfortunately I can't train)</span>",
+"o": [
+"Leider kann ich nicht trainieren.",
+"Leider ich kann nicht trainieren.",
+"Leider, ich kann nicht trainieren."
+],
+"w": "Leider is position 1, so the verb kann comes next.",
+"y": "leider ich kann nicht trainieren",
+"id": "f2"
+},
+{
+"c": "Verbposition",
+"m": "",
+"conj": "Deshalb",
+"s": [
+"möchte",
+"ich",
+"meinen Vertrag",
+"pausieren"
+],
+"en": "That's why I'd like to pause my contract",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(That's why I'd like to pause my contract)</span>",
+"o": [
+"Deshalb möchte ich meinen Vertrag pausieren.",
+"Deshalb ich möchte meinen Vertrag pausieren.",
+"Deshalb ich meinen Vertrag pausieren möchte."
+],
+"w": "Deshalb = position 1, verb 2nd. It is not a weil-word, so the verb does not go to the end.",
+"y": "Deshalb ich möchte …",
+"id": "f3"
+},
+{
+"c": "Verbposition",
+"m": "Mein Arzt hat gesagt,",
+"conj": "dass",
+"s": [
+"ich",
+"keinen Sport",
+"machen",
+"darf"
+],
+"en": "My doctor said I'm not allowed to do sport",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(My doctor said I'm not allowed to do sport)</span>",
+"o": [
+"Mein Arzt hat gesagt, dass ich keinen Sport machen darf.",
+"Mein Arzt hat gesagt, dass ich darf keinen Sport machen.",
+"Mein Arzt hat gesagt, dass darf ich keinen Sport machen."
+],
+"w": "dass sends the conjugated verb (darf) to the very end.",
+"y": "dass ich muss drei Monaten erholen",
+"id": "f4"
+},
+{
+"c": "Verbposition",
+"m": "Ich schreibe Ihnen,",
+"conj": "weil",
+"s": [
+"ich",
+"ein Problem",
+"habe"
+],
+"en": "I'm writing because I have a problem",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(I'm writing because I have a problem)</span>",
+"o": [
+"Ich schreibe Ihnen, weil ich ein Problem habe.",
+"Ich schreibe Ihnen, weil ich habe ein Problem.",
+"Ich schreibe Ihnen, weil habe ich ein Problem."
+],
+"w": "weil sends the verb to the end.",
+"y": "weil ich habe ein Problem",
+"id": "f5"
+},
+{
+"c": "Verbposition",
+"m": "Ich kann nicht kommen,",
+"conj": "weil",
+"s": [
+"meine Mutter",
+"im Krankenhaus",
+"ist"
+],
+"en": "I can't come because my mother is in hospital",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(I can't come because my mother is in hospital)</span>",
+"o": [
+"Ich kann nicht kommen, weil meine Mutter im Krankenhaus ist.",
+"Ich kann nicht kommen, weil meine Mutter ist im Krankenhaus.",
+"Ich kann nicht kommen, weil ist meine Mutter im Krankenhaus."
+],
+"w": "weil → verb last, even when the subject is long (meine Mutter).",
+"id": "f6"
+},
+{
+"c": "Verbposition",
+"m": "Ich bin gestürzt",
+"conj": "und",
+"s": [
+"habe",
+"mir",
+"das Knie",
+"verletzt"
+],
+"en": "I fell and hurt my knee",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(I fell and hurt my knee)</span>",
+"o": [
+"Ich bin gestürzt und habe mir das Knie verletzt.",
+"Ich bin gestürzt und habe ich mir das Knie verletzt.",
+"Ich bin gestürzt und ich mir das Knie verletzt habe."
+],
+"w": "und, aber, oder, denn are position 0: no inversion after them. Same subject, so you can drop ich.",
+"y": "und habe ich meinen Knie verletzt",
+"id": "f7"
+},
+{
+"c": "Verbposition",
+"m": "",
+"conj": "Außerdem",
+"s": [
+"habe",
+"ich",
+"eine Frage"
+],
+"en": "I also have a question",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(I also have a question)</span>",
+"o": [
+"Außerdem habe ich eine Frage.",
+"Außerdem ich habe eine Frage.",
+"Außerdem, ich habe eine Frage."
+],
+"w": "Außerdem = position 1, verb 2nd.",
+"id": "f8"
+},
+{
+"c": "Verbposition",
+"m": "Ich weiß noch nicht,",
+"conj": "ob",
+"s": [
+"ich",
+"am Samstag",
+"kommen",
+"kann"
+],
+"en": "I don't know yet if I can come on Saturday",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(I don't know yet if I can come on Saturday)</span>",
+"o": [
+"Ich weiß noch nicht, ob ich am Samstag kommen kann.",
+"Ich weiß noch nicht, ob ich kann am Samstag kommen.",
+"Ich weiß noch nicht, ob kann ich am Samstag kommen."
+],
+"w": "ob → verb last. With a modal: infinitive, then the modal (kommen kann).",
+"id": "f9"
+},
+{
+"c": "Verbposition",
+"m": "",
+"conj": "Heute",
+"s": [
+"schreibe",
+"ich",
+"Ihnen",
+"wegen meines Vertrags"
+],
+"en": "Today I'm writing to you about my contract",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(Today I'm writing to you about my contract)</span>",
+"o": [
+"Heute schreibe ich Ihnen wegen meines Vertrags.",
+"Heute ich schreibe Ihnen wegen meines Vertrags.",
+"Heute, ich schreibe Ihnen wegen meines Vertrags."
+],
+"w": "A time word at the start is position 1: verb next.",
+"id": "f10"
+},
+{
+"c": "Verbposition",
+"m": "Ich hoffe,",
+"conj": "dass",
+"s": [
+"es",
+"dir",
+"gut",
+"geht"
+],
+"en": "I hope you're well",
+"t": "Welcher Satz ist richtig? <span class=\"muted small\">(I hope you're well)</span>",
+"o": [
+"Ich hoffe, dass es dir gut geht.",
+"Ich hoffe, dass es geht dir gut.",
+"Ich hoffe, dass geht es dir gut."
+],
+"w": "dass → verb last.",
+"id": "f11"
+},
+{
+"c": "Verbposition",
+"t": "Ich habe ein paar Geschichten, ___ du lustig finden wirst.",
+"o": [
+"die",
+"dass",
+"was"
+],
+"w": "When the clause describes a noun (Geschichten), use a relative pronoun: plural → die. dass never refers back to a noun.",
+"y": "… Geschichte, dass du lustig finden wirst",
+"id": "f12"
+},
+{
+"c": "Verbposition",
+"t": "Obwohl ich krank bin, ___",
+"o": [
+"gehe ich zur Arbeit.",
+"ich gehe zur Arbeit.",
+"ich zur Arbeit gehe."
+],
+"w": "A whole subordinate clause in front counts as position 1, so the main clause starts with its verb.",
+"id": "f13"
+},
+{
+"c": "Verbposition",
+"t": "Wenn Freitag nicht passt, ___",
+"o": [
+"schreib mir einfach.",
+"du schreib mir einfach.",
+"mir einfach schreib."
+],
+"w": "Imperative (du): the verb comes first, with no du.",
+"id": "f14"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Meine Mutter ist krank. Ich muss ___ bleiben.",
+"o": [
+"bei ihr",
+"mit sie",
+"mit ihr"
+],
+"w": "You stay bei someone, and bei takes Dativ: sie → ihr.",
+"y": "ich muss mit sie bleiben",
+"id": "f15"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Kommst du mit ___?",
+"o": [
+"mir",
+"mich",
+"ich"
+],
+"w": "mit + Dativ: ich → mir.",
+"y": "mit mich",
+"id": "f16"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Das ist sehr wichtig für ___.",
+"o": [
+"mich",
+"mir",
+"ich"
+],
+"w": "für + Akkusativ: ich → mich.",
+"y": "für mir",
+"id": "f17"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich möchte wieder ___ Fitnessstudio gehen.",
+"o": [
+"ins",
+"in",
+"im"
+],
+"w": "gehen = wohin? → in + Akkusativ: in das → ins.",
+"y": "in Fitnessstudio gehen",
+"id": "f18"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich trainiere dreimal pro Woche ___ Fitnessstudio.",
+"o": [
+"im",
+"ins",
+"in"
+],
+"w": "trainieren = wo? → in + Dativ: in dem → im.",
+"id": "f19"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich habe mir ___ Knie verletzt.",
+"o": [
+"das",
+"den",
+"der"
+],
+"w": "das Knie is neuter.",
+"y": "meinen Knie / Der Knie tut weh",
+"id": "f20"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Vielen Dank für ___ Verständnis.",
+"o": [
+"Ihr",
+"Ihren",
+"ihre"
+],
+"w": "das Verständnis (neuter), Akkusativ after für → Ihr. Formal Ihr takes a capital.",
+"y": "für ihren Verständnis",
+"id": "f21"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Bitte geben Sie mir ___ Rückmeldung.",
+"o": [
+"eine",
+"ein",
+"einen"
+],
+"w": "die Rückmeldung: words ending in -ung are always feminine.",
+"y": "ein Ruckmeldung",
+"id": "f22"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich darf drei ___ keinen Sport machen.",
+"o": [
+"Monate",
+"Monaten",
+"Monat"
+],
+"w": "A time span takes Akkusativ: drei Monate. The -n plural only comes with Dativ (seit drei Monaten).",
+"y": "drei Monaten erholen",
+"id": "f23"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich schreibe Ihnen ___ meines Vertrags.",
+"o": [
+"wegen",
+"über",
+"mit"
+],
+"w": "wegen + Genitiv (meines Vertrags). Also correct: über meinen Vertrag (Akkusativ).",
+"y": "ueber meinem Vertrag",
+"id": "f24"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Meine Mutter braucht Hilfe ___ Arzt und mit der Krankenkasse.",
+"o": [
+"beim",
+"mit dem",
+"zum"
+],
+"w": "You get help bei someone: bei dem → beim.",
+"y": "Hilfe mit dem Artzt",
+"id": "f25"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Können wir ___ am Montag im Café treffen?",
+"o": [
+"uns",
+"sich",
+"euch"
+],
+"w": "sich treffen is reflexive: wir → uns.",
+"y": "können wir … im Cafe treffen",
+"id": "f26"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Am Wochenende fahre ich ___ meinem Bruder.",
+"o": [
+"zu",
+"nach",
+"bei"
+],
+"w": "zu for people, nach for cities and countries.",
+"id": "f27"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich bin seit ___ Jahr Mitglied.",
+"o": [
+"einem",
+"ein",
+"einen"
+],
+"w": "seit + Dativ: das Jahr → seit einem Jahr.",
+"id": "f28"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Wir gehen ohne ___ Freund ins Kino.",
+"o": [
+"meinen",
+"meinem",
+"mein"
+],
+"w": "ohne + Akkusativ, der Freund → meinen.",
+"id": "f29"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich komme gerade aus ___ Arbeit.",
+"o": [
+"der",
+"die",
+"den"
+],
+"w": "aus + Dativ, die Arbeit → der.",
+"id": "f30"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich freue mich ___ Ihre Antwort.",
+"o": [
+"auf",
+"über",
+"für"
+],
+"w": "sich freuen auf = looking forward to something that hasn't happened yet.",
+"id": "f31"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig?",
+"o": [
+"Schreibtisch",
+"Screibtisch",
+"Shreibtisch"
+],
+"w": "Always sch: s + c + h.",
+"y": "Screibtisch",
+"id": "f32"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig?",
+"o": [
+"Krankschreibung",
+"Krankscrheibung",
+"Krankshreibung"
+],
+"w": "sch first, then r: krank + schreiben + -ung.",
+"y": "Krankscrheibung",
+"id": "f33"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig?",
+"o": [
+"Arzt",
+"Artzt",
+"Arst"
+],
+"w": "No t before the z.",
+"y": "Artzt (in two letters)",
+"id": "f34"
+},
+{
+"c": "Rechtschreibung",
+"t": "Ich ___ Ihnen heute, weil … (schreiben, jetzt)",
+"o": [
+"schreibe",
+"schriebe",
+"shreibe"
+],
+"w": "ei = present (schreibe), ie = past (schrieb).",
+"y": "Ich schriebe Ihnen",
+"id": "f35"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig?",
+"o": [
+"Autounfall",
+"Autouenfall",
+"Autounfal"
+],
+"w": "der Unfall: un- + Fall.",
+"y": "Autouenfall",
+"id": "f36"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig? (auf Papier)",
+"o": [
+"Rückmeldung",
+"Ruckmeldung",
+"Rueckmeldung"
+],
+"w": "On paper write ü. Leaving it out changes the word, and ue looks unfinished in a handwritten exam.",
+"y": "Ruckmeldung",
+"id": "f37"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig? (auf Papier)",
+"o": [
+"Verständnis",
+"Verstandnis",
+"Verstaendnis"
+],
+"w": "verstehen → das Verständnis, with ä.",
+"y": "Verstandnis",
+"id": "f38"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig?",
+"o": [
+"wunderbar",
+"wünderbar",
+"wuenderbar"
+],
+"w": "das Wunder → wunderbar: no umlaut.",
+"y": "wuenderbares",
+"id": "f39"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig?",
+"o": [
+"groß",
+"gross",
+"gros"
+],
+"w": "ß after a long vowel or a diphthong: groß, Grüße, Straße.",
+"y": "gross",
+"id": "f40"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig?",
+"o": [
+"Entschuldigung",
+"Entshuldigung",
+"Entschuldiegung"
+],
+"w": "sch, and a short u-i: Ent-schul-di-gung.",
+"id": "f41"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig? (auf Papier)",
+"o": [
+"Grüße",
+"Gruesse",
+"Grüsse"
+],
+"w": "ü + ß: Grüße.",
+"y": "Gruessen",
+"id": "f42"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig?",
+"o": [
+"Geburtstagseinladung",
+"Geburstgageinleidung",
+"Geburtstageinladung"
+],
+"w": "Geburt + s + Tag + s + Einladung. Easier: die Einladung zu deiner Geburtstagsfeier.",
+"y": "Geburstgageinleidung",
+"id": "f43"
+},
+{
+"c": "Groß/klein",
+"t": "Welcher Briefanfang ist richtig?",
+"o": [
+"Sehr geehrte Damen und Herren, ich schreibe Ihnen …",
+"Sehr geehrte Damen und Herren, Ich schreibe Ihnen …"
+],
+"w": "After the comma in the Anrede the letter carries on in lowercase (unless the word is a noun or Sie).",
+"y": "Herren, Ich schriebe Ihnen",
+"id": "f44"
+},
+{
+"c": "Groß/klein",
+"t": "Welcher Gruß ist richtig?",
+"o": [
+"Mit freundlichen Grüßen",
+"Mit Freundlichen Grüßen,",
+"Mit freunlichen Grüßen"
+],
+"w": "freundlichen is an adjective, so it's lowercase. Don't forget the d, and no comma after the Gruß.",
+"y": "Mit Freunlichen Gruessen,",
+"id": "f45"
+},
+{
+"c": "Groß/klein",
+"t": "Welcher Satz ist richtig?",
+"o": [
+"Vielen Dank für Ihre Hilfe.",
+"Vielen dank für Ihre Hilfe.",
+"Vielen Dank für ihre Hilfe."
+],
+"w": "Dank is a noun, so it takes a capital. Formal Ihre does too.",
+"y": "Vielen dank",
+"id": "f46"
+},
+{
+"c": "Groß/klein",
+"t": "Welcher Text ist richtig?",
+"o": [
+"Das Knie tut weh. Leider kann ich nicht trainieren.",
+"Das Knie tut weh. leider kann ich nicht trainieren."
+],
+"w": "Every new sentence starts with a capital letter.",
+"y": "Problem. leider ich kann …",
+"id": "f47"
+},
+{
+"c": "Groß/klein",
+"t": "Welcher Satz ist richtig?",
+"o": [
+"Könnten Sie mir bitte helfen?",
+"Könnten sie mir bitte helfen?"
+],
+"w": "Formal Sie / Ihnen / Ihr always take a capital. Lowercase sie means she or they.",
+"id": "f48"
+},
+{
+"c": "Groß/klein",
+"t": "Welcher Gruß ist richtig?",
+"o": [
+"Viele Grüße",
+"Viele Grüße,",
+"viele Grüße"
+],
+"w": "No comma after the Gruß in German, then your name on the next line.",
+"y": "Viele Gruesse,",
+"id": "f49"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Formell: \"I can provide a doctor's note.\"",
+"o": [
+"Ein ärztliches Attest kann ich Ihnen gern vorlegen.",
+"Ich kann mein Krankschreibung geben.",
+"Ich kann Ihnen ein Attest provide."
+],
+"w": "vorlegen = to provide or show a document. A Krankschreibung is for your employer, an Attest for everyone else.",
+"y": "Ich kann mein Krankscrheibung geben. (provide?)",
+"id": "f50"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Natürlicher: \"Sie wird okay.\"",
+"o": [
+"Es geht ihr bald wieder besser.",
+"Sie wird okay.",
+"Sie wird okay sein."
+],
+"w": "\"She'll be okay\" doesn't translate word for word. German says es geht ihr (bald wieder) gut/besser.",
+"y": "Sie wird okay",
+"id": "f51"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Formell um Antwort bitten:",
+"o": [
+"Bitte geben Sie mir eine Rückmeldung.",
+"Bitte mir ein Rückmeldung schreiben.",
+"Schreib mir bitte zurück."
+],
+"w": "A formal request uses Bitte + verb + Sie. Schreib mir is du.",
+"y": "Bitte mir ein Ruckmeldung schreiben oder telefonieren",
+"id": "f52"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Sie möchten Ihren Vertrag drei Monate stoppen:",
+"o": [
+"Ich möchte meinen Vertrag für drei Monate pausieren.",
+"Ich möchte eine drei Monate Pause in meinem Vertrag.",
+"Ich möchte meinen Vertrag drei Monate Pause machen."
+],
+"w": "Use the verb: einen Vertrag pausieren (or ruhen lassen). Or with a noun: eine dreimonatige Pause.",
+"y": "eine drei Monate Pause in meinem Vertrag",
+"id": "f53"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Eine Einladung absagen:",
+"o": [
+"Leider muss ich absagen.",
+"Leider muss ich die absagen.",
+"Leider ich muss absagen."
+],
+"w": "absagen works without an object. If you name it: die Party / die Einladung absagen.",
+"y": "Leider muss ich die absagen.",
+"id": "f54"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Die sicherste Anrede für einen Freund in der Prüfung:",
+"o": [
+"Lieber Tom,",
+"Servus Tom!",
+"Sehr geehrter Tom,"
+],
+"w": "Servus is fine in Bavaria, but Lieber/Liebe + Name + comma is the standard the examiner expects.",
+"y": "Servus Tom!",
+"id": "f55"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Telefonisch erreichbar sein, formell:",
+"o": [
+"Sie erreichen mich unter 0176 1234567.",
+"Bitte telefonieren mich 0176 1234567.",
+"Rufen mich an 0176 1234567."
+],
+"w": "Sie erreichen mich unter … is the standard phrase. telefonieren mit jemandem / jemanden anrufen.",
+"y": "oder telefonieren (+49 …)",
+"id": "f56"
 }
+]
 }
