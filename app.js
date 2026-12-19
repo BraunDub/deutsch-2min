@@ -527,21 +527,20 @@ function vSchreiben(c) {
       <div class="rate" style="grid-template-columns:1fr 1fr">
         <button class="btn again" data-ok="0">Noch unsicher</button>
         <button class="btn easy" data-ok="1">Hab ich gut gemacht</button></div>`;
-    document.getElementById('askc').onclick = () => askClaude(c.p, document.getElementById('ans').value, c.m, c.mod === 'telc Brief' ? 'telc' : undefined);
+    document.getElementById('askc').onclick = () => askAI(c.p, document.getElementById('ans').value, c.m, c.mod === 'telc Brief' ? 'telc' : undefined);
     this.remove();
     document.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => next(b.dataset.ok === '1'));
   };
 }
 
-/* Feedback on free writing: copy a ready prompt and open Claude with it. */
-function askClaude(task, text, model, kind) {
+/* Feedback on free writing: copy a ready prompt and open Gemini, where Braun pastes it. */
+function askAI(task, text, model, kind) {
   if (!text || !text.trim()) return toast(kind === 'speak' ? 'Nimm zuerst etwas auf' : 'Schreib zuerst etwas');
   const prompt = kind === 'telc' ? `Bitte bewerte meinen Brief wie ein Prüfer bei telc Deutsch B1 (Schriftlicher Ausdruck, max. 45 Punkte): Aufgabenbewältigung (A=15, B=9, C=3), Kommunikative Gestaltung, Wortschatz und Strukturelle Richtigkeit (je A=10, B=6, C=2). Prüfe, ob alle vier Leitpunkte behandelt sind und Anrede und Gruß passen. Dann: die wichtigsten Fehler mit Erklärung auf Englisch und eine verbesserte Version.\n\nAufgabe: ${task}\n\nMein Brief: ${text.trim()}` : `Ich lerne Deutsch (Niveau B1, Ziel C1). Bitte korrigiere meinen ${kind === 'speak' ? 'gesprochenen Text (automatisch transkribiert, Satzzeichen ignorieren)' : 'Text'} wie ein freundlicher Lehrer.\n\nAufgabe: ${task}\n\nMein Text: ${text.trim()}\n\nBitte: 1) korrigierte Version, 2) jeden Fehler kurz auf Englisch erklären (warum), 3) eine natürlichere Formulierung, wie Muttersprachler es sagen würden, 4) eine Note von 1 bis 5 für Grammatik und Natürlichkeit. ${model ? `Zum Vergleich, eine Musterlösung: ${model}` : ''}`;
-  const url = 'https://claude.ai/new?q=' + encodeURIComponent(prompt);
-  if (navigator.clipboard) navigator.clipboard.writeText(prompt).catch(() => {});
-  window.open(url, '_blank');
+  if (navigator.clipboard) navigator.clipboard.writeText(prompt).then(() => toast('Prompt kopiert. In Gemini einfügen.'), () => toast('Kopieren ging nicht'));
+  window.open('https://gemini.google.com/app', '_blank');
 }
-const askBtn = '<button class="btn ghost" id="askc" style="margin-top:10px">✨ Mit Claude prüfen</button>';
+const askBtn = '<button class="btn ghost" id="askc" style="margin-top:10px">✨ Mit Gemini prüfen</button>';
 
 /* --- Sprechen --- */
 function vSprechen(c) {
@@ -580,7 +579,7 @@ function vSprechen(c) {
         <button class="btn again" data-ok="0">Noch unsicher</button>
         <button class="btn easy" data-ok="1">Lief gut</button></div>`;
     document.getElementById('saym').onclick = () => say(c.m);
-    document.getElementById('askc').onclick = () => askClaude(c.p, (document.getElementById('said').textContent || '').replace(/^Du hast gesagt:\s*/, ''), c.m, 'speak');
+    document.getElementById('askc').onclick = () => askAI(c.p, (document.getElementById('said').textContent || '').replace(/^Du hast gesagt:\s*/, ''), c.m, 'speak');
     this.remove();
     document.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => next(b.dataset.ok === '1'));
   };
@@ -724,7 +723,7 @@ function vWb(c) {
       document.getElementById('fb').innerHTML = `<div class="morph"><b>Muster:</b> ${esc(w.m)}</div>
         ${askBtn}
         <div class="rate" style="grid-template-columns:1fr 1fr"><button class="btn again" data-ok="0">Noch unsicher</button><button class="btn easy" data-ok="1">Hab ich gut gemacht</button></div>`;
-      document.getElementById('askc').onclick = () => askClaude(w.p, document.getElementById('ans').value, w.m);
+      document.getElementById('askc').onclick = () => askAI(w.p, document.getElementById('ans').value, w.m);
       this.remove();
       document.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => done(b.dataset.ok === '1'));
     };
@@ -800,7 +799,7 @@ const TESTS = [
   { id: 'tw', t: 'telc B1 schriftlich (ohne Brief)', sub: 'Leseverstehen 1–3, Sprachbausteine 1–2, Hörverstehen 1–3: 60 Aufgaben, 180 Punkte, ca. 2 Std. Ziel: 60 %', pass: m => Math.ceil(m * 0.6) },
   { id: 'tl', t: 'telc Lesen + Sprachbausteine', sub: '5 Teile, 40 Aufgaben, 105 Punkte, 90 Min. Ziel: 60 %', pass: m => Math.ceil(m * 0.6) },
   { id: 'th', t: 'telc Hörverstehen', sub: '3 Teile, 20 Aufgaben, 75 Punkte, ca. 30 Min. Ziel: 60 %', pass: m => Math.ceil(m * 0.6) },
-  { id: 'tb', t: 'telc Brief', sub: 'Ein Brief, 4 Leitpunkte, 30 Min., 45 Punkte. Mit Muster und Claude-Bewertung' },
+  { id: 'tb', t: 'telc Brief', sub: 'Ein Brief, 4 Leitpunkte, 30 Min., 45 Punkte. Mit Muster und Gemini-Bewertung' },
   { id: 'ts', t: 'telc Sprechen', sub: 'Teil 1–3 laut üben, mit Muster' },
   { id: 'lid', t: 'Einbürgerungstest', sub: '33 Fragen wie im echten Test (30 allgemein + 3 Bundesland), 60 Min., bestanden ab 17 richtig', pass: m => Math.ceil(m * 17 / 33) },
   { id: 'wg', t: 'Wortschatz & Grammatik B1', sub: '20 Fragen: 10 Wörter, 10 Grammatik', pass: m => Math.ceil(m * 0.6) }
@@ -854,7 +853,7 @@ function wgTest() {
 }
 function testResultHtml() {
   const { pts, max, test } = session;
-  if (!max) return `<p class="small muted">Vergleiche deine Antworten mit dem Muster. Für echtes Feedback: „Mit Claude prüfen“.</p>`;
+  if (!max) return `<p class="small muted">Vergleiche deine Antworten mit dem Muster. Für echtes Feedback: „Mit Gemini prüfen“.</p>`;
   const need = test.pass(max), ok = pts >= need;
   return `<div class="tile" style="min-height:0;margin-top:14px;text-align:center">
     <b style="font-size:30px">${pts} / ${max}</b><span>${Math.round(pts / max * 100)} % · zum Bestehen: ${need}</span>
