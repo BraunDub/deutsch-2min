@@ -39,6 +39,10 @@ Learn the preposition and its case as one block, and learn every noun with its a
 | mit mich | mit **mir** | mit + Dativ |
 | für mir | für **mich** | für + Akkusativ |
 | in Fitnessstudio gehen | **ins** Fitnessstudio gehen | wohin? (direction) takes in + Akkusativ: in das → ins |
+| (19 Dec) im Ihrem Restaurant | **in** Ihrem Restaurant | im = in dem, so never put im in front of Ihrem/meinem |
+| (19 Dec) im Ecke bei die Küche | **in der** Ecke **bei der** Küche | die Ecke; wo? takes Dativ; bei + Dativ |
+| (19 Dec) vom 18 Uhr bis 20 Uhr | **von** 18 **bis** 20 Uhr | no article with clock times |
+| (19 Dec) eine grosse Elefant an die Rückseite | **einen großen Elefanten auf der** Rückseite | der Elefant (n-Deklination); auf der Rückseite |
 | über meinem Vertrag schreiben | über **meinen** Vertrag / wegen meines Vertrags | über + topic takes Akkusativ |
 | der Knie / meinen Knie | **das** Knie | neuter |
 | ihren Verständnis | **Ihr** Verständnis | das Verständnis |
@@ -49,6 +53,7 @@ Learn the preposition and its case as one block, and learn every noun with its a
 | (15 Dec) bevor der Reise | **vor** der Reise | bevor joins a clause (bevor ich reise); vor + Dativ goes with a noun |
 | (15 Dec) am dritte | am **dritten** | am + ordinal takes -en (am dritten Januar) |
 | (15 Dec) das rictiges | das **richtige** | spelling, and after das the adjective ends in -e |
+| (19 Dec) Mit freundlichen Grüße | Mit freundlichen **Grüßen** | mit + Dativ plural: -n |
 
 **Memory hook:** *aus, bei, mit, nach, seit, von, zu* always take Dativ. *durch, für, gegen, ohne, um* always take Akkusativ. Wechselpräpositionen (in, an, auf …) take Akkusativ for wohin? and Dativ for wo?.
 
@@ -104,12 +109,25 @@ Length: aim for 120–150 words. The 15 Dec letter had about 75 words, which cos
 | Leider muss ich die absagen | Leider muss ich absagen. |
 | Servus Tom! (exam) | Lieber Tom, (safe in the exam) |
 
+## Register: Sie from the first line to the last
+
+Switching from Sie to ihr/du in a formal letter costs points in Aufgabenbewältigung. In the jacket letter (19 Dec) it was the biggest loss.
+
+| I wrote | Correct |
+|---|---|
+| Ich hoffe, Ihr könntet die finden | Ich hoffe, **Sie können sie** finden. |
+| Wenn ihr die finden könntet, schreib mir Bescheid | Wenn **Sie** sie finden, **geben Sie mir bitte** Bescheid. |
+| Ich habe die am Stuhl vergessen | Ich habe **sie** am Stuhl vergessen. (written German uses sie, not die, for "it") |
+
+**Order tip:** open with why you're writing (*ich schreibe Ihnen, weil …*). Put a compliment or small talk at the end.
+
 ## Letter scores so far
 
 The telc letter is worth 45 points; 27 is 60 %.
 
 | Date | Letter | Score | Main slips |
 |---|---|---|---|
+| 19 Dec 2026 | Jacke im Restaurant (formal, 20 min) | about 27/45 | Sie → ihr/du switch, im Ihrem, in der Ecke, Grüßen. No verb-position errors |
 | 15 Dec 2026 | VHS Abendkurs, can't attend first evening (formal) | about 28/45 | too short (~75 words), schreibe Ihnen an, capital after comma, Arbeitreise, am dritte, bevor + noun, infinitive position, Mit freundlichen Grüßen |
 | 12 Dec 2026 | Absage an Tom (informal) | about 35/45 | mit sie, Geschichten, die …, uns treffen |
 | 12 Dec 2026 | Fitnessstudio (formal) | about 29/45 | verb position, das Knie, Arzt, Mit freundlichen Grüßen |

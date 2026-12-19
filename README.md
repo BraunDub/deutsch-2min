@@ -18,6 +18,7 @@ A tiny, offline-first web app (PWA) for 2-minute German practice sessions, aimed
 ## Practice exams and cheat sheet
 - [telc B1 Probeprüfung](https://braundub.github.io/deutsch-2min/probe/telc-b1.html): Kurztest, full written part (/225), oral (/75) and letter practice with a 30-minute timer.
 - [telc B1 Probeprüfung 2 · Lesen und Schreiben](https://braundub.github.io/deutsch-2min/probe/telc-b1-2.html): all-new reading, Sprachbausteine and letters.
+- [telc B1 Probeprüfung 3 · 30 Minuten](https://braundub.github.io/deutsch-2min/probe/telc-b1-3.html): a 30-minute practice round.
 - [Meine Fehler – Spickzettel](docs/spickzettel.md): my recurring letter mistakes with corrections.
 
 Writing feedback buttons ("Mit Gemini prüfen" / "Mit Gemini bewerten") copy a grading prompt and open Gemini; paste it there.
