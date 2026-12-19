@@ -2688,6 +2688,149 @@
 "w": "Sie erreichen mich unter … is the standard phrase. telefonieren mit jemandem / jemanden anrufen.",
 "y": "oder telefonieren (+49 …)",
 "id": "f56"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Formeller Brief: Welcher Satz passt?",
+"o": [
+"Ich hoffe, Sie können sie finden.",
+"Ich hoffe, ihr könntet die finden.",
+"Ich hoffe, du kannst sie finden."
+],
+"w": "A formal letter uses Sie from the first line to the last. Never switch to ihr or du.",
+"y": "Ich hoffe, Ihr koenntet bitte die finden!",
+"id": "f57"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Formeller Brief: um Nachricht bitten",
+"o": [
+"Wenn Sie sie finden, geben Sie mir bitte Bescheid.",
+"Wenn ihr sie findet, schreib mir Bescheid.",
+"Wenn Sie sie finden, schreib mir Bescheid."
+],
+"w": "Imperative with Sie: geben Sie mir Bescheid. schreib (du) mixes registers.",
+"y": "Wenn ihr die finden koenntet, schreib mir Bescheid.",
+"id": "f58"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Wie fängt ein formeller Brief am besten an?",
+"o": [
+"ich schreibe Ihnen, weil ich gestern meine Jacke bei Ihnen vergessen habe.",
+"ich habe gestern bei Ihnen gegessen. Das Essen war toll!",
+"ich möchte Ihnen etwas erzählen."
+],
+"w": "The first sentence gives the reason for writing (Leitpunkt 1). Compliments go at the end.",
+"y": "Ich habe gestern im Ihrem Restaurant gegessen. Meine Erfahrung war Toll …",
+"id": "f59"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich habe gestern ___ Restaurant gegessen.",
+"o": [
+"in Ihrem",
+"im Ihrem",
+"ins Ihrem"
+],
+"w": "im = in dem. With Ihrem/meinem you need plain in: in Ihrem Restaurant.",
+"y": "im Ihrem Restaurant",
+"id": "f60"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich habe ___ Ecke gesessen.",
+"o": [
+"in der",
+"im",
+"in die"
+],
+"w": "die Ecke; wo? takes Dativ → in der Ecke.",
+"y": "im Ecke",
+"id": "f61"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Wir saßen direkt ___ Küche.",
+"o": [
+"bei der",
+"bei die",
+"bei den"
+],
+"w": "bei + Dativ, die Küche → bei der Küche.",
+"y": "bei die Kueche",
+"id": "f62"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich war ___ 18 ___ 20 Uhr dort.",
+"o": [
+"von … bis",
+"vom … bis",
+"von … zu"
+],
+"w": "Clock times take no article: von 18 bis 20 Uhr.",
+"y": "vom 18:00 Uhr bis 20:00 Uhr",
+"id": "f63"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Die Jacke hat ___ auf dem Rücken.",
+"o": [
+"einen großen Elefanten",
+"eine große Elefant",
+"einen großen Elefant"
+],
+"w": "der Elefant (masculine, Akkusativ einen) belongs to the n-Deklination: den/einen Elefanten.",
+"y": "eine grosse Elefant",
+"id": "f64"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Hinten, ___ Rückseite, ist ein Bild.",
+"o": [
+"auf der",
+"an die",
+"auf die"
+],
+"w": "die Rückseite (not Zurückseite); wo? → auf der Rückseite.",
+"y": "an die Zurueckseite",
+"id": "f65"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich habe gestern am Fenster ___. (sitzen)",
+"o": [
+"gesessen",
+"gesitzt",
+"gesetzt"
+],
+"w": "sitzen – saß – gesessen. gesetzt comes from setzen (to put down or sit down).",
+"y": "gesistzt",
+"id": "f66"
+},
+{
+"c": "Groß/klein",
+"t": "Welcher Satz ist richtig?",
+"o": [
+"Das Essen war toll.",
+"Das Essen war Toll."
+],
+"w": "Adjectives are lowercase. Only nouns and the first word of a sentence take capitals.",
+"y": "Meine Erfahrung war Toll",
+"id": "f67"
+},
+{
+"c": "Groß/klein",
+"t": "Welcher Gruß ist richtig?",
+"o": [
+"Mit freundlichen Grüßen",
+"Mit freundlichen Grüße",
+"Mit freundlichen Gruesse"
+],
+"w": "mit + Dativ plural: Grüßen, with -n. By hand: ü and ß.",
+"y": "Mit freundlichen Gruesse",
+"id": "f68"
 }
 ]
 }
