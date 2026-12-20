@@ -1,0 +1,1064 @@
+{
+ "sets": [
+  {
+   "id": "p2",
+   "mode": "start",
+   "title": "Verb auf Platz 2",
+   "sub": "Deshalb, Leider, Außerdem … + Verb",
+   "task": "Schreib den unterstrichenen Satz neu. Beginne mit dem Wort in Fett.",
+   "rule": "<p>Ein Wort wie <b>Deshalb, Deswegen, Leider, Außerdem, Trotzdem, Normalerweise, Heute</b> steht auf <b>Platz 1</b>. Dann kommt sofort das <b>Verb</b> (Platz 2), dann das Subjekt.</p><p><i>Ich bleibe zu Hause. → Deshalb <b>bleibe</b> ich zu Hause.</i></p><p class=\"small\">Kein Komma nach Deshalb/Leider! Das zweite Verb (Infinitiv, Partizip) bleibt am Ende.</p>",
+   "items": [
+    {
+     "x": "Ich bin krank.",
+     "p": "Ich bleibe heute zu Hause.",
+     "s": "Deshalb",
+     "a": [
+      "Deshalb bleibe ich heute zu Hause."
+     ],
+     "w": "Deshalb = Platz 1, das Verb bleibe kommt sofort danach.",
+     "id": "p21"
+    },
+    {
+     "x": "Mein Knie tut weh.",
+     "p": "Ich kann nicht trainieren.",
+     "s": "Leider",
+     "a": [
+      "Leider kann ich nicht trainieren."
+     ],
+     "w": "Leider = Platz 1, kann = Platz 2, trainieren bleibt am Ende.",
+     "y": "leider ich kann nicht trainieren",
+     "id": "p22"
+    },
+    {
+     "x": "Die Heizung ist kaputt.",
+     "p": "Ich schreibe Ihnen.",
+     "s": "Deswegen",
+     "a": [
+      "Deswegen schreibe ich Ihnen."
+     ],
+     "w": "Deswegen = Platz 1, dann das Verb schreibe, dann ich.",
+     "id": "p23"
+    },
+    {
+     "x": "Ich habe ab März einen neuen Job.",
+     "p": "Ich möchte meinen Vertrag pausieren.",
+     "s": "Deshalb",
+     "a": [
+      "Deshalb möchte ich meinen Vertrag pausieren."
+     ],
+     "w": "Deshalb ist kein weil-Wort: Das Verb möchte steht auf Platz 2, pausieren am Ende.",
+     "id": "p24"
+    },
+    {
+     "x": "Die Wohnung ist sehr laut.",
+     "p": "Das Fenster schließt nicht richtig.",
+     "s": "Außerdem",
+     "a": [
+      "Außerdem schließt das Fenster nicht richtig."
+     ],
+     "w": "Außerdem = Platz 1, das Verb schließt auf Platz 2, dann das Subjekt das Fenster.",
+     "id": "p25"
+    },
+    {
+     "p": "Ich gehe dreimal pro Woche ins Fitnessstudio.",
+     "s": "Normalerweise",
+     "a": [
+      "Normalerweise gehe ich dreimal pro Woche ins Fitnessstudio."
+     ],
+     "w": "Normalerweise = Platz 1, gehe = Platz 2.",
+     "id": "p26"
+    },
+    {
+     "x": "Es regnet.",
+     "p": "Wir spielen Fußball.",
+     "s": "Trotzdem",
+     "a": [
+      "Trotzdem spielen wir Fußball."
+     ],
+     "w": "Trotzdem = Platz 1, spielen = Platz 2, dann wir.",
+     "id": "p27"
+    },
+    {
+     "p": "Ich habe keine Zeit.",
+     "s": "Am Wochenende",
+     "a": [
+      "Am Wochenende habe ich keine Zeit."
+     ],
+     "w": "Auch eine Zeitangabe mit zwei Wörtern ist Platz 1. Das Verb habe kommt danach.",
+     "id": "p28"
+    },
+    {
+     "x": "Ich hatte eine Knie-OP.",
+     "p": "Ich darf keinen Sport machen.",
+     "s": "Seit Montag",
+     "a": [
+      "Seit Montag darf ich keinen Sport machen."
+     ],
+     "w": "Seit Montag = Platz 1, darf = Platz 2, machen am Ende.",
+     "id": "p29"
+    },
+    {
+     "p": "Ich kann leider nicht zur Party kommen.",
+     "s": "Am Samstag",
+     "a": [
+      "Am Samstag kann ich leider nicht zur Party kommen."
+     ],
+     "w": "Am Samstag = Platz 1, kann = Platz 2, kommen am Ende.",
+     "id": "p210"
+    },
+    {
+     "x": "Vielen Dank für die Einladung.",
+     "p": "Der Termin passt mir nicht.",
+     "s": "Leider",
+     "a": [
+      "Leider passt mir der Termin nicht.",
+      "Leider passt der Termin mir nicht."
+     ],
+     "w": "Leider = Platz 1, passt = Platz 2. Das Subjekt der Termin kommt gleich danach (mir darf auch davor stehen).",
+     "id": "p211"
+    },
+    {
+     "x": "Ich habe das Formular geschickt.",
+     "p": "Ich habe die Rechnung schon bezahlt.",
+     "s": "Außerdem",
+     "a": [
+      "Außerdem habe ich die Rechnung schon bezahlt."
+     ],
+     "w": "Außerdem = Platz 1, habe = Platz 2, bezahlt am Ende.",
+     "id": "p212"
+    }
+   ]
+  },
+  {
+   "id": "ne",
+   "mode": "join",
+   "title": "Verb ans Ende",
+   "sub": "weil, dass, obwohl, wenn",
+   "task": "Verbinde die zwei Sätze mit dem Wort in Fett. Denk an das Komma.",
+   "rule": "<p>Nach <b>weil, dass, obwohl, wenn, ob</b> steht das konjugierte Verb <b>am Ende</b>. Vor dem Wort steht ein <b>Komma</b>.</p><p><i>Ich komme nicht. Ich bin krank. → Ich komme nicht, weil ich krank <b>bin</b>.</i></p><p class=\"small\">Mit Modalverb: …, weil ich arbeiten <b>muss</b>. Im Perfekt: …, dass ich es vergessen <b>habe</b>.</p>",
+   "items": [
+    {
+     "x": "Ich komme nicht zum Training.",
+     "p": "Ich bin krank.",
+     "s": "weil",
+     "a": [
+      "Ich komme nicht zum Training, weil ich krank bin."
+     ],
+     "w": "weil → Verb am Ende: …, weil ich krank bin.",
+     "id": "ne1"
+    },
+    {
+     "x": "Ich schreibe Ihnen.",
+     "p": "Meine Heizung funktioniert nicht.",
+     "s": "weil",
+     "a": [
+      "Ich schreibe Ihnen, weil meine Heizung nicht funktioniert."
+     ],
+     "w": "weil → funktioniert ans Ende. nicht steht davor.",
+     "id": "ne2"
+    },
+    {
+     "x": "Ich kann nicht kommen.",
+     "p": "Ich muss arbeiten.",
+     "s": "weil",
+     "a": [
+      "Ich kann nicht kommen, weil ich arbeiten muss."
+     ],
+     "w": "Mit Modalverb: Das Modalverb muss geht ganz ans Ende, nach arbeiten.",
+     "id": "ne3"
+    },
+    {
+     "x": "Ich habe gelesen.",
+     "p": "Sie suchen Helfer.",
+     "s": "dass",
+     "a": [
+      "Ich habe gelesen, dass Sie Helfer suchen."
+     ],
+     "w": "dass → suchen ans Ende. Sie bleibt groß (formell).",
+     "id": "ne4"
+    },
+    {
+     "x": "Mein Arzt hat gesagt.",
+     "p": "Ich darf keinen Sport machen.",
+     "s": "dass",
+     "a": [
+      "Mein Arzt hat gesagt, dass ich keinen Sport machen darf."
+     ],
+     "w": "dass → darf ganz ans Ende, nach machen.",
+     "y": "dass ich darf keinen Sport machen",
+     "id": "ne5"
+    },
+    {
+     "x": "Ich hoffe.",
+     "p": "Es geht dir bald besser.",
+     "s": "dass",
+     "a": [
+      "Ich hoffe, dass es dir bald besser geht."
+     ],
+     "w": "dass → geht ans Ende.",
+     "id": "ne6"
+    },
+    {
+     "x": "Ich war nicht im Büro.",
+     "p": "Ich hatte einen Termin beim Arzt.",
+     "s": "weil",
+     "a": [
+      "Ich war nicht im Büro, weil ich einen Termin beim Arzt hatte."
+     ],
+     "w": "weil → hatte ans Ende.",
+     "id": "ne7"
+    },
+    {
+     "x": "Es tut mir leid.",
+     "p": "Ich habe deine Party vergessen.",
+     "s": "dass",
+     "a": [
+      "Es tut mir leid, dass ich deine Party vergessen habe."
+     ],
+     "w": "Perfekt im Nebensatz: vergessen habe, also habe ganz am Ende.",
+     "id": "ne8"
+    },
+    {
+     "x": "Ich möchte den Kurs wechseln.",
+     "p": "Er beginnt zu früh.",
+     "s": "weil",
+     "a": [
+      "Ich möchte den Kurs wechseln, weil er zu früh beginnt."
+     ],
+     "w": "weil → beginnt ans Ende.",
+     "id": "ne9"
+    },
+    {
+     "x": "Ich freue mich.",
+     "p": "Du kommst am Samstag.",
+     "s": "dass",
+     "a": [
+      "Ich freue mich, dass du am Samstag kommst."
+     ],
+     "w": "dass → kommst ans Ende.",
+     "id": "ne10"
+    },
+    {
+     "x": "Wir spielen Fußball.",
+     "p": "Es regnet.",
+     "s": "obwohl",
+     "a": [
+      "Wir spielen Fußball, obwohl es regnet."
+     ],
+     "w": "obwohl funktioniert wie weil: Verb am Ende.",
+     "id": "ne11"
+    },
+    {
+     "x": "Bitte rufen Sie mich an.",
+     "p": "Sie haben Zeit.",
+     "s": "wenn",
+     "a": [
+      "Bitte rufen Sie mich an, wenn Sie Zeit haben."
+     ],
+     "w": "wenn → haben ans Ende.",
+     "id": "ne12"
+    }
+   ]
+  },
+  {
+   "id": "uz",
+   "mode": "join",
+   "title": "um … zu oder damit",
+   "sub": "Ziel: gleiche oder andere Person",
+   "task": "Verbinde die zwei Sätze mit um … zu oder damit. Welches passt?",
+   "rule": "<p><b>um … zu</b> + Infinitiv am Ende, wenn beide Sätze <b>dieselbe Person</b> haben. Kein ich, kein Modalverb im um-Teil!</p><p><i>Ich lerne. Ich will die Prüfung bestehen. → Ich lerne, <b>um</b> die Prüfung <b>zu bestehen</b>.</i></p><p><b>damit</b> + Verb am Ende, wenn die Person <b>wechselt</b>: <i>Ich spreche langsam, <b>damit</b> meine Oma mich <b>versteht</b>.</i></p><p class=\"small\">Trennbare Verben: kennen<b>zu</b>lernen, an<b>zu</b>rufen. Reflexiv: um <b>mich</b> … zu beschweren (mich steht vorne, nicht nach zu).</p>",
+   "items": [
+    {
+     "x": "Ich lerne jeden Tag Deutsch.",
+     "p": "Ich will die Prüfung bestehen.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich lerne jeden Tag Deutsch, um die Prüfung zu bestehen.",
+      "Ich lerne jeden Tag Deutsch, damit ich die Prüfung bestehe."
+     ],
+     "w": "Gleiche Person (ich) → um … zu. Will fällt weg, bestehen kommt mit zu ans Ende.",
+     "id": "uz1"
+    },
+    {
+     "x": "Ich schreibe Ihnen.",
+     "p": "Ich möchte mich über die Heizung beschweren.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich schreibe Ihnen, um mich über die Heizung zu beschweren."
+     ],
+     "w": "Gleiche Person → um … zu. Das Reflexivpronomen mich steht vorne, zu beschweren am Ende.",
+     "id": "uz2"
+    },
+    {
+     "x": "Ich gehe zum Arzt.",
+     "p": "Ich will mein Knie untersuchen lassen.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich gehe zum Arzt, um mein Knie untersuchen zu lassen."
+     ],
+     "w": "Gleiche Person → um … zu. zu steht vor dem letzten Verb: untersuchen zu lassen.",
+     "id": "uz3"
+    },
+    {
+     "x": "Ich helfe beim Turnier.",
+     "p": "Ich möchte neue Leute kennenlernen.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich helfe beim Turnier, um neue Leute kennenzulernen."
+     ],
+     "w": "kennenlernen ist trennbar: zu geht in die Mitte, kennenzulernen.",
+     "id": "uz4"
+    },
+    {
+     "x": "Ich rufe morgen an.",
+     "p": "Ich möchte einen Termin vereinbaren.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich rufe morgen an, um einen Termin zu vereinbaren."
+     ],
+     "w": "Gleiche Person → um … zu vereinbaren.",
+     "id": "uz5"
+    },
+    {
+     "x": "Ich spreche langsam.",
+     "p": "Meine Oma versteht mich.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich spreche langsam, damit meine Oma mich versteht."
+     ],
+     "w": "Andere Person (ich → meine Oma) → damit + Verb am Ende.",
+     "id": "uz6"
+    },
+    {
+     "x": "Bitte schicken Sie mir die Rechnung.",
+     "p": "Ich kann sie bezahlen.",
+     "s": "um … zu / damit",
+     "a": [
+      "Bitte schicken Sie mir die Rechnung, damit ich sie bezahlen kann."
+     ],
+     "w": "Andere Person (Sie → ich) → damit. kann geht ans Ende.",
+     "id": "uz7"
+    },
+    {
+     "x": "Ich organisiere die Party.",
+     "p": "Du musst nichts machen.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich organisiere die Party, damit du nichts machen musst."
+     ],
+     "w": "Andere Person (ich → du) → damit, musst ans Ende.",
+     "id": "uz8"
+    },
+    {
+     "x": "Ich stehe früh auf.",
+     "p": "Ich will den Zug um sieben nehmen.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich stehe früh auf, um den Zug um sieben zu nehmen."
+     ],
+     "w": "Gleiche Person → um … zu nehmen.",
+     "id": "uz9"
+    },
+    {
+     "x": "Ich spare Geld.",
+     "p": "Ich möchte im Sommer nach Italien fahren.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich spare Geld, um im Sommer nach Italien zu fahren.",
+      "Ich spare Geld, damit ich im Sommer nach Italien fahren kann."
+     ],
+     "w": "Gleiche Person → um … zu fahren. möchte fällt weg.",
+     "id": "uz10"
+    },
+    {
+     "x": "Ich gebe dir meine Nummer.",
+     "p": "Du kannst mich anrufen.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich gebe dir meine Nummer, damit du mich anrufen kannst."
+     ],
+     "w": "Andere Person (ich → du) → damit, kannst ans Ende.",
+     "id": "uz11"
+    },
+    {
+     "x": "Ich brauche mehr Zeit.",
+     "p": "Ich will alles selbst organisieren.",
+     "s": "um … zu / damit",
+     "a": [
+      "Ich brauche mehr Zeit, um alles selbst zu organisieren."
+     ],
+     "w": "um … zu hat kein ich und kein mich: um alles selbst zu organisieren.",
+     "y": "zu mich organisieren",
+     "id": "uz12"
+    }
+   ]
+  },
+  {
+   "id": "iq",
+   "mode": "start",
+   "title": "Höflich fragen",
+   "sub": "Können Sie mir sagen, wann …? ob …?",
+   "task": "Mach aus der Frage eine höfliche Frage. Beginne mit dem Satzanfang in Fett.",
+   "rule": "<p>Höflich fragt man indirekt: <b>Können Sie mir sagen, … / Ich möchte wissen, …</b></p><p>W-Frage → das W-Wort bleibt. Ja/Nein-Frage → <b>ob</b>. Das Verb geht <b>ans Ende</b>.</p><p><i>Wann beginnt der Kurs? → Können Sie mir sagen, wann der Kurs <b>beginnt</b>?</i></p><p class=\"small\">Satzzeichen: Fragezeichen, wenn der Anfang eine Frage ist (Können Sie …?), sonst Punkt (Ich möchte wissen, … .)</p>",
+   "items": [
+    {
+     "p": "Wie können wir helfen?",
+     "s": "Können Sie mir sagen,",
+     "a": [
+      "Können Sie mir sagen, wie wir helfen können?"
+     ],
+     "w": "Indirekte Frage → können ganz ans Ende.",
+     "y": "wie können wir helfen",
+     "id": "iq1"
+    },
+    {
+     "p": "Wann beginnt der Kurs?",
+     "s": "Ich möchte wissen,",
+     "a": [
+      "Ich möchte wissen, wann der Kurs beginnt."
+     ],
+     "w": "beginnt ans Ende. Ich möchte wissen ist keine Frage, also Punkt.",
+     "id": "iq2"
+    },
+    {
+     "p": "Ist das Zimmer noch frei?",
+     "s": "Können Sie mir sagen,",
+     "a": [
+      "Können Sie mir sagen, ob das Zimmer noch frei ist?"
+     ],
+     "w": "Ja/Nein-Frage → ob, ist ans Ende.",
+     "id": "iq3"
+    },
+    {
+     "p": "Wo ist die Anmeldung?",
+     "s": "Wissen Sie,",
+     "a": [
+      "Wissen Sie, wo die Anmeldung ist?"
+     ],
+     "w": "ist ans Ende.",
+     "id": "iq4"
+    },
+    {
+     "p": "Kann ich den Termin verschieben?",
+     "s": "Ich möchte fragen,",
+     "a": [
+      "Ich möchte fragen, ob ich den Termin verschieben kann."
+     ],
+     "w": "Ja/Nein-Frage → ob, kann ganz ans Ende.",
+     "id": "iq5"
+    },
+    {
+     "p": "Wie viel kostet die Reparatur?",
+     "s": "Bitte teilen Sie mir mit,",
+     "a": [
+      "Bitte teilen Sie mir mit, wie viel die Reparatur kostet."
+     ],
+     "w": "kostet ans Ende. Bitte teilen Sie mir mit ist eine Bitte, also Punkt.",
+     "id": "iq6"
+    },
+    {
+     "p": "Haben Sie meine Jacke gefunden?",
+     "s": "Ich wollte fragen,",
+     "a": [
+      "Ich wollte fragen, ob Sie meine Jacke gefunden haben."
+     ],
+     "w": "ob + Perfekt: gefunden haben, haben ganz am Ende.",
+     "id": "iq7"
+    },
+    {
+     "p": "Was muss ich mitbringen?",
+     "s": "Können Sie mir sagen,",
+     "a": [
+      "Können Sie mir sagen, was ich mitbringen muss?"
+     ],
+     "w": "muss ans Ende, nach mitbringen.",
+     "id": "iq8"
+    },
+    {
+     "p": "Wann kommt der Techniker?",
+     "s": "Ich weiß nicht,",
+     "a": [
+      "Ich weiß nicht, wann der Techniker kommt."
+     ],
+     "w": "kommt ans Ende.",
+     "id": "iq9"
+    },
+    {
+     "p": "Gibt es noch freie Plätze?",
+     "s": "Ich möchte wissen,",
+     "a": [
+      "Ich möchte wissen, ob es noch freie Plätze gibt."
+     ],
+     "w": "Ja/Nein-Frage → ob, gibt ans Ende.",
+     "id": "iq10"
+    }
+   ]
+  },
+  {
+   "id": "pk",
+   "mode": "fix",
+   "title": "Präposition + Fall",
+   "sub": "bei meiner, mit meinem, für meinen …",
+   "task": "In jedem Satz ist ein Fehler. Schreib den ganzen Satz richtig.",
+   "rule": "<div class=\"gtable\"><div><b>Dativ</b><br>aus · bei · mit · nach · seit · von · zu</div><div><b>Akkusativ</b><br>durch · für · gegen · ohne · um</div></div><p><b>in, an, auf …</b>: Wo? → Dativ (im, in der) · Wohin? → Akkusativ (ins, in die)</p><p class=\"small\">bei dem → <b>beim</b> · in dem → <b>im</b> · zu dem → <b>zum</b> · zu der → <b>zur</b>. Aber: in <b>Ihrem</b> (nicht im Ihrem).</p>",
+   "items": [
+    {
+     "p": "Ich wohne zurzeit bei meine Schwester.",
+     "a": [
+      "Ich wohne zurzeit bei meiner Schwester."
+     ],
+     "w": "bei + Dativ, die Schwester → bei meiner Schwester.",
+     "id": "pk1"
+    },
+    {
+     "p": "Ich helfe gern bei das Turnier.",
+     "a": [
+      "Ich helfe gern beim Turnier.",
+      "Ich helfe gern bei dem Turnier."
+     ],
+     "w": "bei + Dativ, das Turnier → bei dem → beim.",
+     "y": "fuer der Fussballturnier",
+     "id": "pk2"
+    },
+    {
+     "p": "Ich habe Ihre Anzeige im Ihrem Newsletter gelesen.",
+     "a": [
+      "Ich habe Ihre Anzeige in Ihrem Newsletter gelesen."
+     ],
+     "w": "im = in dem. Vor Ihrem steht nur in.",
+     "y": "im Ihrem",
+     "id": "pk3"
+    },
+    {
+     "p": "Meine Jacke lag in die Ecke.",
+     "a": [
+      "Meine Jacke lag in der Ecke."
+     ],
+     "w": "Wo lag sie? → Dativ: die Ecke → in der Ecke.",
+     "id": "pk4"
+    },
+    {
+     "p": "Nach die Spiele gehen wir zusammen essen.",
+     "a": [
+      "Nach den Spielen gehen wir zusammen essen."
+     ],
+     "w": "nach + Dativ. Plural Dativ: den Spielen (mit -n).",
+     "id": "pk5"
+    },
+    {
+     "p": "Ich kann leider nicht bis zu das Ende bleiben.",
+     "a": [
+      "Ich kann leider nicht bis zum Ende bleiben."
+     ],
+     "w": "bis zu + Dativ: zu dem Ende → bis zum Ende.",
+     "id": "pk6"
+    },
+    {
+     "p": "Morgen gehe ich mit mein Sohn zum Arzt.",
+     "a": [
+      "Morgen gehe ich mit meinem Sohn zum Arzt."
+     ],
+     "w": "mit + Dativ, der Sohn → mit meinem Sohn.",
+     "id": "pk7"
+    },
+    {
+     "p": "Das Geschenk ist für mein Vater.",
+     "a": [
+      "Das Geschenk ist für meinen Vater."
+     ],
+     "w": "für + Akkusativ, der Vater → für meinen Vater.",
+     "id": "pk8"
+    },
+    {
+     "p": "Ich bin seit ein Jahr Mitglied im Verein.",
+     "a": [
+      "Ich bin seit einem Jahr Mitglied im Verein."
+     ],
+     "w": "seit + Dativ, das Jahr → seit einem Jahr.",
+     "id": "pk9"
+    },
+    {
+     "p": "Ich trainiere dreimal pro Woche in Fitnessstudio.",
+     "a": [
+      "Ich trainiere dreimal pro Woche im Fitnessstudio."
+     ],
+     "w": "Wo? → Dativ, das Studio → in dem → im.",
+     "id": "pk10"
+    },
+    {
+     "p": "Ich komme gerade von die Arbeit.",
+     "a": [
+      "Ich komme gerade von der Arbeit."
+     ],
+     "w": "von + Dativ, die Arbeit → von der Arbeit.",
+     "id": "pk11"
+    },
+    {
+     "p": "Ohne meinem Auto kann ich nicht kommen.",
+     "a": [
+      "Ohne mein Auto kann ich nicht kommen."
+     ],
+     "w": "ohne + Akkusativ, das Auto → ohne mein Auto.",
+     "id": "pk12"
+    },
+    {
+     "p": "Ich habe den Aushang an die Tür gesehen.",
+     "a": [
+      "Ich habe den Aushang an der Tür gesehen."
+     ],
+     "w": "Wo hing er? → Dativ: die Tür → an der Tür.",
+     "id": "pk13"
+    }
+   ]
+  },
+  {
+   "id": "gs",
+   "mode": "fix",
+   "title": "Groß, klein & sch, ü, ß",
+   "sub": "Satzanfang, Nomen, Sie · Arzt, Grüße",
+   "task": "Im Satz sind ein oder zwei Fehler in der Schreibung. Schreib ihn richtig.",
+   "rule": "<p><b>Groß:</b> der Satzanfang, alle Nomen (Dank, Zeit, Wochenende), formelles <b>Sie, Ihnen, Ihr</b>.</p><p><b>Klein:</b> Verben und Adjektive (spielen, praktisch) und das Wort nach dem Komma in der Anrede.</p><p><b>Schreibung:</b> sch (nie sh) · ü ö ä ß von Hand (nie u, ue) · Ar<b>zt</b> · Grü<b>ß</b>e · Fu<b>ß</b>ball</p><p class=\"small\">Tipp: Schalte am Handy die Autokorrektur aus, dann übst du wie auf Papier.</p>",
+   "items": [
+    {
+     "p": "ich habe Ihre Anzeige gelesen.",
+     "a": [
+      "Ich habe Ihre Anzeige gelesen."
+     ],
+     "w": "Satzanfang → groß: Ich.",
+     "id": "gs1"
+    },
+    {
+     "p": "Vielen dank für Ihre Hilfe.",
+     "a": [
+      "Vielen Dank für Ihre Hilfe."
+     ],
+     "w": "Dank ist ein Nomen → groß.",
+     "y": "Vielen dank",
+     "id": "gs2"
+    },
+    {
+     "x": "(an die Hausverwaltung)",
+     "p": "Können sie mir bitte helfen?",
+     "a": [
+      "Können Sie mir bitte helfen?"
+     ],
+     "w": "Formelles Sie ist immer groß. Klein heißt es they.",
+     "id": "gs3"
+    },
+    {
+     "p": "Am Montag habe ich einen Termin beim Artz.",
+     "a": [
+      "Am Montag habe ich einen Termin beim Arzt."
+     ],
+     "w": "Arzt: erst r, dann zt.",
+     "id": "gs4"
+    },
+    {
+     "p": "Ich shreibe Ihnen wegen meiner Wohnung.",
+     "a": [
+      "Ich schreibe Ihnen wegen meiner Wohnung."
+     ],
+     "w": "Deutsch hat sch, nie sh.",
+     "id": "gs5"
+    },
+    {
+     "p": "Ich freue mich auf Ihre Ruckmeldung.",
+     "a": [
+      "Ich freue mich auf Ihre Rückmeldung."
+     ],
+     "w": "Rück- mit ü. Ohne Punkte ist es ein anderes Wort.",
+     "y": "Ruckmeldung",
+     "id": "gs6"
+    },
+    {
+     "x": "(Briefschluss)",
+     "p": "Mit freundlichen Grussen",
+     "a": [
+      "Mit freundlichen Grüßen"
+     ],
+     "w": "Grüßen mit ü und ß. Kein Punkt am Ende.",
+     "y": "Mit Viele Grussen",
+     "id": "gs7"
+    },
+    {
+     "p": "Am wochenende spiele ich Fussball.",
+     "a": [
+      "Am Wochenende spiele ich Fußball."
+     ],
+     "w": "Wochenende ist ein Nomen → groß. Fußball mit ß (langes u).",
+     "id": "gs8"
+    },
+    {
+     "p": "Liebe Anna, Wie geht es dir?",
+     "a": [
+      "Liebe Anna, wie geht es dir?"
+     ],
+     "w": "Nach dem Komma in der Anrede geht es klein weiter.",
+     "id": "gs9"
+    },
+    {
+     "x": "(an den Vermieter)",
+     "p": "Ich hoffe, ihnen geht es gut.",
+     "a": [
+      "Ich hoffe, Ihnen geht es gut."
+     ],
+     "w": "Formelles Ihnen → groß.",
+     "id": "gs10"
+    },
+    {
+     "p": "Ich habe leider keine zeit.",
+     "a": [
+      "Ich habe leider keine Zeit."
+     ],
+     "w": "Zeit ist ein Nomen → groß.",
+     "id": "gs11"
+    },
+    {
+     "p": "Die Tasche ist schön und Praktisch.",
+     "a": [
+      "Die Tasche ist schön und praktisch."
+     ],
+     "w": "praktisch ist ein Adjektiv → klein.",
+     "id": "gs12"
+    },
+    {
+     "p": "Mein Knie tut noch weh, deshalb kann ich nicht Spielen.",
+     "a": [
+      "Mein Knie tut noch weh, deshalb kann ich nicht spielen."
+     ],
+     "w": "spielen ist hier ein Verb → klein.",
+     "id": "gs13"
+    },
+    {
+     "p": "Ich wunsche dir gute Besserung.",
+     "a": [
+      "Ich wünsche dir gute Besserung."
+     ],
+     "w": "wünschen mit ü.",
+     "id": "gs14"
+    }
+   ]
+  },
+  {
+   "id": "sf",
+   "mode": "fix",
+   "title": "Formell schreiben (Sie)",
+   "sub": "du → Sie, Bis dann → Mit freundlichen Grüßen",
+   "task": "Schreib das formell, für die Hausverwaltung, den Verein oder die Firma.",
+   "rule": "<p>Im formellen Brief bleibt alles bei <b>Sie</b>, vom ersten bis zum letzten Satz:</p><div class=\"gtable\"><div>du → <b>Sie</b><br>dir → <b>Ihnen</b><br>dich → <b>Sie</b></div><div>dein → <b>Ihr</b><br>kannst → <b>können</b><br>schick! → <b>schicken Sie</b></div></div><p><b>Anfang:</b> Sehr geehrte Frau … / Sehr geehrter Herr … / Sehr geehrte Damen und Herren,</p><p><b>Ende:</b> Bitte geben Sie mir Bescheid. · Mit freundlichen Grüßen</p>",
+   "items": [
+    {
+     "p": "Kannst du mir helfen?",
+     "a": [
+      "Können Sie mir helfen?",
+      "Könnten Sie mir helfen?"
+     ],
+     "w": "du kannst → Sie können.",
+     "id": "sf1"
+    },
+    {
+     "x": "(Bitte um Antwort)",
+     "p": "Lass mir Bescheid.",
+     "a": [
+      "Bitte geben Sie mir Bescheid.",
+      "Geben Sie mir bitte Bescheid."
+     ],
+     "w": "Das formelle Ende: Bitte geben Sie mir Bescheid.",
+     "y": "lass mir Bescheid",
+     "id": "sf2"
+    },
+    {
+     "p": "Hast du meine Jacke gefunden?",
+     "a": [
+      "Haben Sie meine Jacke gefunden?"
+     ],
+     "w": "du hast → Sie haben.",
+     "id": "sf3"
+    },
+    {
+     "p": "Ich danke dir für deine Hilfe.",
+     "a": [
+      "Ich danke Ihnen für Ihre Hilfe."
+     ],
+     "w": "dir → Ihnen, deine → Ihre (beide groß).",
+     "id": "sf4"
+    },
+    {
+     "p": "Kannst du mich bitte zurückrufen?",
+     "a": [
+      "Können Sie mich bitte zurückrufen?",
+      "Könnten Sie mich bitte zurückrufen?"
+     ],
+     "w": "du kannst → Sie können.",
+     "id": "sf5"
+    },
+    {
+     "p": "Ich warte auf deine Antwort.",
+     "a": [
+      "Ich warte auf Ihre Antwort."
+     ],
+     "w": "deine → Ihre.",
+     "id": "sf6"
+    },
+    {
+     "p": "Schick mir bitte die Rechnung.",
+     "a": [
+      "Schicken Sie mir bitte die Rechnung.",
+      "Bitte schicken Sie mir die Rechnung."
+     ],
+     "w": "Imperativ formell: Schicken Sie …",
+     "id": "sf7"
+    },
+    {
+     "p": "Wie geht es dir?",
+     "a": [
+      "Wie geht es Ihnen?"
+     ],
+     "w": "dir → Ihnen.",
+     "id": "sf8"
+    },
+    {
+     "p": "Ich habe deine E-Mail bekommen.",
+     "a": [
+      "Ich habe Ihre E-Mail bekommen.",
+      "Ich habe Ihre E-Mail erhalten."
+     ],
+     "w": "deine → Ihre.",
+     "id": "sf9"
+    },
+    {
+     "x": "(letzte Zeile)",
+     "p": "Bis dann!",
+     "a": [
+      "Mit freundlichen Grüßen"
+     ],
+     "w": "Im formellen Brief endet man immer mit Mit freundlichen Grüßen, ohne Punkt.",
+     "y": "Bis dann",
+     "id": "sf10"
+    },
+    {
+     "x": "(letzte Zeile)",
+     "p": "Viele Grüße",
+     "a": [
+      "Mit freundlichen Grüßen"
+     ],
+     "w": "Viele Grüße ist für Freunde. Formell: Mit freundlichen Grüßen.",
+     "y": "Mit Viele Grüßen",
+     "id": "sf11"
+    },
+    {
+     "x": "(Anrede)",
+     "p": "Hallo Herr Weber,",
+     "a": [
+      "Sehr geehrter Herr Weber,"
+     ],
+     "w": "Herr → Sehr geehrter (mit -r).",
+     "id": "sf12"
+    },
+    {
+     "x": "(Anrede)",
+     "p": "Hallo Frau Huber,",
+     "a": [
+      "Sehr geehrte Frau Huber,"
+     ],
+     "w": "Frau → Sehr geehrte (ohne -r).",
+     "id": "sf13"
+    },
+    {
+     "p": "Kannst du mir sagen, wann du Zeit hast?",
+     "a": [
+      "Können Sie mir sagen, wann Sie Zeit haben?",
+      "Könnten Sie mir sagen, wann Sie Zeit haben?"
+     ],
+     "w": "Beide Teile werden formell: können Sie … Sie haben.",
+     "id": "sf14"
+    }
+   ]
+  },
+  {
+   "id": "bb",
+   "mode": "en",
+   "title": "Brief-Bausteine",
+   "sub": "Anfang und Schluss sicher schreiben",
+   "task": "Schreib den Satz auf Deutsch. Das sind feste Sätze für den telc-Brief.",
+   "rule": "<p><b>Formell</b></p><p class=\"small\">Sehr geehrte Damen und Herren, · Sehr geehrter Herr … / Sehr geehrte Frau …,<br>Ich schreibe Ihnen, weil … / wegen …<br>Könnten Sie mir bitte …? · Bitte geben Sie mir Bescheid.<br>Ich freue mich auf Ihre Antwort. · Mit freundlichen Grüßen</p><p><b>Informell</b></p><p class=\"small\">Liebe Anna, / Lieber Tom, · Ich hoffe, es geht dir gut.<br>Danke für deine Nachricht. · Schreib mir bald! · Viele Grüße / Liebe Grüße</p><p class=\"small\">Tipp aus der Prüfung: Schreib die letzten drei Zeilen zuerst.</p>",
+   "items": [
+    {
+     "x": "formell",
+     "p": "Dear Sir or Madam,",
+     "a": [
+      "Sehr geehrte Damen und Herren,"
+     ],
+     "w": "Feste Anrede, mit Komma.",
+     "id": "bb1"
+    },
+    {
+     "x": "formell",
+     "p": "Dear Mr Schmidt,",
+     "a": [
+      "Sehr geehrter Herr Schmidt,"
+     ],
+     "w": "Herr → geehrter (mit -r), Komma am Ende.",
+     "id": "bb2"
+    },
+    {
+     "x": "formell",
+     "p": "Dear Ms Becker,",
+     "a": [
+      "Sehr geehrte Frau Becker,"
+     ],
+     "w": "Frau → geehrte.",
+     "id": "bb3"
+    },
+    {
+     "x": "formell",
+     "p": "I'm writing to you because of my apartment.",
+     "a": [
+      "Ich schreibe Ihnen wegen meiner Wohnung."
+     ],
+     "w": "wegen + Genitiv: die Wohnung → meiner Wohnung.",
+     "id": "bb4"
+    },
+    {
+     "x": "formell",
+     "p": "Unfortunately I have a problem.",
+     "a": [
+      "Leider habe ich ein Problem."
+     ],
+     "w": "Leider = Platz 1, habe = Platz 2.",
+     "id": "bb5"
+    },
+    {
+     "x": "formell",
+     "p": "Could you please help me?",
+     "a": [
+      "Könnten Sie mir bitte helfen?",
+      "Können Sie mir bitte helfen?"
+     ],
+     "w": "Könnten Sie … ist besonders höflich.",
+     "id": "bb6"
+    },
+    {
+     "x": "formell",
+     "p": "Please let me know.",
+     "a": [
+      "Bitte geben Sie mir Bescheid.",
+      "Geben Sie mir bitte Bescheid."
+     ],
+     "w": "Fester Satz für das Ende.",
+     "y": "lass mir Bescheid",
+     "id": "bb7"
+    },
+    {
+     "x": "formell",
+     "p": "I look forward to your reply.",
+     "a": [
+      "Ich freue mich auf Ihre Antwort.",
+      "Ich freue mich auf Ihre Rückmeldung."
+     ],
+     "w": "sich freuen auf + Akkusativ: auf Ihre Antwort.",
+     "id": "bb8"
+    },
+    {
+     "x": "formell",
+     "p": "Thank you in advance.",
+     "a": [
+      "Vielen Dank im Voraus.",
+      "Vielen Dank im Voraus!",
+      "Danke im Voraus."
+     ],
+     "w": "im Voraus, Voraus groß.",
+     "id": "bb9"
+    },
+    {
+     "x": "formell",
+     "p": "Kind regards",
+     "a": [
+      "Mit freundlichen Grüßen"
+     ],
+     "w": "Mit freundlichen Grüßen, ohne Komma und Punkt.",
+     "y": "Mit Viele Grussen",
+     "id": "bb10"
+    },
+    {
+     "x": "formell, die letzten zwei Zeilen",
+     "p": "Please let me know. / Kind regards",
+     "a": [
+      "Bitte geben Sie mir Bescheid. Mit freundlichen Grüßen",
+      "Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen"
+     ],
+     "w": "Diese zwei Zeilen kannst du in jeden formellen Brief schreiben. Am besten zuerst!",
+     "id": "bb11"
+    },
+    {
+     "x": "informell",
+     "p": "Dear Anna,",
+     "a": [
+      "Liebe Anna,"
+     ],
+     "w": "Frau → Liebe, mit Komma.",
+     "id": "bb12"
+    },
+    {
+     "x": "informell",
+     "p": "Dear Tom,",
+     "a": [
+      "Lieber Tom,"
+     ],
+     "w": "Mann → Lieber (mit -r).",
+     "id": "bb13"
+    },
+    {
+     "x": "informell",
+     "p": "I hope you are well.",
+     "a": [
+      "Ich hoffe, es geht dir gut.",
+      "Ich hoffe, dir geht es gut."
+     ],
+     "w": "Komma nach hoffe.",
+     "id": "bb14"
+    },
+    {
+     "x": "informell",
+     "p": "Thanks for your message.",
+     "a": [
+      "Danke für deine Nachricht.",
+      "Vielen Dank für deine Nachricht."
+     ],
+     "w": "für + Akkusativ, die Nachricht → deine Nachricht.",
+     "id": "bb15"
+    },
+    {
+     "x": "informell",
+     "p": "I'm sorry that I can't come.",
+     "a": [
+      "Es tut mir leid, dass ich nicht kommen kann."
+     ],
+     "w": "dass → kann ganz ans Ende.",
+     "id": "bb16"
+    },
+    {
+     "x": "informell",
+     "p": "Write back soon!",
+     "a": [
+      "Schreib mir bald!",
+      "Schreib bald zurück!",
+      "Schreib mir bald zurück!"
+     ],
+     "w": "Imperativ mit du: Schreib …!",
+     "id": "bb17"
+    },
+    {
+     "x": "informell, letzte Zeile",
+     "p": "Best wishes",
+     "a": [
+      "Viele Grüße",
+      "Liebe Grüße"
+     ],
+     "w": "Für Freunde: Viele Grüße oder Liebe Grüße.",
+     "id": "bb18"
+    }
+   ]
+  }
+ ]
+}

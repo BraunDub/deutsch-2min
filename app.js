@@ -6,7 +6,7 @@ const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60, 120]; // days per SRS box
 const SKILLS = ['wb', 'lesen', 'hoeren', 'telc', 'schreiben', 'sprechen', 'party']; // hb1 (Goethe-format Hören) is out while the telc exam is the goal
 const STATES = { '': 'Noch nicht gewählt', BW: 'Baden-Württemberg', BY: 'Bayern', BE: 'Berlin', BB: 'Brandenburg', HB: 'Bremen', HH: 'Hamburg', HE: 'Hessen', MV: 'Mecklenburg-Vorpommern', NI: 'Niedersachsen', NW: 'Nordrhein-Westfalen', RP: 'Rheinland-Pfalz', SL: 'Saarland', SN: 'Sachsen', ST: 'Sachsen-Anhalt', SH: 'Schleswig-Holstein', TH: 'Thüringen' };
-const TYPE_LABEL = { vocab: 'Wortschatz', decode: 'Entschlüsseln', lid: 'Leben in Deutschland', lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', party: 'Party-Hören', wb: 'Arbeitsheft', hb1: 'Hören (Prüfung)', telc: 'telc B1' };
+const TYPE_LABEL = { vocab: 'Wortschatz', decode: 'Entschlüsseln', lid: 'Leben in Deutschland', lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', party: 'Party-Hören', wb: 'Arbeitsheft', hb1: 'Hören (Prüfung)', telc: 'telc B1', sd: 'Mini-Schreiben' };
 
 let DATA = null;
 let S = load();
@@ -189,11 +189,12 @@ function nextSkill() {
 function buildMix() {
   const n = S.settings.mix;
   const q = [];
-  balanced(vocabPool().filter(x => !heldBack(x.k)), Math.max(2, n - ((DATA.grammar.fehler || []).length ? 4 : 3)), x => x.k).forEach(c => q.push({ t: 'vocab', c }));
+  balanced(vocabPool().filter(x => !heldBack(x.k)), Math.max(2, n - ((DATA.grammar.fehler || []).length ? 4 : 3) - (sdSets().length ? 1 : 0)), x => x.k).forEach(c => q.push({ t: 'vocab', c }));
   choose(decodePool(), 1, x => x.k).forEach(c => q.push({ t: 'decode', c }));
   const lidLeft = Math.max(1, Math.min(2, 5 - ((S.days[today()] || {}).lid || 0)));
   lidPick(lidLeft).forEach(c => q.push({ t: 'lid', c })); // continues where the lessons left off
   if ((DATA.grammar.fehler || []).length) q.push({ t: 'fe', c: fehlerPick() }); // one of Braun's own letter mistakes per mix
+  if (sdSets().length) q.push({ t: 'sd', c: sdPick() }); // one short typed sentence (Mini-Schreiben) per mix
   const sk = nextSkill(); q.push(skillItem(sk));
   return q;
 }
@@ -275,6 +276,7 @@ function home() {
       <button class="tile" data-go="exam"><b>🎯 telc B1</b><span>Lesen, Sprachbausteine, Hören, Brief, Sprechen im Prüfungsformat</span></button>
       <button class="tile" data-go="lid"><b>Leben in Deutschland</b><span>Lektionen + Fragen · ${lidDone}/${lidAll.length} beantwortet</span></button>
       <button class="tile" data-go="fehler"><b>✍️ Meine Fehler</b><span>${(DATA.grammar.fehler || []).length} Sätze aus deinen Briefen · ${fehlerWeak()} noch schwach</span></button>
+      <button class="tile" data-go="schreib"><b>✏️ Mini-Schreiben</b><span>5 kurze Sätze zu einem Muster${sdWeakCount() ? ` · ${sdWeakCount()} noch schwach` : ''}</span></button>
       <button class="tile" data-go="grammar"><b>Grammatik-Training</b><span>Ein Thema, so lange du willst</span></button>
     </div>
     <details style="margin-top:12px"><summary>Mehr üben</summary>
@@ -349,7 +351,7 @@ function renderItem() {
   stopSpeech();
   slipInLater();
   const it = session.q[session.pos];
-  ({ vocab: (c) => vVocab(c, it.lt), decode: vDecode, lid: vLid, lesen: vLesen, hoeren: vHoeren, schreiben: vSchreiben, sprechen: vSprechen, party: vParty, wb: vWb, hb1: vHb1, tq: vTq, telc: vTelc, fe: vFe })[it.t](it.c);
+  ({ vocab: (c) => vVocab(c, it.lt), decode: vDecode, lid: vLid, lesen: vLesen, hoeren: vHoeren, schreiben: vSchreiben, sprechen: vSprechen, party: vParty, wb: vWb, hb1: vHb1, tq: vTq, telc: vTelc, fe: vFe, sd: vSd })[it.t](it.c);
   window.scrollTo(0, 0);
 }
 
@@ -1119,14 +1121,14 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-start]'); if (s) return startSession(s.dataset.start);
   const g = e.target.closest('[data-go]'); if (!g) return;
   clearInterval(window._tick);
-  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler') })[g.dataset.go]();
+  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler'), schreib: schreibHome })[g.dataset.go]();
 });
 
 async function boot() {
   $app.innerHTML = '<p class="muted">Lädt …</p>';
   const get = f => fetch(`data/${f}.json`).then(r => r.json());
-  const [vocab, decode, lid, tasks, missions, workbook, grammar, lessons, telc] = await Promise.all(['vocab', 'decode', 'lid', 'tasks', 'missions', 'workbook', 'grammar', 'lessons', 'telc'].map(get));
-  DATA = { vocab, decode, lid, tasks, missions, workbook, grammar, lessons, telc };
+  const [vocab, decode, lid, tasks, missions, workbook, grammar, lessons, telc, schreiben] = await Promise.all(['vocab', 'decode', 'lid', 'tasks', 'missions', 'workbook', 'grammar', 'lessons', 'telc', 'schreiben'].map(get));
+  DATA = { vocab, decode, lid, tasks, missions, workbook, grammar, lessons, telc, schreiben };
   // Exam focus = telc B1: drop Goethe-format tasks (mod "Lesen 1" … "Sprechen 3") from the pools, add telc letters and speaking.
   for (const k of ['lesen', 'schreiben', 'sprechen']) tasks[k] = tasks[k].filter(x => !x.mod);
   tasks.schreiben.push(...telc.letters); tasks.sprechen.push(...telc.sprechen);
