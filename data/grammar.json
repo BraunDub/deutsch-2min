@@ -2831,6 +2831,126 @@
 "w": "mit + Dativ plural: Grüßen, with -n. By hand: ü and ß.",
 "y": "Mit freundlichen Gruesse",
 "id": "f68"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Welcher Schluss passt zu einem formellen Brief?",
+"o": [
+"Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen",
+"Schreib mir Bescheid! Bis dann,",
+"Ich freue mich auf deine Antwort. Viele Grüße"
+],
+"w": "Formal letter = Sie and Mit freundlichen Grüßen, every time. Bis dann and schreib are for friends.",
+"y": "Schreib mir Bescheid, wie wir koennen helfen! Biss dann,",
+"id": "f69"
+},
+{
+"c": "Rechtschreibung",
+"t": "Welches Wort ist richtig? („until then“)",
+"o": [
+"bis",
+"biss",
+"Biss"
+],
+"w": "bis = until. Biss is a bite (beißen).",
+"y": "Biss dann",
+"id": "f70"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Wie kann ich ___ helfen? (formell)",
+"o": [
+"Ihnen",
+"Sie",
+"Ihr"
+],
+"w": "helfen takes Dativ: Sie → Ihnen.",
+"y": "Wie kann ich Sie helfen?",
+"id": "f71"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich ___ wegen des Fußballturniers. (schreiben, formell)",
+"o": [
+"schreibe Ihnen",
+"screibe Sie",
+"schreibe Sie"
+],
+"w": "jemandem schreiben takes Dativ: Ihnen. And sch.",
+"y": "ich screibe Sie",
+"id": "f72"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich möchte gern ___ Fußballturnier helfen.",
+"o": [
+"beim",
+"bei der",
+"für der"
+],
+"w": "das Turnier (neuter); bei dem → beim.",
+"y": "Interesse fuer der Fussballturnier zu helfen",
+"id": "f73"
+},
+{
+"c": "Verbposition",
+"t": "Welcher Satz ist vollständig?",
+"o": [
+"Meine Frau hat von 10 bis 13 Uhr Zeit.",
+"Meine Frau wird da von 10 bis 13 Uhr.",
+"Meine Frau von 10 bis 13 Uhr Zeit."
+],
+"w": "Every clause needs a conjugated verb. werden needs a second verb (wird … sein / helfen).",
+"y": "Meine Frau wird da von 10 bis 13 Uhr",
+"id": "f74"
+},
+{
+"c": "Kasus & Artikel",
+"t": "Ich kann von 12 Uhr ___ Ende helfen.",
+"o": [
+"bis zum",
+"bis das",
+"bis dem"
+],
+"w": "bis + article → bis zum / bis zur. bis alone only with times and dates (bis 13 Uhr).",
+"y": "von 12 bis das Ende",
+"id": "f75"
+},
+{
+"c": "Kasus & Artikel",
+"t": "___ können wir die Trikots waschen.",
+"o": [
+"Nach den Spielen",
+"Danach die Spiele,",
+"Nach die Spiele"
+],
+"w": "nach + Dativ plural: nach den Spielen (-n). Then verb 2nd.",
+"y": "Danach die Spiele, koennen wir …",
+"id": "f76"
+},
+{
+"c": "Verbposition",
+"t": "Bitte geben Sie mir Bescheid, wie wir ___.",
+"o": [
+"helfen können",
+"können helfen",
+"helfen kann"
+],
+"w": "Indirect question (wie …): the conjugated verb goes last.",
+"y": "wie wir koennen helfen",
+"id": "f77"
+},
+{
+"c": "Brief-Deutsch",
+"t": "Leitpunkt „Fragen zur Organisation“: Was passt?",
+"o": [
+"Welche Aufgaben hätten wir? Brauchen wir besondere Kleidung?",
+"Ich kann Orangen schneiden.",
+"Meine Frau kauft Getränke."
+],
+"w": "When a Leitpunkt says Fragen, write actual questions. Offers are nice, but they don't cover the point.",
+"y": "(no questions for point 4)",
+"id": "f78"
 }
 ]
 }
