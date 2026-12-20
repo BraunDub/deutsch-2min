@@ -165,7 +165,7 @@ const BCRIT=[['Aufgabenbewältigung','All 4 points covered in order, right regis
 const BLV=[['A','fully',1],['B','mostly',.6],['C','barely',.2],['0','missing or off-topic',0]];
 const wcount=id=>(S.w[id]||'').trim().split(/\s+/).filter(Boolean).length;
 function rubScore(id){let s=0;for(let k=0;k<BCRIT.length;k++){const v=S.rub[id+'-'+k];if(v===undefined||v==='')return null;s+=+v*BCRIT[k][2]}return Math.round(s)}
-function rubNote(id){const s=rubScore(id);return s===null?'Rate every criterion to get your points, or leave it and let me grade it.':`= ${s} von 45 Punkten`}
+function rubNote(id){const s=rubScore(id);return s===null?'Rate every criterion to get your points, or leave it and let Gemini grade it.':`= ${s} von 45 Punkten`}
 function letterHTML(l,rubric){const id=l.id;
   return `<h3>${esc(l.title)}</h3>`+timerHTML(id,20)+`<div class="text">${P(esc(l.p))}</div><textarea data-w="${id}" aria-label="Brief" placeholder="Ihr Brief …" spellcheck="false" autocorrect="off" autocapitalize="off">${esc(S.w[id]||'')}</textarea>
   <div class="bar"><span class="wc" id="wc-${id}">${wcount(id)} Wörter (Ziel: 120–150)</span><button type="button" class="ghost" data-check="${id}">Selbstcheck</button><button type="button" data-copy="${id}">Brief kopieren</button><span class="note" id="cp-${id}"></span></div>
@@ -192,7 +192,7 @@ function check(id){
   const ana=t.match(/^\s*(?:Sehr geehrte[^,\n]*|Liebe[rs]?[^,\n]*|Hallo[^,\n]*),\s*\n?\s*(Ich|Vielen|Leider|Wie|Danke|Heute|Gestern|Zuerst|Seit|Als|Mein|Meine|Wir|Hier|Es|Gern|Gerne|Entschuldigen|Entschuldige|Endlich|Hoffentlich|Mit|Am|Wegen|Herzlichen)\b/);
   if(ana)add('Großschreibung','After the comma in the Anrede, the next word starts lowercase (unless it is a noun or Sie).',[ana[1]+' → '+ana[1].toLowerCase()]);
   add('Großschreibung','A new sentence should start with a capital letter.',[...t.matchAll(/[.!?]["“”]?\s+([a-zäöü][a-zäöüß]*)/g)].map(m=>m[1]));
-  add('sch','This looks like sh or sc where German uses sch.',[...t.matchAll(/[A-Za-zÄÖÜäöüß]*(?:(?<![s])sh|sc(?!h))[A-Za-zÄÖÜäöüß]*/gi)].map(m=>m[0]).filter(w=>!/^(shop|show|shirt|shoppen|shoppen\w*|scooter|score)$/i.test(w)));
+  add('sch','This looks like sh or sc where German uses sch.',[...t.matchAll(/[A-Za-zÄÖÜäöüß]*(?:(?<![s])sh|sc(?!h))[A-Za-zÄÖÜäöüß]*/gi)].map(m=>m[0]).filter(w=>!/^(shop|show|shirt|shoppen|scooter|score)$/i.test(w)&&!/s(halb|haus|häus|hang|hilf|hof|höf|hund|hand|hälft|hotel|holz|herr|hort|heim|höh|hosen)/i.test(w)));
   add('sch','German writes sp and st at the start of a word, not schp or scht.',[...t.matchAll(/\bsch[pt][a-zäöü]*/gi)].map(m=>m[0]));
   add('Verbposition','After this word the verb comes next (position 2), then the subject.',[...t.matchAll(/\b(Deshalb|Deswegen|Darum|Trotzdem|Außerdem|Dann|Danach|Leider|Heute|Morgen|Gestern|Jetzt|Zuerst|Später|Vielleicht|Natürlich|Also|Dort|Hier|Zum Glück|Letzte Woche|Nächste Woche|Am \w+|Im \w+)\s*,?\s+(ich|du|er|sie|es|wir|ihr|man|Sie|mein\w*|unser\w*)\s/g)].map(m=>m[0].trim()+' …'));
   add('Verbposition','In a weil/dass/wenn/ob clause the conjugated verb goes to the end.',[...t.matchAll(/\b(weil|dass|obwohl|wenn|ob|damit|als)\s+([a-zäöüß]+|Sie)\s+(habe|hast|hat|haben|bin|bist|ist|sind|kann|kannst|können|muss|musst|müssen|will|willst|möchte|möchten|werde|wird|werden|war|hatte|darf|soll|gehe|geht|komme|kommt|arbeite)\s+[A-Za-zÄÖÜäöüß]+/g)].map(m=>m[0]+' …'));
@@ -204,10 +204,11 @@ function check(id){
   add('Aufbau','The Gruß has no comma and freundlichen is lowercase.',[...t.matchAll(/Mit\s+(?:Freundlichen|freunlichen)\s+Grüßen,?|Mit freundlichen Grüßen,|Viele Grüße,|Liebe Grüße,/g)].map(m=>m[0]));
   if(l.formal){
     add('Register','Formal letter: Sie / Ihnen / Ihr need a capital letter.',[...t.matchAll(/\b(Könnten|Können|Würden|Hätten|Wären|bitte|bitten|danke|erreichen|Haben|Sind)\s+(sie|ihnen)\b/g)].map(m=>m[0]));
+    add('Register','Formal letter: du-commands and a casual goodbye slip into du. Use „Geben Sie mir bitte Bescheid“ and „Mit freundlichen Grüßen“.',[...t.matchAll(/\b(?:schreib|ruf|sag|gib|meld|komm)\b(?:\s+mir|\s+mich|\s+dich)?|\bBiss?\s+(?:dann|bald)\b|\bTschüss\b/gi)].map(m=>m[0]));
     add('Register','Formal letter: use Sie, not du.',[...t.matchAll(/\b(du|dich|dir|dein|deine|deinen|deinem|euch|euer)\b/gi)].map(m=>m[0]));
   }else add('Register','Letter to a friend: use du, not Sie.',[...t.matchAll(/\b(Ihnen|Ihr|Ihre|Ihren)\b/g)].map(m=>m[0]));
   const ok=['Anrede and Gruß','sch','verb position','prepositions'];
-  $('#ck-'+id).innerHTML=out.length?`<div class="check"><p><b>${out.length} thing${out.length>1?'s':''} to look at.</b> This is a quick pattern scan, not a grade: it can miss mistakes and sometimes flags correct German.</p>${out.map(o=>`<div class="ckrow"><span class="tag">${esc(o.cat)}</span><div>${esc(o.msg)}<br>${o.hits.filter(x=>x!=='–').map(x=>`<code>${esc(x)}</code>`).join(' ')}</div></div>`).join('')}</div>`:`<div class="check"><p><b>Nothing flagged.</b> The scan looked at ${ok.join(', ')}. Now copy it and send it to me for a proper grade.</p></div>`;
+  $('#ck-'+id).innerHTML=out.length?`<div class="check"><p><b>${out.length} thing${out.length>1?'s':''} to look at.</b> This is a quick pattern scan, not a grade: it can miss mistakes and sometimes flags correct German.</p>${out.map(o=>`<div class="ckrow"><span class="tag">${esc(o.cat)}</span><div>${esc(o.msg)}<br>${o.hits.filter(x=>x!=='–').map(x=>`<code>${esc(x)}</code>`).join(' ')}</div></div>`).join('')}</div>`:`<div class="check"><p><b>Nothing flagged.</b> The scan looked at ${ok.join(', ')}. Now copy it and paste it into Gemini for a proper grade.</p></div>`;
 }
 
 /* ---------- result ---------- */

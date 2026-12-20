@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>telc B1 Probeprüfung 4 · Lesen und zwei Briefe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm exam booklet, encouraging, precise
+   IDEA: a printed Prüfungsheft with an answer sheet and a score stamp
+   PICTURE: the test itself; a row of four score stamps on top
+   COLOUR and TYPE: white paper, deep ink-blue band, highlighter-yellow marks; Archivo + Source Sans 3
+   LAYOUT: one 760px column of numbered tasks, sticky module tabs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#14161c,#e9ecf5);--mute:light-dark(#5b6170,#a3aac0);--line:light-dark(#dfe2ea,#2a3148);--band:light-dark(#1b3aa8,#1a2a66);--card:light-dark(#f5f7fc,#151b30);--hl:light-dark(#ffe14a,#d9b800);--ok:light-dark(#0f7b46,#4fd18f);--bad:light-dark(#c0262d,#ff7b7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800}h2{font-size:26px;margin-top:1.6em}h3{font-size:19px;margin-top:1.4em}
+.band{background:var(--band);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) 22px}
+.band p{max-width:62ch;margin:.2em 0 1em;color:#dfe5ff}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px}
+.stamp{border:2px solid rgba(255,255,255,.55);border-radius:10px;padding:10px 12px;color:#fff;text-decoration:none;display:block}
+.stamp b{display:block;font:800 clamp(22px,4vw,32px)/1 Archivo,sans-serif;margin-top:4px}
+.stamp small{font-size:13px;color:#cfd8ff}.stamp.pass{background:rgba(79,209,143,.18);border-color:#4fd18f}.stamp.fail{background:rgba(255,123,127,.16);border-color:#ff9a9d}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,10px)}
+nav a{flex:none;padding:10px 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+nav a.on{background:var(--hl);color:#14161c}
+main{max-width:760px;margin:0 auto;padding:12px max(4vw,16px) 80px}
+section.view{display:none}section.view.on{display:block}
+.inst{color:var(--mute);font-size:16px}
+.text{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.text p{margin:.4em 0}.text h4{margin:0 0 .3em;font-family:Archivo,sans-serif;font-size:17px}
+.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ads .text{margin:0;font-size:16px}
+.q{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 8px}
+.q .n{font:800 17px Archivo,sans-serif}.q .opts{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.opt{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:44px;flex:1 1 100%}
+.opts.row .opt{flex:0 1 auto}
+.opt input{margin-top:4px;accent-color:var(--band);width:18px;height:18px;flex:none}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+textarea{width:100%;min-height:190px;line-height:1.5}
+button,.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:0;background:var(--band);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.timer{font:800 22px Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timer.over{color:var(--bad)}
+.score{background:var(--hl);color:#14161c;border-radius:10px;padding:14px 18px;font-weight:600;margin:16px 0}
+.score b{font:800 30px Archivo,sans-serif}
+.tr{display:none;font-size:16px}.tr.on{display:block}.tr p{margin:.25em 0}.tr i{color:var(--mute);font-style:normal;font-weight:700}
+.note{font-size:15px;color:var(--mute)}
+.wc{font-size:15px;color:var(--mute)}
+.rub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}td.r,th.r{text-align:right;white-space:nowrap}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px}
+details{margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:4px 14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.slides div{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px;background:var(--card)}
+.text.sm{margin:0;font-size:16px}.q>.text.sm{grid-column:2}
+.why{grid-column:2;font-size:15px;color:var(--mute);border-left:3px solid var(--ok);padding:4px 10px}.why.miss{border-color:var(--bad);color:var(--ink)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.sm2{font-size:15px;font-weight:400}
+.stamps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.check{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0;background:var(--card)}
+.ckrow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.tag{font-weight:700;font-size:14px}
+code{background:var(--hl);color:#14161c;border-radius:4px;padding:0 5px;font-size:15px;overflow-wrap:anywhere;display:inline-block;margin:2px 0}
+@media(max-width:600px){.stamps{grid-template-columns:repeat(3,minmax(0,1fr))}.stamp small{font-size:13px}.ckrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>telc B1 Probeprüfung 4</h1>
+<p>Headlines and a word-bank gap text (about 18 minutes), then two letters: one formal and one to a friend. All-new texts in the telc B1 format. Original practice material, not official telc content.</p>
+<div class="stamps" id="stamps"></div>
+</header>
+<nav id="nav"><a href="#lesen">Lesen + Sprachbausteine (18 Min.)</a><a href="#brief">2 Briefe (je 30 Min.)</a><a href="#ergebnis">Ergebnis</a></nav>
+<main>
+<section class="view" id="v-lesen"></section>
+<section class="view" id="v-brief"></section>
+<section class="view" id="v-ergebnis"></section>
+</main>
+<script>
+const T={parts:[
+{id:"L1",k:"lesen1",mod:"Leseverstehen Teil 1",n0:1,w:5,
+intro:"Lesen Sie die Überschriften a–j und die Texte 1–5. Finden Sie für jeden Text die passende Überschrift. Sie können jede Überschrift nur einmal verwenden.",
+opts:["a) Bergwacht warnt vor Lawinengefahr","b) Junge Pflegekräfte kommen aus Indien","c) Feuerwerk wird dieses Jahr teurer","d) Wanderer in Turnschuhen aus dem Schnee gerettet","e) Bücherei schließt wegen Geldmangel","f) Silvester ohne Raketen in der Altstadt","g) Halbmarathon wegen Hitze abgesagt","h) In der Bücherei gibt es jetzt auch Samen","i) Pflegeheim sucht freiwillige Helfer","j) 84-Jährige läuft 21 Kilometer"],
+items:[
+{q:"Zwei junge Männer aus Hamburg wollten am Sonntag auf die Zugspitze wandern – in Turnschuhen und dünnen Jacken. Auf 2.000 Metern lag aber schon über ein halber Meter Schnee. Als es dunkel wurde, kamen sie weder vor noch zurück und riefen den Notruf. Die Bergwacht brauchte vier Stunden, um sie ins Tal zu bringen. „Wir sehen das leider jedes Jahr öfter“, sagt ein Retter. „Viele planen ihre Tour mit dem Handy und denken nicht ans Wetter.“",a:3,
+x:"Turnschuhe, Schnee, Bergwacht brought them down = gerettet. Trap: a) also has the Bergwacht and snow, but nobody warns about avalanches."},
+{q:"Tomaten, Bohnen, Kürbis: In der Stadtbücherei Murnau kann man jetzt nicht nur Bücher, sondern auch Samen ausleihen. Man nimmt sich kostenlos ein Tütchen mit, sät die Samen im Garten oder auf dem Balkon und bringt im Herbst einige neue Samen von den eigenen Pflanzen zurück. So wächst das Angebot jedes Jahr. Besonders alte Gemüsesorten, die man im Geschäft kaum noch findet, sind beliebt.",a:7,
+x:"nicht nur Bücher, sondern auch Samen. Trap: e) is a library too, but this one is growing, not closing."},
+{q:"Raketen und Böller sind in der Rosenheimer Altstadt an Silvester dieses Jahr verboten. Grund sind die vielen alten Holzhäuser: Im letzten Jahr hatte eine Rakete einen Dachstuhl in Brand gesetzt. Wer trotzdem Feuerwerk zündet, muss mit einer Strafe von bis zu 1.000 Euro rechnen. Um Mitternacht gibt es stattdessen eine Lichtshow am Rathaus. Außerhalb der Altstadt bleibt privates Feuerwerk erlaubt.",a:5,
+x:"verboten in der Altstadt an Silvester. Trap: c) has Feuerwerk and 1.000 Euro is a fine, not a price."},
+{q:"Als Gerda Lang mit 70 Jahren in Rente ging, konnte sie keine fünf Minuten laufen. Heute, vierzehn Jahre später, hat sie beim Herbstlauf in Regensburg den Halbmarathon geschafft – in zwei Stunden und 48 Minuten. Sie trainiert dreimal pro Woche mit einer Laufgruppe. „Das Wichtigste ist, langsam anzufangen“, sagt sie. Im Ziel warteten ihre Enkel mit einem großen Plakat auf sie.",a:9,
+x:"70 + 14 = 84; a Halbmarathon is about 21 km. Trap: g) has Halbmarathon, but nothing was cancelled. telc likes headlines that make you do a small sum or know a synonym."},
+{q:"Im Seniorenheim „Am Lindenhof“ in Kempten fehlten seit Jahren Pflegekräfte. Jetzt haben dort sechs junge Frauen und Männer aus Kerala in Indien ihre Ausbildung begonnen. Vorher haben sie in ihrer Heimat ein Jahr lang Deutsch gelernt. Das Heim hilft ihnen bei der Wohnungssuche und bei Behördengängen. „Die Bewohner freuen sich, und viele helfen ihnen sogar beim Deutschlernen“, erzählt die Heimleiterin.",a:1,
+x:"Kerala in Indien, Ausbildung in der Pflege. Trap: i) — residents help voluntarily, but the home isn't looking for volunteers; it found trainees."}]},
+
+{id:"SB2",k:"sb2",mod:"Sprachbausteine Teil 2",n0:31,w:1.5,
+intro:"Lesen Sie den Text und schließen Sie die Lücken 31–40. Benutzen Sie die Wörter a–o. Jedes Wort passt nur einmal.",
+text:"<b>Einladung zum Winterfest</b>\nLiebe Eltern,\nam Freitag, den 23. Januar, feiern wir in unserem Kindergarten das Winterfest. Wir laden Sie und Ihre Familien herzlich <b>(31)</b> ein. Das Fest beginnt um 15 Uhr und dauert <b>(32)</b> etwa 18 Uhr.\nDie Kinder haben in den letzten Wochen fleißig geübt, <b>(33)</b> sie Ihnen ein kleines Theaterstück zeigen können. Danach gibt es Kaffee und Kuchen. Wir würden uns freuen, <b>(34)</b> Sie einen Kuchen oder einen Salat mitbringen könnten. Bitte tragen Sie sich bis Mittwoch <b>(35)</b> die Liste an der Eingangstür ein, damit wir wissen, wer was mitbringt.\nWir machen draußen auch ein kleines Lagerfeuer. Die Kinder sollten deshalb warme Kleidung tragen. <b>(36)</b> schlechtem Wetter feiern wir in der Turnhalle.\nVor dem Kindergarten gibt es leider nur wenige Parkplätze. Kommen Sie deshalb bitte <b>(37)</b> zu Fuß oder mit dem Fahrrad.\nBitte geben Sie uns bis Freitag Bescheid, <b>(38)</b> Sie kommen und wie viele Personen Sie mitbringen. Sie können <b>(39)</b> persönlich oder per E-Mail anmelden.\nWir freuen uns <b>(40)</b> Sie!\nIhr Kita-Team",
+opts:["a) AN","b) AUF","c) BEI","d) BIS","e) DAMIT","f) DAZU","g) DENN","h) IN","i) MÖGLICHST","j) OB","k) OBWOHL","l) OHNE","m) SICH","n) UM","o) WENN"],
+items:[
+{q:"Lücke 31",a:5,x:"jemanden zu etwas einladen → dazu einladen (da- + zu points to the party)."},
+{q:"Lücke 32",a:3,x:"dauern bis + time: bis etwa 18 Uhr."},
+{q:"Lücke 33",a:4,x:"damit + verb at the end (zeigen können), with a different subject (die Kinder vs. Sie). um would need zu."},
+{q:"Lücke 34",a:14,x:"Wir würden uns freuen, wenn … : a polite request pattern. Steal it for your letters."},
+{q:"Lücke 35",a:7,x:"sich in eine Liste eintragen: in + Akkusativ (wohin? into the list)."},
+{q:"Lücke 36",a:2,x:"bei + Dativ = in case of: bei schlechtem Wetter, bei Regen."},
+{q:"Lücke 37",a:8,x:"möglichst = if possible. Kommen Sie möglichst zu Fuß."},
+{q:"Lücke 38",a:9,x:"Bescheid geben, ob … : a yes/no question (Kommen Sie?) becomes ob + verb at the end."},
+{q:"Lücke 39",a:12,x:"sich anmelden is reflexive: Sie können sich anmelden."},
+{q:"Lücke 40",a:1,x:"sich freuen auf = looking forward to (Sie as Akkusativ)."}]}],
+
+letters:[
+{id:"b1",formal:true,title:"Brief 1 (formell): Bauarbeiten im Haus",
+p:"In Ihrem Haus hängt ein Aushang: Im Februar bekommen alle Wohnungen neue Fenster. Sie haben noch Fragen.\nSchreiben Sie an die Hausverwaltung:\n– Grund für Ihr Schreiben\n– Ihre Situation (Arbeit, Familie)\n– Fragen zu Terminen und Dauer der Arbeiten\n– Bitte um rechtzeitige Information\nSchreiben Sie etwas zu allen vier Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). (mindestens ca. 100 Wörter, 30 Minuten)",
+m:"Sehr geehrte Damen und Herren,\nich schreibe Ihnen, weil ich in Ihrem Aushang gelesen habe, dass im Februar in unserem Haus neue Fenster eingebaut werden.\nIch arbeite von Montag bis Freitag im Homeoffice und habe oft Videokonferenzen. Außerdem haben wir eine kleine Tochter, die mittags schläft.\nDeshalb habe ich einige Fragen: An welchen Tagen wird in unserer Wohnung gearbeitet? Wie lange dauern die Arbeiten ungefähr? Müssen wir die Möbel vor den Fenstern wegräumen?\nIch möchte Sie bitten, mir den genauen Termin mindestens eine Woche vorher mitzuteilen, damit ich an diesem Tag im Büro arbeiten kann.\nVielen Dank im Voraus. Ich freue mich auf Ihre Antwort.\nMit freundlichen Grüßen\nAlex Schmidt (Lindenstraße 12, Wohnung 3)"},
+{id:"b2",formal:false,title:"Brief 2 (informell): Lisa hat die Prüfung nicht bestanden",
+p:"Ihre Freundin Lisa hat Ihnen geschrieben: Sie hat ihre Deutschprüfung nicht bestanden und ist sehr traurig.\nAntworten Sie Lisa:\n– Reaktion auf ihre Nachricht\n– Ihre eigene Erfahrung mit einer Prüfung\n– Tipps zum Lernen\n– Vorschlag: gemeinsam etwas machen\nSchreiben Sie etwas zu allen vier Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). (mindestens ca. 100 Wörter, 30 Minuten)",
+m:"Liebe Lisa,\ndanke für deine Nachricht. Es tut mir wirklich leid, dass es mit der Prüfung nicht geklappt hat! Aber sei nicht zu traurig: Das passiert vielen Leuten.\nIch bin beim ersten Mal auch durch die Führerscheinprüfung gefallen, weil ich so nervös war. Beim zweiten Mal hat es dann super geklappt.\nMein Tipp: Lern jeden Tag ein bisschen, lieber 30 Minuten täglich als einmal pro Woche drei Stunden. Außerdem helfen alte Prüfungen sehr, weil man dann das Format kennt.\nWollen wir nächste Woche zusammen lernen? Wir könnten uns am Samstag in der Bibliothek treffen und danach einen Kaffee trinken gehen.\nIch drücke dir die Daumen für das nächste Mal!\nLiebe Grüße\nAlex"}]};
+
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=t=>t.split('\n').map(x=>`<p>${x}</p>`).join('');
+const num=x=>String(Math.round(x*10)/10).replace('.',',');
+let S={ans:{},done:false,t:{},end:null,w:{},rub:{}};
+try{const x=JSON.parse(localStorage.getItem('telcprobe4')||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem('telcprobe4',JSON.stringify(S))}catch(e){}};
+const part=id=>T.parts.find(p=>p.id===id);
+const IDS=T.parts.map(p=>p.id);
+
+/* ---------- reading ---------- */
+function partHTML(p){
+  const done=S.done;let n=p.n0-1;
+  const item=it=>{const no=++n,id=`${p.id}:${no}`,v=S.ans[id];let ctl;
+    if(it.o){ctl=`<div class="opts">${it.o.map((o,k)=>{const sel=v===String(k),cls=done?(k===it.a?'right':(sel?'wrong':'')):'';return `<label class="opt ${cls}"><input type="radio" name="${id}" value="${k}" data-id="${id}" ${sel?'checked':''} ${done?'disabled':''}><span>${'abc'[k]}) ${esc(o)}</span></label>`}).join('')}</div>`}
+    else{ctl=`<div class="opts"><select data-id="${id}" ${done?'disabled':''} aria-label="Aufgabe ${no}"><option value="">–</option>${p.opts.map((o,k)=>`<option value="${k}" ${v===String(k)?'selected':''}>${esc(o)}</option>`).join('')}</select>${done?mark(v,it.a,p.opts[it.a]):''}</div>`}
+    const ex=done?`<div class="why ${v===String(it.a)?'':'miss'}">${esc(it.x)}</div>`:'';
+    const q=p.k==='lesen1'?`<div class="text sm">${esc(it.q)}</div>`:`<div>${esc(it.q)}</div>`;
+    return `<div class="q"><span class="n">${no}</span>${q}${ctl}${ex}</div>`};
+  let h=`<h3>${p.mod} <span class="inst">(${p.items.length} Aufgaben, ${num(p.items.length*p.w)} Punkte)</span></h3><p class="inst">${p.intro}</p>`;
+  if(p.k==='lesen1')h+=`<div class="text">${p.opts.map(o=>`<p>${esc(o)}</p>`).join('')}</div>`;
+  if(p.text)h+=`<div class="text">${P(p.text)}</div>`;
+  if(p.k==='sb2')h+=`<div class="text"><p>${p.opts.map(esc).join(' · ')}</p></div>`;
+  p.items.forEach(it=>h+=item(it));
+  return h;
+}
+function mark(v,a,label){return v===String(a)?'<span class="ok">✓ richtig</span>':`<span class="bad">✗ Lösung: ${esc(label)}</span>`}
+function scorePart(p){let n=p.n0-1,ok=0;const wrong=[];p.items.forEach(it=>{++n;if(S.ans[`${p.id}:${n}`]===String(it.a))ok++;else wrong.push(n)});return {ok,n:p.items.length,pts:ok*p.w,max:p.items.length*p.w,wrong}}
+function answered(){let a=0,n=0;T.parts.forEach(p=>{let k=p.n0-1;p.items.forEach(()=>{n++;const v=S.ans[`${p.id}:${++k}`];if(v!==undefined&&v!=='')a++})});return `${a} von ${n} beantwortet`}
+function timerHTML(mod,mins){const t=S.t[mod];return `<div class="bar"><button type="button" data-start="${mod}" ${t?'disabled':''}>${t?'Läuft':'Timer starten ('+mins+' Min.)'}</button><span class="timer" id="tm-${mod}" data-mins="${mins}"></span></div>`}
+function lesenTotal(){return T.parts.reduce((a,p)=>a+scorePart(p).pts,0)}
+function scoreBox(){const r=T.parts.map(p=>({p,...scorePart(p)}));const pts=lesenTotal();
+  return `<div class="score" id="lres"><b>${num(pts)}</b> / 40 Punkte (${Math.round(pts/40*100)} %)<br><span class="sm2">${r.map(x=>`${x.p.mod.replace('Leseverstehen','Lesen').replace('Sprachbausteine','SB')}: ${x.ok}/${x.n}`).join(' · ')}</span></div><p class="note">Every answer now shows a short explanation. Red ones are the ones you missed: read those first.</p>`}
+function renderLesen(){
+  let h=`<h2>Lesen + Sprachbausteine</h2><p class="inst">Two exam parts, about 18 minutes, 40 points. That's the pace you need on exam day: 90 minutes for five parts plus the answer sheet. Your answers save in this browser as you go.</p>`+timerHTML('lesen',18);
+  h+=T.parts.map(partHTML).join('');
+  h+=S.done?scoreBox():`<div class="bar"><button type="button" id="submit">Auswerten</button><span class="note" id="cnt">${answered()}</span></div>`;
+  $('#v-lesen').innerHTML=h;
+}
+
+/* ---------- letter ---------- */
+const BCRIT=[['Aufgabenbewältigung','All 4 points covered in order, right register (Sie/du), about 100+ words',15],['Kommunikative Gestaltung','Anrede, a clear opening line, paragraphs, linking words, a closing line and Gruß',10],['Wortschatz','Fitting words, few errors that confuse the reader',10],['Strukturelle Richtigkeit','Verb position, case endings, spelling and capital letters',10]];
+const BLV=[['A','fully',1],['B','mostly',.6],['C','barely',.2],['0','missing or off-topic',0]];
+const wcount=id=>(S.w[id]||'').trim().split(/\s+/).filter(Boolean).length;
+function rubScore(id){let s=0;for(let k=0;k<BCRIT.length;k++){const v=S.rub[id+'-'+k];if(v===undefined||v==='')return null;s+=+v*BCRIT[k][2]}return Math.round(s)}
+function rubNote(id){const s=rubScore(id);return s===null?'Rate every criterion to get your points, or leave it and let Gemini grade it.':`= ${s} von 45 Punkten`}
+function letterHTML(l,rubric){const id=l.id;
+  return `<h3>${esc(l.title)}</h3>`+timerHTML(id,30)+`<div class="text">${P(esc(l.p))}</div><textarea data-w="${id}" aria-label="Brief" placeholder="Ihr Brief …" spellcheck="false" autocorrect="off" autocapitalize="off">${esc(S.w[id]||'')}</textarea>
+  <div class="bar"><span class="wc" id="wc-${id}">${wcount(id)} Wörter (Ziel: 120–150)</span><button type="button" class="ghost" data-check="${id}">Selbstcheck</button><button type="button" data-copy="${id}">Brief kopieren</button><span class="note" id="cp-${id}"></span></div>
+  <div id="ck-${id}"></div>`+
+  (rubric?`<details><summary>Rate it yourself (optional)</summary><div class="rub">${BCRIT.map((c,k)=>`<div><b>${c[0]}</b> <span class="note">(${c[2]})</span><br><span class="note">${c[1]}</span></div><select data-rub="${id}-${k}" aria-label="${c[0]}"><option value="">–</option>${BLV.map(v=>`<option value="${v[2]}" ${S.rub[id+'-'+k]===String(v[2])?'selected':''}>${v[0]} · ${v[1]} (${Math.round(c[2]*v[2])})</option>`).join('')}</select>`).join('')}</div><p class="note" id="sum-${id}">${rubNote(id)}</p></details>`:'')+
+  `<details><summary>Musterbrief (after you've written yours)</summary><div class="text">${P(esc(l.m))}</div></details>`;
+}
+function renderBrief(){
+  let h=`<h2>Schriftlicher Ausdruck</h2><p class="inst">Two letters, 30 minutes each, like on exam day (where you get one of these). Letter 1 is formal, so it's Sie from the first line to the last. Letter 2 goes to a friend, so it's du the whole way through. When a Leitpunkt says <i>Fragen</i>, write real questions with a question mark. Aim for about 120 words. Type without autocorrect, because on exam day you write by hand. When you're done, tap <b>Selbstcheck</b> for a quick scan of your usual slips, then <b>Brief kopieren</b> and paste it into Gemini for a real telc-style grade.</p>`;
+  h+=`<details><summary><b>Before you start: your four watch-outs</b></summary><div class="text"><p><b>1. sch</b>: schreiben, schon, schön, Entschuldigung, wünschen, zwischen. Never sh.</p><p><b>2. Capitals</b>: every sentence starts with a capital, and so does every noun. After the comma in the Anrede, the next word is lowercase: „Sehr geehrte Damen und Herren, ich schreibe Ihnen, …“. In formal letters Sie, Ihnen, Ihr are always capital.</p><p><b>3. Verb position</b>: verb 2nd in a main clause, even after Deshalb, Leider, Außerdem, Heute („Leider <u>kann</u> ich nicht kommen“). Verb last after weil, dass, wenn, ob, obwohl („…, weil ich krank <u>bin</u>“).</p><p><b>4. Cases after prepositions</b>: mit, bei, von, zu, aus, nach, seit + Dativ (mit mir, bei ihr). für, ohne, gegen, durch, um + Akkusativ (für mich, für dich).</p><p><b>5. By hand</b>: ü, ö, ä, ß (never ue, oe), and Arzt without the extra t.</p><p><b>6. The formal frame, every time:</b> Sehr geehrte Damen und Herren, / ich schreibe Ihnen, weil … / Außerdem … / Ich habe noch einige Fragen: …? / Ich freue mich auf Ihre Antwort. / Mit freundlichen Grüßen</p><p><b>7. The informal frame:</b> Liebe Lisa, / danke für deine Nachricht! … / Liebe Grüße (no comma)</p></div></details>`;
+  h+=letterHTML(T.letters[0],true);
+  h+=`<h2 style="margin-top:2.4em">Brief 2</h2>`+letterHTML(T.letters[1],false);
+  $('#v-brief').innerHTML=h;
+}
+
+/* quick scan for Braun's recurring slips: hints only */
+function check(id){
+  const l=T.letters.find(x=>x.id===id),t=S.w[id]||'',out=[];
+  const add=(cat,msg,hits)=>{if(hits&&hits.length)out.push({cat,msg,hits:[...new Set(hits)].slice(0,6)})};
+  const wc=wcount(id);
+  if(!t.trim()){$('#ck-'+id).innerHTML='<p class="note">Write your letter first.</p>';return}
+  if(wc<100)add('Länge',`Only ${wc} words. Aim for at least 100, ideally 120 to 150.`,['–']);
+  if(!/^\s*(Sehr geehrte|Liebe|Lieber|Hallo)/i.test(t))add('Aufbau','No Anrede found at the start.',[l.formal?'Sehr geehrte Damen und Herren,':'Lieber Tom,']);
+  if(!/(Mit freundlichen Grüßen|Viele Grüße|Liebe Grüße|Herzliche Grüße|Beste Grüße|Bis bald)/i.test(t))add('Aufbau','No closing Gruß found.',[l.formal?'Mit freundlichen Grüßen':'Viele Grüße']);
+  const ana=t.match(/^\s*(?:Sehr geehrte[^,\n]*|Liebe[rs]?[^,\n]*|Hallo[^,\n]*),\s*\n?\s*(Ich|Vielen|Leider|Wie|Danke|Heute|Gestern|Zuerst|Seit|Als|Mein|Meine|Wir|Hier|Es|Gern|Gerne|Entschuldigen|Entschuldige|Endlich|Hoffentlich|Mit|Am|Wegen|Herzlichen)\b/);
+  if(ana)add('Großschreibung','After the comma in the Anrede, the next word starts lowercase (unless it is a noun or Sie).',[ana[1]+' → '+ana[1].toLowerCase()]);
+  add('Großschreibung','A new sentence should start with a capital letter.',[...t.matchAll(/[.!?]["“”]?\s+([a-zäöü][a-zäöüß]*)/g)].map(m=>m[1]));
+  add('sch','This looks like sh or sc where German uses sch.',[...t.matchAll(/[A-Za-zÄÖÜäöüß]*(?:(?<![s])sh|sc(?!h))[A-Za-zÄÖÜäöüß]*/gi)].map(m=>m[0]).filter(w=>!/^(shop|show|shirt|shoppen|scooter|score)$/i.test(w)&&!/s(halb|haus|häus|hang|hilf|hof|höf|hund|hand|hälft|hotel|holz|herr|hort|heim|höh|hosen)/i.test(w)));
+  add('sch','German writes sp and st at the start of a word, not schp or scht.',[...t.matchAll(/\bsch[pt][a-zäöü]*/gi)].map(m=>m[0]));
+  add('Verbposition','After this word the verb comes next (position 2), then the subject.',[...t.matchAll(/\b(Deshalb|Deswegen|Darum|Trotzdem|Außerdem|Dann|Danach|Leider|Heute|Morgen|Gestern|Jetzt|Zuerst|Später|Vielleicht|Natürlich|Also|Dort|Hier|Zum Glück|Letzte Woche|Nächste Woche|Am \w+|Im \w+)\s*,?\s+(ich|du|er|sie|es|wir|ihr|man|Sie|mein\w*|unser\w*)\s/g)].map(m=>m[0].trim()+' …'));
+  add('Verbposition','In a weil/dass/wenn/ob clause the conjugated verb goes to the end.',[...t.matchAll(/\b(weil|dass|obwohl|wenn|ob|damit|als)\s+([a-zäöüß]+|Sie)\s+(habe|hast|hat|haben|bin|bist|ist|sind|kann|kannst|können|muss|musst|müssen|will|willst|möchte|möchten|werde|wird|werden|war|hatte|darf|soll|gehe|geht|komme|kommt|arbeite)\s+[A-Za-zÄÖÜäöüß]+/g)].map(m=>m[0]+' …'));
+  add('Kasus','These prepositions take Dativ: mir, dir, ihm, uns, einem, einer.',[...t.matchAll(/\b(mit|bei|von|zu|aus|nach|seit|gegenüber)\s+(mich|dich|ihn|einen)\b/gi)].map(m=>m[0]));
+  add('Kasus','These prepositions take Akkusativ: mich, dich, ihn, einen, den.',[...t.matchAll(/\b(für|ohne|gegen|durch|um)\s+(mir|dir|ihm|dem|einem|meinem|deinem|seinem|ihrem|Ihrem|unserem|einer|meiner|deiner|Ihrer)\b/gi)].map(m=>m[0]));
+  add('Umlaut','Missing umlaut or ß?',[...t.matchAll(/\b(fur|uber|Grusse|Gruse|naturlich|konnen|mussen|Ausserdem|ausserdem|gross|grosse|Strasse|Mitgliedsbeitrage|spater|wahrend|gegenuber|Gebuhr|Gebuhren)\b/g)].map(m=>m[0]));
+  add('Umlaut','On paper write ü, ö, ä, never ue, oe, ae.',[...t.matchAll(/[A-Za-zÄÖÜäöüß]*(?<![aeiq])(?:ue|oe|ae)[A-Za-zÄÖÜäöüß]*/g)].map(m=>m[0]).filter(w=>!/uell|^zuerst$|^Statue|^Michael|^Israel|^Poesie|^Duett/i.test(w)));
+  add('Schreibung','It\'s Arzt (no t before the z).',[...t.matchAll(/\bArtzt\w*/gi)].map(m=>m[0]));
+  add('Aufbau','The Gruß has no comma and freundlichen is lowercase.',[...t.matchAll(/Mit\s+(?:Freundlichen|freunlichen)\s+Grüßen,?|Mit freundlichen Grüßen,|Viele Grüße,|Liebe Grüße,/g)].map(m=>m[0]));
+  if(l.formal){
+    add('Register','Formal letter: Sie / Ihnen / Ihr need a capital letter.',[...t.matchAll(/\b(Könnten|Können|Würden|Hätten|Wären|bitte|bitten|danke|erreichen|Haben|Sind)\s+(sie|ihnen)\b/g)].map(m=>m[0]));
+    add('Register','Formal letter: du-commands and a casual goodbye slip into du. Use „Geben Sie mir bitte Bescheid“ and „Mit freundlichen Grüßen“.',[...t.matchAll(/\b(?:schreib|ruf|sag|gib|meld|komm)\b(?:\s+mir|\s+mich|\s+dich)?|\bBiss?\s+(?:dann|bald)\b|\bTschüss\b/gi)].map(m=>m[0]));
+    add('Register','Formal letter: use Sie, not du.',[...t.matchAll(/\b(du|dich|dir|dein|deine|deinen|deinem|euch|euer)\b/gi)].map(m=>m[0]));
+  }else add('Register','Letter to a friend: use du, not Sie.',[...t.matchAll(/\b(Ihnen|Ihr|Ihre|Ihren)\b/g)].map(m=>m[0]));
+  const ok=['Anrede and Gruß','sch','verb position','prepositions'];
+  $('#ck-'+id).innerHTML=out.length?`<div class="check"><p><b>${out.length} thing${out.length>1?'s':''} to look at.</b> This is a quick pattern scan, not a grade: it can miss mistakes and sometimes flags correct German.</p>${out.map(o=>`<div class="ckrow"><span class="tag">${esc(o.cat)}</span><div>${esc(o.msg)}<br>${o.hits.filter(x=>x!=='–').map(x=>`<code>${esc(x)}</code>`).join(' ')}</div></div>`).join('')}</div>`:`<div class="check"><p><b>Nothing flagged.</b> The scan looked at ${ok.join(', ')}. Now copy it and paste it into Gemini for a proper grade.</p></div>`;
+}
+
+/* ---------- result ---------- */
+function totals(){const l=S.done?lesenTotal():null,b=rubScore('b1');return {l,b}}
+function renderStamps(){const t=totals();
+  const st=(name,v,max)=>`<div class="stamp ${v===null?'':(v>=max*.6?'pass':'fail')}"><small>${name}</small><b>${v===null?'–':num(v)}</b><small>${v===null?'noch offen':'von '+max+' · '+Math.round(v/max*100)+' %'}</small></div>`;
+  $('#stamps').innerHTML=st('Lesen + Sprachbausteine',t.l,40)+st('Brief',t.b,45)+st('Zusammen',t.l!==null&&t.b!==null?t.l+t.b:null,85);
+}
+function summary(){const t=totals(),r=T.parts.map(p=>({p,...scorePart(p)}));
+  const mins=S.t.lesen&&S.end?Math.round((S.end-S.t.lesen)/60000):null;
+  return ['telc B1 Probeprüfung 4 – Ergebnis',
+  t.l===null?'Lesen + Sprachbausteine: noch nicht ausgewertet':`Lesen + Sprachbausteine: ${num(t.l)}/40 (${Math.round(t.l/40*100)} %)${mins!==null?`, Zeit: ${mins} Min.`:''}`,
+  t.l===null?'':r.map(x=>`  ${x.p.mod}: ${x.ok}/${x.n}${x.wrong.length?' (falsch: '+x.wrong.join(', ')+')':''}`).join('\n'),
+  t.b===null?'Brief: nicht selbst bewertet':`Brief (selbst bewertet): ${t.b}/45`,
+  S.w.b1?`\nBrief 1: Bauarbeiten im Haus (formell)\nMein Brief (${wcount('b1')} Wörter):\n${S.w.b1}`:'',
+  S.w.b2?`\nBrief 2: Lisa hat die Prüfung nicht bestanden (informell)\nMein Brief (${wcount('b2')} Wörter):\n${S.w.b2}`:'',
+''].filter(Boolean).join('\n')}
+function renderErgebnis(){const t=totals();let h=`<h2>Ergebnis</h2>`;
+  if(t.l===null&&t.b===null)h+=`<p class="inst">Nothing scored yet. Do the reading block first, then the letter.</p>`;
+  if(t.l!==null||t.b!==null){const row=(n,v,m)=>v===null?'':`${n}: <b>${num(v)}</b> / ${m} (${Math.round(v/m*100)} %) ${v>=m*.6?'✓ above the 60 % line':'below the 60 % line'}<br>`;
+    h+=`<div class="score">${row('Lesen + Sprachbausteine',t.l,40)}${row('Brief (self-rated)',t.b,45)}</div>`}
+  h+=`<p class="inst">telc counts the whole written part together: you need 60 % of 225 points. If you stay above 60 % in each part here, you're on track.</p>`;
+  h+=`<h3>Send this to Gemini</h3><p class="inst">Copy it and paste it into Gemini. It includes your wrong answers and your letter, and I'll grade the letter like a telc examiner.</p><pre id="sumtxt">${esc(summary())}</pre><div class="bar"><button type="button" id="copy">Kopieren</button><span class="note" id="copied"></span></div>`;
+  h+=`<details><summary>Start over</summary><p class="inst">Deletes all answers, timers and letters on this page.</p><button type="button" class="ghost" id="reset">Alles löschen</button></details>`;
+  $('#v-ergebnis').innerHTML=h;
+}
+
+/* ---------- events ---------- */
+async function copyText(txt,el){try{await navigator.clipboard.writeText(txt);el.textContent='Kopiert. Paste it into Gemini.'}catch(e){el.textContent='Copy was blocked: select the text and copy it by hand.'}}
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset.id){S.ans[el.dataset.id]=el.value;save();const c=$('#cnt');if(c)c.textContent=answered()}
+  else if(el.dataset.rub){S.rub[el.dataset.rub]=el.value;save();const n=$('#sum-b1');if(n)n.textContent=rubNote('b1');renderStamps()}});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.w){const id=el.dataset.w;S.w[id]=el.value;save();$('#wc-'+id).textContent=`${wcount(id)} Wörter (Ziel: 120–150)`}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.start){S.t[b.dataset.start]=Date.now();save();b.disabled=true;b.textContent='Läuft'}
+  else if(b.id==='submit'){S.done=true;S.end=Date.now();save();renderLesen();renderStamps();$('#lres').scrollIntoView({block:'center'})}
+  else if(b.dataset.check)check(b.dataset.check);
+  else if(b.dataset.copy){const id=b.dataset.copy,l=T.letters.find(x=>x.id===id);copyText(`Bitte bewerte meinen telc-B1-Brief (max. 45 Punkte).\n\nAufgabe:\n${l.p}\n\nMein Brief (${wcount(id)} Wörter):\n${S.w[id]||''}`,$('#cp-'+id))}
+  else if(b.id==='copy')copyText($('#sumtxt').textContent,$('#copied'));
+  else if(b.id==='reset'){if(b.dataset.sure){try{localStorage.removeItem('telcprobe4')}catch(err){}location.hash='#lesen';location.reload()}else{b.dataset.sure='1';b.textContent='Wirklich? Nochmal tippen'}}});
+setInterval(()=>{document.querySelectorAll('.timer').forEach(el=>{const m=el.id.slice(3);if(!S.t[m])return;
+  if(m==='lesen'&&S.end){el.textContent=`Fertig nach ${Math.round((S.end-S.t.lesen)/60000)} Min.`;return}
+  const rem=S.t[m]+(+el.dataset.mins)*60000-Date.now(),a=Math.abs(rem);el.textContent=(rem<0?'Zeit ist um +':'')+Math.floor(a/60000)+':'+String(Math.floor(a%60000/1000)).padStart(2,'0');el.classList.toggle('over',rem<0)})},1000);
+function route(){const v=(location.hash||'#lesen').slice(1);const ok=['lesen','brief','ergebnis'].includes(v)?v:'lesen';document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ok));if(ok==='ergebnis')renderErgebnis();scrollTo({top:0})}
+addEventListener('hashchange',route);
+renderLesen();renderBrief();renderStamps();route();
+}
+</script>
+</body>
+</html>

@@ -117,7 +117,13 @@ Switching from Sie to ihr/du in a formal letter costs points in Aufgabenbewälti
 |---|---|
 | Ich hoffe, Ihr könntet die finden | Ich hoffe, **Sie können sie** finden. |
 | Wenn ihr die finden könntet, schreib mir Bescheid | Wenn **Sie** sie finden, **geben Sie mir bitte** Bescheid. |
+| Schreib mir Bescheid, wie wir können helfen! | **Bitte geben Sie mir Bescheid**, wie wir helfen **können**. |
+| Biss dann, | **Mit freundlichen Grüßen** (and *bis*, not *Biss*, which means bite) |
+| Wie kann ich Sie helfen? | Wie kann ich **Ihnen** helfen? (helfen + Dativ) |
+| ich screibe Sie | ich **sch**reibe **Ihnen** |
 | Ich habe die am Stuhl vergessen | Ich habe **sie** am Stuhl vergessen. (written German uses sie, not die, for "it") |
+
+**The frame to memorise:** Sehr geehrter Herr …, / ich schreibe Ihnen, weil … / Außerdem … / Ich habe noch einige Fragen: … / Ich freue mich auf Ihre Antwort. / Mit freundlichen Grüßen
 
 **Order tip:** open with why you're writing (*ich schreibe Ihnen, weil …*). Put a compliment or small talk at the end.
 
@@ -127,6 +133,7 @@ The telc letter is worth 45 points; 27 is 60 %.
 
 | Date | Letter | Score | Main slips |
 |---|---|---|---|
+| 19 Dec 2026 | Helfer beim Fußballturnier / Sportverein (formal) | about 22/45 | du/informal ending (Biss dann), no questions for point 4, missing verb, Ihnen helfen. Good: Sehr geehrter, lowercase ich |
 | 19 Dec 2026 | Jacke im Restaurant (formal, 20 min) | about 27/45 | Sie → ihr/du switch, im Ihrem, in der Ecke, Grüßen. No verb-position errors |
 | 15 Dec 2026 | VHS Abendkurs, can't attend first evening (formal) | about 28/45 | too short (~75 words), schreibe Ihnen an, capital after comma, Arbeitreise, am dritte, bevor + noun, infinitive position, Mit freundlichen Grüßen |
 | 12 Dec 2026 | Absage an Tom (informal) | about 35/45 | mit sie, Geschichten, die …, uns treffen |
