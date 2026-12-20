@@ -16,6 +16,15 @@ A tiny, offline-first web app (PWA) for 2-minute German practice sessions, aimed
 - **Levels**: every built-in word, decode card, grammar topic and workbook unit has a CEFR level (`lv`). Words in the official Goethe A1/A2/B1 word lists also have `gl: 1`; the rest were estimated. By default (Einstellungen → Fokus: B1-Prüfung) new words up to B1 come first; B2/C1 words stay in the app and are marked as beyond B1.
 - **B1-Wortliste** deck (`data/base/b1_wortliste.json`): about 1,390 headwords from the Goethe-Zertifikat B1 word list that the curated decks don't cover, with English meanings and example sentences written for this app.
 
+## Practice exams and cheat sheet
+- [telc B1 Probeprüfung](https://braundub.github.io/deutsch-2min/probe/telc-b1.html): Kurztest, full written part (/225), oral (/75) and letter practice with a 30-minute timer.
+- [telc B1 Probeprüfung 2 · Lesen und Schreiben](https://braundub.github.io/deutsch-2min/probe/telc-b1-2.html): all-new reading, Sprachbausteine and letters.
+- [telc B1 Probeprüfung 3 · 30 Minuten](https://braundub.github.io/deutsch-2min/probe/telc-b1-3.html): a 30-minute practice round.
+- [telc B1 Probeprüfung 4 · Zwei Briefe](https://braundub.github.io/deutsch-2min/probe/telc-b1-4.html): Lesen Teil 1, Sprachbausteine 2 and two letters.
+- [Meine Fehler – Spickzettel](docs/spickzettel.md): my recurring letter mistakes with corrections.
+
+Writing feedback buttons ("Mit Gemini prüfen" / "Mit Gemini bewerten") copy a grading prompt and open Gemini; paste it there.
+
 Progress lives in the browser's localStorage on your device. Use Settings → Export to back it up.
 
 ## Install on your phone

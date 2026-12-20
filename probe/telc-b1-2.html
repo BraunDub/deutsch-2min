@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>telc B1 Probeprüfung 2 · Lesen und Schreiben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm exam booklet, encouraging, precise
+   IDEA: a printed Prüfungsheft with an answer sheet and a score stamp
+   PICTURE: the test itself; a row of four score stamps on top
+   COLOUR and TYPE: white paper, deep ink-blue band, highlighter-yellow marks; Archivo + Source Sans 3
+   LAYOUT: one 760px column of numbered tasks, sticky module tabs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#14161c,#e9ecf5);--mute:light-dark(#5b6170,#a3aac0);--line:light-dark(#dfe2ea,#2a3148);--band:light-dark(#1b3aa8,#1a2a66);--card:light-dark(#f5f7fc,#151b30);--hl:light-dark(#ffe14a,#d9b800);--ok:light-dark(#0f7b46,#4fd18f);--bad:light-dark(#c0262d,#ff7b7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800}h2{font-size:26px;margin-top:1.6em}h3{font-size:19px;margin-top:1.4em}
+.band{background:var(--band);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) 22px}
+.band p{max-width:62ch;margin:.2em 0 1em;color:#dfe5ff}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px}
+.stamp{border:2px solid rgba(255,255,255,.55);border-radius:10px;padding:10px 12px;color:#fff;text-decoration:none;display:block}
+.stamp b{display:block;font:800 clamp(22px,4vw,32px)/1 Archivo,sans-serif;margin-top:4px}
+.stamp small{font-size:13px;color:#cfd8ff}.stamp.pass{background:rgba(79,209,143,.18);border-color:#4fd18f}.stamp.fail{background:rgba(255,123,127,.16);border-color:#ff9a9d}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,10px)}
+nav a{flex:none;padding:10px 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+nav a.on{background:var(--hl);color:#14161c}
+main{max-width:760px;margin:0 auto;padding:12px max(4vw,16px) 80px}
+section.view{display:none}section.view.on{display:block}
+.inst{color:var(--mute);font-size:16px}
+.text{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.text p{margin:.4em 0}.text h4{margin:0 0 .3em;font-family:Archivo,sans-serif;font-size:17px}
+.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ads .text{margin:0;font-size:16px}
+.q{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 8px}
+.q .n{font:800 17px Archivo,sans-serif}.q .opts{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.opt{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:44px;flex:1 1 100%}
+.opts.row .opt{flex:0 1 auto}
+.opt input{margin-top:4px;accent-color:var(--band);width:18px;height:18px;flex:none}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+textarea{width:100%;min-height:190px;line-height:1.5}
+button,.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:0;background:var(--band);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.timer{font:800 22px Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timer.over{color:var(--bad)}
+.score{background:var(--hl);color:#14161c;border-radius:10px;padding:14px 18px;font-weight:600;margin:16px 0}
+.score b{font:800 30px Archivo,sans-serif}
+.tr{display:none;font-size:16px}.tr.on{display:block}.tr p{margin:.25em 0}.tr i{color:var(--mute);font-style:normal;font-weight:700}
+.note{font-size:15px;color:var(--mute)}
+.wc{font-size:15px;color:var(--mute)}
+.rub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}td.r,th.r{text-align:right;white-space:nowrap}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px}
+details{margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:4px 14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.slides div{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px;background:var(--card)}
+.text.sm{margin:0;font-size:16px}.q>.text.sm{grid-column:2}
+.why{grid-column:2;font-size:15px;color:var(--mute);border-left:3px solid var(--ok);padding:4px 10px}.why.miss{border-color:var(--bad);color:var(--ink)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.sm2{font-size:15px;font-weight:400}
+.stamps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.check{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0;background:var(--card)}
+.ckrow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.tag{font-weight:700;font-size:14px}
+code{background:var(--hl);color:#14161c;border-radius:4px;padding:0 5px;font-size:15px;overflow-wrap:anywhere;display:inline-block;margin:2px 0}
+@media(max-width:600px){.stamps{grid-template-columns:repeat(3,minmax(0,1fr))}.stamp small{font-size:13px}.ckrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>telc B1 Probeprüfung 2</h1>
+<p>Lesen, Sprachbausteine und Brief, with all-new texts. Same format, timing and points as the written part on 16 January. Original practice material, not official telc content.</p>
+<div class="stamps" id="stamps"></div>
+</header>
+<nav id="nav"><a href="#lesen">Lesen + Sprachbausteine (90 Min.)</a><a href="#brief">Brief (30 Min.)</a><a href="#ergebnis">Ergebnis</a></nav>
+<main>
+<section class="view" id="v-lesen"></section>
+<section class="view" id="v-brief"></section>
+<section class="view" id="v-ergebnis"></section>
+</main>
+<script>
+const T={parts:[
+{id:"L1",k:"lesen1",mod:"Leseverstehen Teil 1",n0:1,w:5,
+intro:"Lesen Sie die Überschriften a–j und die Texte 1–5. Finden Sie für jeden Text die passende Überschrift. Sie können jede Überschrift nur einmal verwenden.",
+opts:["a) Bahn streicht Verbindungen am Wochenende","b) Studenten wohnen günstig bei Senioren","c) Baumarkt bietet kostenlose Kurse","d) Dorfbewohner retten ihren Laden","e) Hitze: Schulen schließen früher","f) Werkzeug leihen statt kaufen","g) Mieten in der Stadt steigen weiter","h) Kinder ernten ihr eigenes Gemüse","i) Neuer Supermarkt öffnet am Ortsrand","j) Kleiner Bus kommt auf Bestellung"],
+items:[
+{q:"In Hohenbach hatte vor zwei Jahren der letzte Laden geschlossen. Für frische Milch oder Brot mussten die Bewohner seitdem acht Kilometer fahren – für ältere Menschen ohne Auto ein echtes Problem. Dann hatte der Bürgermeister eine Idee: 150 Familien kauften Anteile für je 200 Euro und eröffneten das Geschäft wieder. Heute arbeiten dort vor allem Freiwillige, und der Laden macht sogar einen kleinen Gewinn.",a:3,
+x:"The residents (Dorfbewohner) bought shares and reopened (retten) their shop. Trap: i) also has a shop, but a new supermarket on the edge of town is a different story."},
+{q:"Ein Zimmer für 50 Euro im Monat – in einer Universitätsstadt wie Regensburg klingt das unmöglich. Für Jonas (21) ist es Realität. Er wohnt bei der 79-jährigen Gertrud Weiß. Statt Miete zu zahlen, hilft er ihr im Alltag: Er kauft ein, trägt die Getränkekisten und mäht im Sommer den Rasen. Das Studentenwerk vermittelt solche Wohnpartnerschaften schon seit zehn Jahren.",a:1,
+x:"A student lives cheaply (günstig) with a senior. Trap: g) is about rents, but the text says rent is low here, not rising."},
+{q:"Früher fuhr der Bus jede Stunde durch die Dörfer im Landkreis – oft ganz leer. Seit Januar ist das anders: Jetzt gibt es einen kleinen Bus, den man per App oder Telefon bestellen kann. Er holt die Fahrgäste an einer Haltestelle in ihrer Nähe ab. Eine Fahrt kostet so viel wie ein normales Ticket. Der Landkreis spart Geld, und niemand muss mehr lange warten.",a:9,
+x:"„den man per App oder Telefon bestellen kann“ = auf Bestellung. Trap: a) is also public transport, but nothing is cancelled at weekends."},
+{q:"Eine Bohrmaschine wird im Durchschnitt nur 13 Minuten in ihrem ganzen Leben benutzt. Warum also eine kaufen? Das fragten sich die Mitglieder des Vereins „Teilen macht Freude“. In ihrem Laden in der Altstadt kann man jetzt über 300 Geräte ausleihen: Leitern, Zelte, Nähmaschinen oder einen Rasenmäher. Die Mitgliedschaft kostet 30 Euro im Jahr, das Ausleihen selbst ist kostenlos.",a:5,
+x:"ausleihen = leihen; Bohrmaschine, Leitern = Werkzeug. Trap: c) has „kostenlos“ and DIY, but it's about courses at a hardware store."},
+{q:"Woher kommen eigentlich Kartoffeln? Viele Kinder der Grundschule am Stadtpark wussten das nicht. Seit diesem Frühjahr haben die dritten Klassen hinter der Schule ein eigenes Beet. Jede Woche arbeiten sie zwei Stunden draußen, säen Salat und Karotten und gießen die Pflanzen. Im Herbst haben sie das Gemüse geerntet und gemeinsam gekocht. „Noch nie haben die Kinder so gern Gemüse gegessen“, sagt ihre Lehrerin.",a:7,
+x:"Beet, säen, geerntet → Kinder ernten ihr eigenes Gemüse. Trap: e) is about schools, but the text never mentions heat or closing early."}]},
+
+{id:"L2",k:"lesen2",mod:"Leseverstehen Teil 2",n0:6,w:5,
+intro:"Lesen Sie den Text und die Aufgaben 6–10. Welche Lösung (a, b oder c) ist jeweils richtig?",
+text:"<b>Freitags frei – eine Schreinerei testet die Vier-Tage-Woche</b>\nSeit einem Jahr ist die Werkstatt der Schreinerei Lindner in Landsberg am Freitag geschlossen. Die zwölf Mitarbeiterinnen und Mitarbeiter arbeiten nur noch von Montag bis Donnerstag – und bekommen trotzdem das gleiche Gehalt wie vorher.\nDie Idee hatte Chef Tobias Lindner nicht aus Spaß. „Wir haben zwei Jahre lang keinen einzigen Auszubildenden gefunden“, erzählt der 44-Jährige. „Junge Leute wollen heute mehr Freizeit. Wenn wir das nicht anbieten, gehen sie in die Industrie, wo sie mehr verdienen.“ Seit es die Vier-Tage-Woche gibt, bekommt er mehr Bewerbungen, als er Plätze hat.\nGanz ohne Veränderungen ging es aber nicht. Die Arbeitstage sind jetzt länger: Statt acht arbeiten alle neun Stunden am Tag. Außerdem gibt es weniger lange Kaffeepausen, und Besprechungen dauern höchstens 15 Minuten. „Am Anfang war das anstrengend“, sagt die Schreinerin Melanie Ott. „Aber jetzt möchte ich nie wieder zurück.“ Sie nutzt den freien Freitag für ihre Familie und für Arzttermine, für die sie früher Urlaub nehmen musste.\nNicht alle Kunden waren sofort begeistert. Einige beschwerten sich, weil sie freitags niemanden erreichen konnten. Lindner hat deshalb einen Anrufbeantworter eingerichtet und ruft am Montag früh alle zurück. Für Notfälle gibt es eine Handynummer.\nUnd die Zahlen? Die Firma hat im letzten Jahr genauso viele Aufträge geschafft wie vorher, und die Mitarbeiter waren sogar seltener krank. Lindner glaubt aber nicht, dass das Modell für jede Firma passt: „In einem Krankenhaus oder einem Restaurant geht das sicher nicht so einfach.“",
+items:[
+{q:"In der Schreinerei Lindner …",o:["arbeiten die Mitarbeiter weniger Tage und verdienen weniger.","bekommen die Mitarbeiter für vier Tage so viel Geld wie früher für fünf.","ist die Werkstatt montags geschlossen."],a:1,
+x:"Paragraph 1: „bekommen trotzdem das gleiche Gehalt wie vorher“. trotzdem tells you the pay did NOT go down, which rules out a."},
+{q:"Herr Lindner hat die Vier-Tage-Woche eingeführt, weil …",o:["er selbst mehr Freizeit haben wollte.","seine Mitarbeiter in die Industrie wechseln wollten.","er keine Auszubildenden mehr fand."],a:2,
+x:"„zwei Jahre lang keinen einzigen Auszubildenden gefunden“. b is a classic trap: Industrie is in the text, but only as a general worry about young people."},
+{q:"Was hat sich im Arbeitsalltag geändert?",o:["Die Mitarbeiter arbeiten jeden Tag eine Stunde länger.","Es gibt keine Besprechungen mehr.","Die Mitarbeiter machen gar keine Pausen mehr."],a:0,
+x:"„Statt acht arbeiten alle neun Stunden“ = one hour more. b and c exaggerate: meetings are shorter (höchstens 15 Minuten), breaks are fewer, not gone. Watch for absolute words like keine, gar nicht, alle."},
+{q:"Melanie Ott …",o:["findet die Regelung immer noch anstrengend.","muss für Arzttermine keinen Urlaub mehr nehmen.","arbeitet freitags von zu Hause."],a:1,
+x:"„Arzttermine, für die sie früher Urlaub nehmen musste“: früher means that's no longer true. a is wrong because „am Anfang war das anstrengend“ is past."},
+{q:"Wie reagierten die Kunden?",o:["Einige waren unzufrieden, weil die Firma freitags nicht erreichbar war.","Alle fanden die Idee sofort gut.","Viele haben keine Aufträge mehr gegeben."],a:0,
+x:"„Einige beschwerten sich, weil sie freitags niemanden erreichen konnten.“ einige = manche. c contradicts the last paragraph (genauso viele Aufträge)."}]},
+
+{id:"L3",k:"lesen3",mod:"Leseverstehen Teil 3",n0:11,w:2.5,
+intro:"Lesen Sie die Situationen 11–20 und die Anzeigen a–l. Finden Sie für jede Situation die passende Anzeige. Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie dann x.",
+text:"<b>a) Fahrradwerkstatt „Speiche“</b> Reparatur in 24 Stunden. Wir holen Ihr Rad zu Hause ab und bringen es zurück (im Stadtgebiet). Mo–Sa.\n<b>b) Kleidertausch im Jugendzentrum</b> Bringen Sie bis zu 10 gut erhaltene Kleidungsstücke mit und nehmen Sie andere mit nach Hause. Samstag 14–17 Uhr, kostenlos.\n<b>c) Malkurs für Kinder</b> Für 6- bis 10-Jährige, mittwochnachmittags, Material inklusive. Kunstschule am Markt.\n<b>d) Reinigungsservice Glanz</b> Wir putzen Ihre Wohnung – auch Endreinigung nach dem Auszug. Kurzfristige Termine möglich.\n<b>e) Sprachtandem</b> Ich (Lisa, 28, aus Weilheim) möchte mein Englisch verbessern und suche jemanden zum Sprechen. Dafür helfe ich dir gern mit Deutsch. Treffen abends im Café.\n<b>f) Elektromarkt Volt</b> Waschmaschinen, Kühlschränke, Herde: Lieferung und Anschluss am selben Tag. Ihr altes Gerät nehmen wir mit.\n<b>g) Bauernhof Sonnleiten</b> Hofladen: Eier, Käse und Fleisch aus eigener Produktion. Fr und Sa 8–18 Uhr. Kinder dürfen unsere Tiere besuchen.\n<b>h) Handyreparatur Express</b> Display kaputt? Neues Glas in 30 Minuten, ohne Termin. Nur Smartphones.\n<b>i) Lauftreff</b> Gemeinsam joggen, dienstags und donnerstags 18 Uhr am Sportplatz. Für jedes Tempo, keine Gebühr.\n<b>j) Wohnungstausch-Börse</b> Ihre Wohnung ist zu groß geworden? Tauschen Sie mit einer Familie, die mehr Platz braucht. Beratung im Rathaus.\n<b>k) Alpentherme</b> Sauna und Thermalbad. Feierabendtarif ab 19 Uhr: nur 12 €.\n<b>l) Ferienbetreuung „Sommerspaß“</b> Für Kinder von 6 bis 12 Jahren in den Sommerferien. Mo–Fr 8–16 Uhr, mit Mittagessen.",
+opts:["a) Fahrradwerkstatt","b) Kleidertausch","c) Malkurs für Kinder","d) Reinigungsservice","e) Sprachtandem","f) Elektromarkt","g) Bauernhof","h) Handyreparatur","i) Lauftreff","j) Wohnungstausch-Börse","k) Alpentherme","l) Ferienbetreuung","x) keine passende Anzeige"],
+items:[
+{q:"Ihr Fahrrad ist kaputt, aber Sie haben keine Zeit, es selbst in eine Werkstatt zu bringen.",a:0,x:"„Wir holen Ihr Rad zu Hause ab“ solves the no-time problem."},
+{q:"Ihre Kinder haben im August Ferien, aber Sie müssen arbeiten.",a:11,x:"Sommerferien + Mo–Fr 8–16 Uhr = childcare during your workday. c) is for children too, but only one afternoon a week."},
+{q:"Sie ziehen nächste Woche um, und die alte Wohnung muss sauber übergeben werden.",a:3,x:"Endreinigung nach dem Auszug, kurzfristige Termine. In Germany you usually hand the flat back clean (Übergabe)."},
+{q:"Ihr Kühlschrank ist kaputt, und Sie brauchen sehr schnell einen neuen.",a:5,x:"Lieferung am selben Tag."},
+{q:"Sie möchten mehr Deutsch sprechen und können dafür eine andere Sprache anbieten.",a:4,x:"A Tandem is a language swap: Lisa practises English with you, and in return she speaks German with you. You offer English, she offers German."},
+{q:"Sie möchten mit anderen zusammen Sport machen, aber kein Geld dafür ausgeben.",a:8,x:"keine Gebühr = kostenlos. k) costs 12 € and isn't really a group sport."},
+{q:"Ihr Kleiderschrank ist voll mit Sachen, die Sie nicht mehr tragen. Sie hätten gern mal etwas Neues zum Anziehen, möchten aber nichts kaufen.",a:1,x:"Swap old clothes for others, free of charge."},
+{q:"Sie suchen Lebensmittel direkt vom Erzeuger und möchten Ihrer kleinen Tochter Tiere zeigen.",a:6,x:"aus eigener Produktion = vom Erzeuger; Kinder dürfen die Tiere besuchen."},
+{q:"Ihr Laptop startet nicht mehr, und Sie suchen jemanden, der ihn repariert.",a:12,x:"The trap is h): it repairs smartphones only („Nur Smartphones“). No ad fits, so x. Always check small restrictions like nur, ab, für Kinder."},
+{q:"Seit Ihre Kinder ausgezogen sind, wohnen Sie allein in einer Vierzimmerwohnung. Sie möchten etwas Kleineres.",a:9,x:"„Ihre Wohnung ist zu groß geworden?“ fits exactly."}]},
+
+{id:"SB1",k:"sb1",mod:"Sprachbausteine Teil 1",n0:21,w:1.5,
+intro:"Lesen Sie den Text und schließen Sie die Lücken 21–30. Welche Lösung (a, b oder c) ist jeweils richtig?",
+text:"Lieber Jan,\nentschuldige, dass ich mich so lange nicht gemeldet habe. In den letzten Wochen hatte ich unglaublich viel zu tun, <b>(21)</b> wir umgezogen sind. Die neue Wohnung liegt direkt <b>(22)</b> Stadtpark, und vom Balkon sieht man sogar die Berge. Die Kartons stehen zwar noch überall herum, <b>(23)</b> fühlen wir uns schon sehr wohl.\nAm Samstag, den 24. Januar, machen wir eine kleine Einweihungsparty, und wir <b>(24)</b> uns sehr freuen, wenn du auch kommst. Bring doch deine Freundin mit, <b>(25)</b> ich auf deinen Fotos gesehen habe! Wir fangen um 19 Uhr an. Um das Essen musst du dich nicht kümmern, aber du kannst gern etwas <b>(26)</b> trinken mitbringen.\nNoch eine Frage: Du hast doch ein großes Auto, oder? Bei meinen Eltern steht nämlich noch ein altes Sofa, und ich weiß nicht, wie ich es <b>(27)</b> die neue Wohnung bringen soll. Hättest du vielleicht Zeit, mir am Samstagvormittag <b>(28)</b> helfen? Danach lade ich dich natürlich zum Mittagessen ein.\nIch hoffe, <b>(29)</b> es dir gut geht. Melde dich, <b>(30)</b> du weißt, ob du kommen kannst!\nViele Grüße\nLena",
+items:[
+{q:"Lücke 21",o:["denn","deshalb","weil"],a:2,x:"The verb sind is at the end, so you need a subordinating conjunction: weil. denn keeps normal word order (denn wir sind umgezogen), deshalb puts the verb right after it (deshalb sind wir …)."},
+{q:"Lücke 22",o:["an den","am","ans"],a:1,x:"liegen = location (wo?), so the Wechselpräposition an takes Dativ: an dem → am. an den / ans would be direction (wohin?)."},
+{q:"Lücke 23",o:["trotzdem","obwohl","aber"],a:0,x:"The verb fühlen comes straight after the gap, so the gap is position 1 of a main clause: trotzdem. aber is position 0 (aber wir fühlen uns), obwohl sends the verb to the end. zwar … trotzdem / zwar … aber is a common pair."},
+{q:"Lücke 24",o:["hätten","wären","würden"],a:2,x:"Konjunktiv II for a polite wish: wir würden uns freuen. sich freuen takes haben in the perfect, so wären never works; hätten would need gefreut."},
+{q:"Lücke 25",o:["der","die","den"],a:1,x:"Relative pronoun for die Freundin, and in the clause it's the object of gesehen habe (ich habe sie gesehen) → Akkusativ feminine = die."},
+{q:"Lücke 26",o:["zum","zu","für"],a:1,x:"etwas zu trinken / etwas zu essen is a fixed pattern (zu + infinitive, lowercase). zum would need a capital noun: etwas zum Trinken."},
+{q:"Lücke 27",o:["nach","im","in"],a:2,x:"bringen = direction (wohin?), so in + Akkusativ: in die Wohnung. nach is for cities and countries without an article (nach München, nach Hause)."},
+{q:"Lücke 28",o:["zu","um","für"],a:0,x:"Hättest du Zeit, … zu helfen: an infinitive with zu after a noun like Zeit/Lust. um would need zu as well (um … zu) and means in order to."},
+{q:"Lücke 29",o:["ob","dass","wenn"],a:1,x:"hoffen, dass … : you hope that something is true. ob is for yes/no questions (Ich weiß nicht, ob …)."},
+{q:"Lücke 30",o:["seit","bevor","sobald"],a:2,x:"sobald = as soon as. Get in touch as soon as you know. bevor (before you know) makes no sense."}]},
+
+{id:"SB2",k:"sb2",mod:"Sprachbausteine Teil 2",n0:31,w:1.5,
+intro:"Lesen Sie den Text und schließen Sie die Lücken 31–40. Benutzen Sie die Wörter a–o. Jedes Wort passt nur einmal.",
+text:"<b>Information der Hausverwaltung</b>\nLiebe Mieterinnen und Mieter,\nleider müssen wir Sie heute <b>(31)</b> ein Problem hinweisen: In den letzten Wochen wurde der Müll im Hof oft falsch getrennt. Die Müllabfuhr hat die Tonnen deshalb zweimal nicht <b>(32)</b>.\nBitte beachten Sie die folgenden Regeln: In die gelbe Tonne gehören Verpackungen aus Plastik und Metall, <b>(33)</b> zum Beispiel Joghurtbecher oder Dosen. Papier und Karton kommen in die blaue Tonne. Bitte falten Sie große Kartons, <b>(34)</b> mehr Platz in der Tonne bleibt. Glasflaschen dürfen Sie nicht in den Hof stellen. Bringen Sie sie bitte zum Container an der Ecke Bahnhofstraße. Dort können Sie werktags <b>(35)</b> 7 und 20 Uhr Glas einwerfen.\nAlte Möbel und Elektrogeräte gehören <b>(36)</b> in die Mülltonnen. Für Sperrmüll können Sie bei der Stadt einen Termin vereinbaren. Die Abholung ist <b>(37)</b> Jahr für zwei Termine kostenlos.\nWir wissen, dass die Regeln nicht immer einfach sind. <b>(38)</b> Sie unsicher sind, finden Sie eine Liste im Treppenhaus. Diese gibt es jetzt auch auf Englisch und Türkisch.\nVielen Dank für Ihre <b>(39)</b>. Wenn Sie Fragen haben, <b>(40)</b> Sie uns gern an.\nIhre Hausverwaltung Bergmann",
+opts:["a) ABGEHOLT","b) AUF","c) BIS","d) DAMIT","e) DENN","f) FALLS","g) KEINE","h) MITHILFE","i) NICHT","j) PRO","k) RUFEN","l) SAGEN","m) UM","n) WIE","o) ZWISCHEN"],
+items:[
+{q:"Lücke 31",a:1,x:"jemanden auf etwas hinweisen (Akk): a verb with a fixed preposition. Learn it as a block: auf ein Problem hinweisen."},
+{q:"Lücke 32",a:0,x:"Perfekt: hat … nicht abgeholt. The Partizip II goes to the end."},
+{q:"Lücke 33",a:13,x:"wie zum Beispiel = such as."},
+{q:"Lücke 34",a:3,x:"damit + subject + verb at the end (damit mehr Platz bleibt). um would need zu + infinitive and the same subject in both parts."},
+{q:"Lücke 35",a:14,x:"zwischen … und … . bis would need von: von 7 bis 20 Uhr."},
+{q:"Lücke 36",a:8,x:"gehören nicht in … : nicht negates the whole phrase. keine would need a noun right after it (keine Möbel)."},
+{q:"Lücke 37",a:9,x:"pro Jahr = per year, no article. Same pattern: pro Person, pro Stunde."},
+{q:"Lücke 38",a:5,x:"falls = wenn (in case). The verb sind is at the end, so it has to be a subordinating conjunction; denn would keep normal word order."},
+{q:"Lücke 39",a:7,x:"Vielen Dank für Ihre Mithilfe: a noun after Ihre. A useful letter phrase to steal."},
+{q:"Lücke 40",a:10,x:"jemanden anrufen: a separable verb, so rufen comes 2nd and an goes to the end (rufen Sie uns gern an)."}]}],
+
+letters:[
+{id:"b1",formal:true,title:"Prüfungsaufgabe: Fitnessstudio",
+p:"Sie sind seit einem Jahr Mitglied im Fitnessstudio „FitAktiv“. Ihr Vertrag läuft noch sechs Monate. Wegen einer Knieverletzung dürfen Sie drei Monate keinen Sport machen.\nSchreiben Sie an das Fitnessstudio:\n– Grund für Ihr Schreiben\n– Was ist passiert?\n– Bitte um eine Pause für Ihren Vertrag\n– Frage nach den Kosten in dieser Zeit\nSchreiben Sie etwas zu allen vier Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). (mindestens ca. 100 Wörter, 30 Minuten)",
+m:"Sehr geehrte Damen und Herren,\nich bin seit einem Jahr Mitglied in Ihrem Fitnessstudio (Mitgliedsnummer 20417). Leider muss ich Ihnen heute schreiben, weil ich im Moment nicht trainieren kann.\nLetzte Woche bin ich beim Skifahren gestürzt und habe mich am Knie verletzt. Mein Arzt hat gesagt, dass ich drei Monate keinen Sport machen darf. Ein Attest schicke ich Ihnen gern mit.\nDeshalb möchte ich Sie bitten, meinen Vertrag für diese drei Monate zu pausieren. Kündigen möchte ich nicht, denn Ihr Studio gefällt mir sehr gut.\nAußerdem habe ich eine Frage zu den Kosten: Muss ich in dieser Zeit den monatlichen Beitrag bezahlen? Falls ja, wäre es möglich, die drei Monate am Ende des Vertrags anzuhängen?\nIch freue mich auf Ihre Antwort. Sie erreichen mich auch telefonisch unter 0176 1234567.\nMit freundlichen Grüßen\nAlex Schmidt"},
+{id:"b2",formal:false,title:"Zusatzaufgabe: Absage an einen Freund",
+p:"Ihr Freund Tom hat Sie zu seiner Geburtstagsfeier am Samstag eingeladen. Sie können leider nicht kommen.\nSchreiben Sie an Tom:\n– Dank für die Einladung\n– Warum Sie nicht kommen können\n– Ihr Geschenk für Tom\n– Vorschlag für ein Treffen\nSchreiben Sie etwas zu allen vier Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). (mindestens ca. 100 Wörter, 30 Minuten)",
+m:"Lieber Tom,\nvielen Dank für deine Einladung zu deiner Geburtstagsfeier! Ich habe mich sehr darüber gefreut.\nLeider kann ich am Samstag nicht kommen. Meine Cousine heiratet an diesem Tag in Hamburg, und wir haben die Zugtickets schon lange gebucht. Ich finde es wirklich schade, dass ich deine Party verpasse.\nEin kleines Geschenk habe ich aber schon für dich: zwei Karten für das Konzert im Februar. Ich hoffe, du magst die Band noch!\nWas hältst du davon, wenn wir uns nächste Woche treffen? Wir könnten am Freitagabend zusammen essen gehen, und ich lade dich ein. Wenn Freitag nicht passt, schreib mir einfach, wann du Zeit hast.\nIch wünsche dir eine tolle Feier!\nViele Grüße\nAlex"}]};
+
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=t=>t.split('\n').map(x=>`<p>${x}</p>`).join('');
+const num=x=>String(Math.round(x*10)/10).replace('.',',');
+let S={ans:{},done:false,t:{},end:null,w:{},rub:{}};
+try{const x=JSON.parse(localStorage.getItem('telcprobe2')||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem('telcprobe2',JSON.stringify(S))}catch(e){}};
+const part=id=>T.parts.find(p=>p.id===id);
+const IDS=T.parts.map(p=>p.id);
+
+/* ---------- reading ---------- */
+function partHTML(p){
+  const done=S.done;let n=p.n0-1;
+  const item=it=>{const no=++n,id=`${p.id}:${no}`,v=S.ans[id];let ctl;
+    if(it.o){ctl=`<div class="opts">${it.o.map((o,k)=>{const sel=v===String(k),cls=done?(k===it.a?'right':(sel?'wrong':'')):'';return `<label class="opt ${cls}"><input type="radio" name="${id}" value="${k}" data-id="${id}" ${sel?'checked':''} ${done?'disabled':''}><span>${'abc'[k]}) ${esc(o)}</span></label>`}).join('')}</div>`}
+    else{ctl=`<div class="opts"><select data-id="${id}" ${done?'disabled':''} aria-label="Aufgabe ${no}"><option value="">–</option>${p.opts.map((o,k)=>`<option value="${k}" ${v===String(k)?'selected':''}>${esc(o)}</option>`).join('')}</select>${done?mark(v,it.a,p.opts[it.a]):''}</div>`}
+    const ex=done?`<div class="why ${v===String(it.a)?'':'miss'}">${esc(it.x)}</div>`:'';
+    const q=p.k==='lesen1'?`<div class="text sm">${esc(it.q)}</div>`:`<div>${esc(it.q)}</div>`;
+    return `<div class="q"><span class="n">${no}</span>${q}${ctl}${ex}</div>`};
+  let h=`<h3>${p.mod} <span class="inst">(${p.items.length} Aufgaben, ${num(p.items.length*p.w)} Punkte)</span></h3><p class="inst">${p.intro}</p>`;
+  if(p.k==='lesen1')h+=`<div class="text">${p.opts.map(o=>`<p>${esc(o)}</p>`).join('')}</div>`;
+  if(p.text)h+=`<div class="text">${P(p.text)}</div>`;
+  if(p.k==='sb2')h+=`<div class="text"><p>${p.opts.map(esc).join(' · ')}</p></div>`;
+  p.items.forEach(it=>h+=item(it));
+  return h;
+}
+function mark(v,a,label){return v===String(a)?'<span class="ok">✓ richtig</span>':`<span class="bad">✗ Lösung: ${esc(label)}</span>`}
+function scorePart(p){let n=p.n0-1,ok=0;const wrong=[];p.items.forEach(it=>{++n;if(S.ans[`${p.id}:${n}`]===String(it.a))ok++;else wrong.push(n)});return {ok,n:p.items.length,pts:ok*p.w,max:p.items.length*p.w,wrong}}
+function answered(){let a=0,n=0;T.parts.forEach(p=>{let k=p.n0-1;p.items.forEach(()=>{n++;const v=S.ans[`${p.id}:${++k}`];if(v!==undefined&&v!=='')a++})});return `${a} von ${n} beantwortet`}
+function timerHTML(mod,mins){const t=S.t[mod];return `<div class="bar"><button type="button" data-start="${mod}" ${t?'disabled':''}>${t?'Läuft':'Timer starten ('+mins+' Min.)'}</button><span class="timer" id="tm-${mod}" data-mins="${mins}"></span></div>`}
+function lesenTotal(){return T.parts.reduce((a,p)=>a+scorePart(p).pts,0)}
+function scoreBox(){const r=T.parts.map(p=>({p,...scorePart(p)}));const pts=lesenTotal();
+  const lv=r.slice(0,3).reduce((a,x)=>a+x.pts,0),sb=r.slice(3).reduce((a,x)=>a+x.pts,0);
+  return `<div class="score" id="lres"><b>${num(pts)}</b> / 105 Punkte (${Math.round(pts/105*100)} %)<br>Leseverstehen ${num(lv)}/75 · Sprachbausteine ${num(sb)}/30<br><span class="sm2">${r.map(x=>`${x.p.mod.replace('Leseverstehen','Lesen').replace('Sprachbausteine','SB')}: ${x.ok}/${x.n}`).join(' · ')}</span></div><p class="note">Every answer now shows a short explanation. Red ones are the ones you missed: read those first.</p>`}
+function renderLesen(){
+  let h=`<h2>Leseverstehen und Sprachbausteine</h2><p class="inst">90 minutes for all five parts, 105 points, just like the first block on exam day. On exam day you also mark everything on the answer sheet inside the 90 minutes, so finish here with about 5 minutes to spare. Your answers save in this browser as you go.</p>`+timerHTML('lesen',90);
+  h+=T.parts.map(partHTML).join('');
+  h+=S.done?scoreBox():`<div class="bar"><button type="button" id="submit">Auswerten</button><span class="note" id="cnt">${answered()}</span></div>`;
+  $('#v-lesen').innerHTML=h;
+}
+
+/* ---------- letter ---------- */
+const BCRIT=[['Aufgabenbewältigung','All 4 points covered in order, right register (Sie/du), about 100+ words',15],['Kommunikative Gestaltung','Anrede, a clear opening line, paragraphs, linking words, a closing line and Gruß',10],['Wortschatz','Fitting words, few errors that confuse the reader',10],['Strukturelle Richtigkeit','Verb position, case endings, spelling and capital letters',10]];
+const BLV=[['A','fully',1],['B','mostly',.6],['C','barely',.2],['0','missing or off-topic',0]];
+const wcount=id=>(S.w[id]||'').trim().split(/\s+/).filter(Boolean).length;
+function rubScore(id){let s=0;for(let k=0;k<BCRIT.length;k++){const v=S.rub[id+'-'+k];if(v===undefined||v==='')return null;s+=+v*BCRIT[k][2]}return Math.round(s)}
+function rubNote(id){const s=rubScore(id);return s===null?'Rate every criterion to get your points, or leave it and let me grade it.':`= ${s} von 45 Punkten`}
+function letterHTML(l,rubric){const id=l.id;
+  return `<h3>${esc(l.title)}</h3>`+timerHTML(id,30)+`<div class="text">${P(esc(l.p))}</div><textarea data-w="${id}" aria-label="Brief" placeholder="Ihr Brief …" spellcheck="false" autocorrect="off" autocapitalize="off">${esc(S.w[id]||'')}</textarea>
+  <div class="bar"><span class="wc" id="wc-${id}">${wcount(id)} Wörter (Ziel: 120–150)</span><button type="button" class="ghost" data-check="${id}">Selbstcheck</button><button type="button" data-copy="${id}">Brief kopieren</button><span class="note" id="cp-${id}"></span></div>
+  <div id="ck-${id}"></div>`+
+  (rubric?`<details><summary>Rate it yourself (optional)</summary><div class="rub">${BCRIT.map((c,k)=>`<div><b>${c[0]}</b> <span class="note">(${c[2]})</span><br><span class="note">${c[1]}</span></div><select data-rub="${id}-${k}" aria-label="${c[0]}"><option value="">–</option>${BLV.map(v=>`<option value="${v[2]}" ${S.rub[id+'-'+k]===String(v[2])?'selected':''}>${v[0]} · ${v[1]} (${Math.round(c[2]*v[2])})</option>`).join('')}</select>`).join('')}</div><p class="note" id="sum-${id}">${rubNote(id)}</p></details>`:'')+
+  `<details><summary>Musterbrief (after you've written yours)</summary><div class="text">${P(esc(l.m))}</div></details>`;
+}
+function renderBrief(){
+  let h=`<h2>Schriftlicher Ausdruck</h2><p class="inst">One letter, 30 minutes, 45 points. Write at least about 100 words (aim for 120 to 150) and cover all four points in order. Type without autocorrect, because on exam day you write by hand. When you're done, tap <b>Selbstcheck</b> for a quick scan of your usual slips, then <b>Brief kopieren</b> and paste it into our chat for a real telc-style grade.</p>`;
+  h+=`<details><summary><b>Before you start: your four watch-outs</b></summary><div class="text"><p><b>1. sch</b>: schreiben, schon, schön, Entschuldigung, wünschen, zwischen. Never sh.</p><p><b>2. Capitals</b>: every sentence starts with a capital, and so does every noun. After the comma in the Anrede, the next word is lowercase: „Sehr geehrte Damen und Herren, ich schreibe Ihnen, …“. In formal letters Sie, Ihnen, Ihr are always capital.</p><p><b>3. Verb position</b>: verb 2nd in a main clause, even after Deshalb, Leider, Außerdem, Heute („Leider <u>kann</u> ich nicht kommen“). Verb last after weil, dass, wenn, ob, obwohl („…, weil ich krank <u>bin</u>“).</p><p><b>4. Cases after prepositions</b>: mit, bei, von, zu, aus, nach, seit + Dativ (mit mir, mit einem Freund). für, ohne, gegen, durch, um + Akkusativ (für mich, für einen Freund).</p></div></details>`;
+  h+=letterHTML(T.letters[0],true);
+  h+=`<h2 style="margin-top:2.4em">Noch eine Runde?</h2><p class="inst">An informal letter for another day, so you get both registers in.</p>`+letterHTML(T.letters[1],false);
+  $('#v-brief').innerHTML=h;
+}
+
+/* quick scan for Braun's recurring slips: hints only */
+function check(id){
+  const l=T.letters.find(x=>x.id===id),t=S.w[id]||'',out=[];
+  const add=(cat,msg,hits)=>{if(hits&&hits.length)out.push({cat,msg,hits:[...new Set(hits)].slice(0,6)})};
+  const wc=wcount(id);
+  if(!t.trim()){$('#ck-'+id).innerHTML='<p class="note">Write your letter first.</p>';return}
+  if(wc<100)add('Länge',`Only ${wc} words. Aim for at least 100, ideally 120 to 150.`,['–']);
+  if(!/^\s*(Sehr geehrte|Liebe|Lieber|Hallo)/i.test(t))add('Aufbau','No Anrede found at the start.',[l.formal?'Sehr geehrte Damen und Herren,':'Lieber Tom,']);
+  if(!/(Mit freundlichen Grüßen|Viele Grüße|Liebe Grüße|Herzliche Grüße|Beste Grüße|Bis bald)/i.test(t))add('Aufbau','No closing Gruß found.',[l.formal?'Mit freundlichen Grüßen':'Viele Grüße']);
+  const ana=t.match(/^\s*(?:Sehr geehrte[^,\n]*|Liebe[rs]?[^,\n]*|Hallo[^,\n]*),\s*\n?\s*(Ich|Vielen|Leider|Wie|Danke|Heute|Gestern|Zuerst|Seit|Als|Mein|Meine|Wir|Hier|Es|Gern|Gerne|Entschuldigen|Entschuldige|Endlich|Hoffentlich|Mit|Am|Wegen|Herzlichen)\b/);
+  if(ana)add('Großschreibung','After the comma in the Anrede, the next word starts lowercase (unless it is a noun or Sie).',[ana[1]+' → '+ana[1].toLowerCase()]);
+  add('Großschreibung','A new sentence should start with a capital letter.',[...t.matchAll(/[.!?]["“”]?\s+([a-zäöü][a-zäöüß]*)/g)].map(m=>m[1]));
+  add('sch','This looks like sh or sc where German uses sch.',[...t.matchAll(/[A-Za-zÄÖÜäöüß]*(?:(?<![s])sh|sc(?!h))[A-Za-zÄÖÜäöüß]*/gi)].map(m=>m[0]).filter(w=>!/^(shop|show|shirt|shoppen|scooter|score)$/i.test(w)&&!/s(halb|haus|häus|hilf|hof|höf|hund|hand|hälft|hotel|holz|herr|hort|heim|höh|hosen)/i.test(w)));
+  add('sch','German writes sp and st at the start of a word, not schp or scht.',[...t.matchAll(/\bsch[pt][a-zäöü]*/gi)].map(m=>m[0]));
+  add('Verbposition','After this word the verb comes next (position 2), then the subject.',[...t.matchAll(/\b(Deshalb|Deswegen|Darum|Trotzdem|Außerdem|Dann|Danach|Leider|Heute|Morgen|Gestern|Jetzt|Zuerst|Später|Vielleicht|Natürlich|Also|Dort|Hier|Zum Glück|Letzte Woche|Nächste Woche|Am \w+|Im \w+)\s*,?\s+(ich|du|er|sie|es|wir|ihr|man|Sie|mein\w*|unser\w*)\s/g)].map(m=>m[0].trim()+' …'));
+  add('Verbposition','In a weil/dass/wenn/ob clause the conjugated verb goes to the end.',[...t.matchAll(/\b(weil|dass|obwohl|wenn|ob|damit|als)\s+([a-zäöüß]+|Sie)\s+(habe|hast|hat|haben|bin|bist|ist|sind|kann|kannst|können|muss|musst|müssen|will|willst|möchte|möchten|werde|wird|werden|war|hatte|darf|soll|gehe|geht|komme|kommt|arbeite)\s+[A-Za-zÄÖÜäöüß]+/g)].map(m=>m[0]+' …'));
+  add('Kasus','These prepositions take Dativ: mir, dir, ihm, uns, einem, einer.',[...t.matchAll(/\b(mit|bei|von|zu|aus|nach|seit|gegenüber)\s+(mich|dich|ihn|einen)\b/gi)].map(m=>m[0]));
+  add('Kasus','These prepositions take Akkusativ: mich, dich, ihn, einen, den.',[...t.matchAll(/\b(für|ohne|gegen|durch|um)\s+(mir|dir|ihm|dem|einem|meinem|deinem|seinem|ihrem|Ihrem|unserem|einer|meiner|deiner|Ihrer)\b/gi)].map(m=>m[0]));
+  add('Umlaut','Missing umlaut or ß?',[...t.matchAll(/\b(fur|uber|Grusse|Gruse|naturlich|konnen|mussen|Ausserdem|ausserdem|gross|grosse|Strasse|Mitgliedsbeitrage|spater|wahrend|gegenuber|Gebuhr|Gebuhren)\b/g)].map(m=>m[0]));
+  if(l.formal){
+    add('Register','Formal letter: Sie / Ihnen / Ihr need a capital letter.',[...t.matchAll(/\b(Könnten|Können|Würden|Hätten|Wären|bitte|bitten|danke|erreichen|Haben|Sind)\s+(sie|ihnen)\b/g)].map(m=>m[0]));
+    add('Register','Formal letter: use Sie, not du.',[...t.matchAll(/\b(du|dich|dir|dein|deine|deinen|deinem|euch|euer)\b/gi)].map(m=>m[0]));
+  }else add('Register','Letter to a friend: use du, not Sie.',[...t.matchAll(/\b(Ihnen|Ihr|Ihre|Ihren)\b/g)].map(m=>m[0]));
+  const ok=['Anrede and Gruß','sch','verb position','prepositions'];
+  $('#ck-'+id).innerHTML=out.length?`<div class="check"><p><b>${out.length} thing${out.length>1?'s':''} to look at.</b> This is a quick pattern scan, not a grade: it can miss mistakes and sometimes flags correct German.</p>${out.map(o=>`<div class="ckrow"><span class="tag">${esc(o.cat)}</span><div>${esc(o.msg)}<br>${o.hits.filter(x=>x!=='–').map(x=>`<code>${esc(x)}</code>`).join(' ')}</div></div>`).join('')}</div>`:`<div class="check"><p><b>Nothing flagged.</b> The scan looked at ${ok.join(', ')}. Now copy it and send it to me for a proper grade.</p></div>`;
+}
+
+/* ---------- result ---------- */
+function totals(){const l=S.done?lesenTotal():null,b=rubScore('b1');return {l,b}}
+function renderStamps(){const t=totals();
+  const st=(name,v,max)=>`<div class="stamp ${v===null?'':(v>=max*.6?'pass':'fail')}"><small>${name}</small><b>${v===null?'–':num(v)}</b><small>${v===null?'noch offen':'von '+max+' · '+Math.round(v/max*100)+' %'}</small></div>`;
+  $('#stamps').innerHTML=st('Lesen + Sprachbausteine',t.l,105)+st('Brief',t.b,45)+st('Zusammen',t.l!==null&&t.b!==null?t.l+t.b:null,150);
+}
+function summary(){const t=totals(),r=T.parts.map(p=>({p,...scorePart(p)}));
+  const mins=S.t.lesen&&S.end?Math.round((S.end-S.t.lesen)/60000):null;
+  return ['telc B1 Probeprüfung 2 (Lesen + Schreiben) – Ergebnis',
+  t.l===null?'Lesen + Sprachbausteine: noch nicht ausgewertet':`Lesen + Sprachbausteine: ${num(t.l)}/105 (${Math.round(t.l/105*100)} %)${mins!==null?`, Zeit: ${mins} Min.`:''}`,
+  t.l===null?'':r.map(x=>`  ${x.p.mod}: ${x.ok}/${x.n}${x.wrong.length?' (falsch: '+x.wrong.join(', ')+')':''}`).join('\n'),
+  t.b===null?'Brief: nicht selbst bewertet':`Brief (selbst bewertet): ${t.b}/45`,
+  S.w.b1?`\nAufgabe: Fitnessstudio (Vertrag pausieren)\nMein Brief (${wcount('b1')} Wörter):\n${S.w.b1}`:'',
+  S.w.b2?`\nZusatzaufgabe: Absage an Tom\nMein Brief (${wcount('b2')} Wörter):\n${S.w.b2}`:''].filter(Boolean).join('\n')}
+function renderErgebnis(){const t=totals();let h=`<h2>Ergebnis</h2>`;
+  if(t.l===null&&t.b===null)h+=`<p class="inst">Nothing scored yet. Do the reading block first, then the letter.</p>`;
+  if(t.l!==null&&t.b!==null){const need=Math.max(0,135-t.l-t.b);
+    h+=`<div class="score"><b>${num(t.l+t.b)}</b> / 150 from reading, grammar and the letter.<br>${need===0?'That alone is enough for the 135 points you need in the written exam.':`On exam day you'd need ${num(need)} of 75 in Hören to reach 135 / 225 (${Math.round(need/75*100)} %).`}</div>`}
+  else if(t.l!==null)h+=`<div class="score"><b>${num(t.l)}</b> / 105 in Lesen + Sprachbausteine (${Math.round(t.l/105*100)} %).</div>`;
+  h+=`<p class="inst">Remember: telc counts the whole written part together (Lesen, Sprachbausteine, Hören and the letter = 225). You need 135, so a strong reading score can carry a weaker letter.</p>`;
+  h+=`<h3>Send this to me</h3><p class="inst">Copy it and paste it into our chat. It includes your wrong answers and your letter, and I'll grade the letter like a telc examiner.</p><pre id="sumtxt">${esc(summary())}</pre><div class="bar"><button type="button" id="copy">Kopieren</button><span class="note" id="copied"></span></div>`;
+  h+=`<details><summary>Start over</summary><p class="inst">Deletes all answers, timers and letters on this page.</p><button type="button" class="ghost" id="reset">Alles löschen</button></details>`;
+  $('#v-ergebnis').innerHTML=h;
+}
+
+/* ---------- events ---------- */
+async function copyText(txt,el){try{await navigator.clipboard.writeText(txt);el.textContent='Kopiert. Paste it into Gemini.'}catch(e){el.textContent='Copy was blocked: select the text and copy it by hand.'}}
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset.id){S.ans[el.dataset.id]=el.value;save();const c=$('#cnt');if(c)c.textContent=answered()}
+  else if(el.dataset.rub){S.rub[el.dataset.rub]=el.value;save();const n=$('#sum-b1');if(n)n.textContent=rubNote('b1');renderStamps()}});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.w){const id=el.dataset.w;S.w[id]=el.value;save();$('#wc-'+id).textContent=`${wcount(id)} Wörter (Ziel: 120–150)`}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.start){S.t[b.dataset.start]=Date.now();save();b.disabled=true;b.textContent='Läuft'}
+  else if(b.id==='submit'){S.done=true;S.end=Date.now();save();renderLesen();renderStamps();$('#lres').scrollIntoView({block:'center'})}
+  else if(b.dataset.check)check(b.dataset.check);
+  else if(b.dataset.copy){const id=b.dataset.copy,l=T.letters.find(x=>x.id===id);copyText(`Bitte bewerte meinen telc-B1-Brief (max. 45 Punkte).\n\nAufgabe:\n${l.p}\n\nMein Brief (${wcount(id)} Wörter):\n${S.w[id]||''}`,$('#cp-'+id))}
+  else if(b.id==='copy')copyText($('#sumtxt').textContent,$('#copied'));
+  else if(b.id==='reset'){if(b.dataset.sure){try{localStorage.removeItem('telcprobe2')}catch(err){}location.hash='#lesen';location.reload()}else{b.dataset.sure='1';b.textContent='Wirklich? Nochmal tippen'}}});
+setInterval(()=>{document.querySelectorAll('.timer').forEach(el=>{const m=el.id.slice(3);if(!S.t[m])return;
+  if(m==='lesen'&&S.end){el.textContent=`Fertig nach ${Math.round((S.end-S.t.lesen)/60000)} Min.`;return}
+  const rem=S.t[m]+(+el.dataset.mins)*60000-Date.now(),a=Math.abs(rem);el.textContent=(rem<0?'Zeit ist um +':'')+Math.floor(a/60000)+':'+String(Math.floor(a%60000/1000)).padStart(2,'0');el.classList.toggle('over',rem<0)})},1000);
+function route(){const v=(location.hash||'#lesen').slice(1);const ok=['lesen','brief','ergebnis'].includes(v)?v:'lesen';document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ok));if(ok==='ergebnis')renderErgebnis();scrollTo({top:0})}
+addEventListener('hashchange',route);
+renderLesen();renderBrief();renderStamps();route();
+}
+</script>
+</body>
+</html>
