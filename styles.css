@@ -105,3 +105,11 @@ details.rule p{font-size:15px}
 .lv-ok{background:#173d33;color:#8ff0c3}
 .lv-up{background:#4a3a14;color:var(--warn)}
 .lvrow{display:flex;align-items:center;gap:4px;min-height:20px;margin-bottom:6px}
+/* Mini-Schreiben */
+.sd-start{margin:6px 0 0;font-size:16px}
+.sd-fix{background:var(--card2);border-radius:12px;padding:10px 12px}
+.sd-input{min-height:72px;margin-top:14px;font-size:17px}
+.sd-input.right{border-color:var(--good)}.sd-input.wrong{border-color:var(--bad)}
+.sd-cmp{font-size:16px;line-height:1.5}
+.sd-bad{color:#ff8a7a;text-decoration:line-through;text-decoration-thickness:1px}
+.sd-good{color:#7be0b8}
