@@ -163,7 +163,7 @@ const FEHLER_RULE = `<p><b>Vor dem Abgeben prüfen:</b></p><ol class="small" sty
   <li><b>Präposition → Kasus:</b> aus, bei, mit, nach, seit, von, zu + Dativ · durch, für, gegen, ohne, um + Akkusativ</li>
   <li><b>Groß:</b> Satzanfang, Nomen, formelles Sie/Ihnen/Ihr. Nach dem Komma in der Anrede klein weiter.</li>
   <li><b>Schreibung:</b> sch (nie sh), ü ö ä ß von Hand (nie ue/oe), Arzt</li></ol>
-  <p class="small"><a href="https://claude.ai/artifact/CtBhXBhpAqbcyW7a7zj9aV" target="_blank" rel="noopener">Ganzer Spickzettel ↗</a></p>`;
+  <p class="small"><a href="https://github.com/BraunDub/deutsch-2min/blob/main/docs/spickzettel.md" target="_blank" rel="noopener">Ganzer Spickzettel ↗</a></p>`;
 TOPICS.unshift({
   id: 'fehler', lv: 'B1', title: 'Meine Fehler', sub: 'Deine typischen Fehler aus den Briefen',
   rule: FEHLER_RULE,
