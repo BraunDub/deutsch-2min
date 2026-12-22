@@ -113,3 +113,14 @@ details.rule p{font-size:15px}
 .sd-cmp{font-size:16px;line-height:1.5}
 .sd-bad{color:#ff8a7a;text-decoration:line-through;text-decoration-thickness:1px}
 .sd-good{color:#7be0b8}
+/* Wörterbuch */
+a{color:var(--accent)}
+.wd summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;list-style:none}
+.wd summary::-webkit-details-marker{display:none}
+.wd-w{font-size:18px;overflow-wrap:anywhere}
+.wd-tag{font-size:12px;font-weight:600;color:var(--good);margin-left:auto}
+.wd-m{flex-basis:100%;font-weight:400;font-size:15px;color:var(--muted)}
+.wd-body{position:relative;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.wd-body>.speak{position:absolute;right:0;top:4px}
+.wd-body>.speak+*{padding-right:40px;margin-top:0;min-height:30px}
+.wd-senses{margin:0 0 8px;padding-left:22px}

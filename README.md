@@ -7,6 +7,7 @@ A tiny, offline-first web app (PWA) for 2-minute German practice sessions, aimed
 - **Wiederholen**: a round of the words you studied in the last two weeks (due ones first, then the ones you saw longest ago). Gut/Leicht here don't push the schedule ahead; Nochmal resets the word.
 - **Probetests**: Einbürgerungstest (33 questions, pass at 17), B1 Lesen, Hören, Wortschatz & Grammatik (scored, pass at 60 %), plus Schreiben and Sprechen run-throughs. Results are saved and listed.
 - **Wortschatz**: flashcards with example sentences and word-formation breakdowns, spaced repetition (Nochmal / Gut / Leicht). Nochmal brings the card back at the end of the same round; a new word answered Gut comes back once more about an hour later before moving on to 1, 3, 7 … days.
+- **Wörterbuch** (`words.js`, `data/dictionary.json`): search about 30,000 words in German or English, offline. It covers your own decks, every built-in card (with example sentence, word formation and learning status) and a dictionary of common words with article, plural and verb forms. Conjugated forms (`ging`), plurals, ae/oe/ue/ss and small typos are found too.
 - **Quizlet import**: paste a Quizlet export (tab between term and definition, one card per line). `Wort – Satz` on the front and `Bedeutung / Wortbildung` on the back are split automatically.
 - **Entschlüsseln**: guess a word's meaning from its parts.
 - **Leben in Deutschland**: 14 short lessons, each with its own numbered question set (417 official BAMF questions, general + your Bundesland; image questions left out for now). Rounds of 5 continue where you stopped, missed questions come back first, and the 2-Minuten-Mix picks up from the same spot.
@@ -34,5 +35,7 @@ Open the GitHub Pages URL in Safari (iPhone) or Chrome (Android) → Share → *
 ## Develop
 No build step. Serve the folder (`python3 -m http.server`) and open `http://localhost:8000`.
 Content lives in `data/*.json`. The study-plan content pack goes in `data/content/`; run `python3 merge_content.py .` to merge it with `data/base/` into the files the app loads. After changing files, bump `CACHE` in `sw.js` so phones pick up the update.
+
+Dictionary: the [Ding](https://dict.tu-chemnitz.de/) dictionary by Frank Richter, TU Chemnitz (GPL-2.0-or-later, see `data/dictionary-LICENSE.txt`), shortened to common words. Rebuild it with `tools/build_dictionary.py` (the source and steps are at the top of that file).
 
 Civics questions: BAMF Gesamtfragenkatalog, via the MIT-licensed [leben-in-deutschland-scrapper](https://github.com/leben-in-deutschland/leben-in-deutschland-scrapper) dataset.
