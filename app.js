@@ -267,6 +267,7 @@ function home() {
     ${missionCard()}
     <button class="btn primary" data-start="mix">▶ 2-Minuten-Mix</button>
     <p class="muted small" style="text-align:center">Ein paar Wörter, eine Einbürgerungsfrage und eine kurze Übung</p>
+    <button class="btn ghost" data-go="words" style="margin-top:12px;text-align:left">🔍 Wort suchen (Deutsch / Englisch)</button>
     ${progressCard()}
     <div class="grid" style="margin-top:12px">
       ${wbTile()}
@@ -1135,7 +1136,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-start]'); if (s) return startSession(s.dataset.start);
   const g = e.target.closest('[data-go]'); if (!g) return;
   clearInterval(window._tick);
-  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler'), schreib: schreibHome })[g.dataset.go]();
+  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler'), schreib: schreibHome, words: wordsView })[g.dataset.go]();
 });
 
 async function boot() {
