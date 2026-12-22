@@ -260,7 +260,7 @@ function drillNext(showRule) {
 function drillCheck() {
   const { it, t } = drillState;
   const got = drillState.getAnswer();
-  const ok = it.exact ? got === it.a : norm(got) === norm(it.a) || (it.alt || []).some(a => norm(a) === norm(got));
+  const ok = it.exact ? got === it.a : sameAnswer(got, it.a) || (it.alt || []).some(a => sameAnswer(got, a));
   if (it.fe) fehlerRecord(it.src.id, ok);
   if (it.mc) document.querySelectorAll('#opts .opt').forEach(b => { b.disabled = true; if (+b.dataset.i === 0) b.classList.add('right'); else if (+b.dataset.i === drillState.picked) b.classList.add('wrong'); });
   drillState.n++; if (ok) drillState.ok++;

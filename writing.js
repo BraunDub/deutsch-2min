@@ -1,6 +1,6 @@
 /* Mini-Schreiben: short typed writing drills, one pattern per round (data/schreiben.json).
-   Each answer is a whole sentence, checked strictly for capitals, umlauts and ß like the telc exam,
-   with "Fast!" feedback when only those are off. Missed sentences come back more often. */
+   Each answer is a whole sentence, checked strictly for capitals and spelling like the telc exam
+   (ae, oe, ue, ss are accepted for ä, ö, ü, ß), with "Fast!" feedback when only those are off. Missed sentences come back more often. */
 'use strict';
 
 const SD_ROUND = 5;
@@ -18,11 +18,12 @@ const sdFold = s => sdLoose(s).toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 
 function sdCheck(input, answers) {
   const got = sdClean(input);
   if (!got) return { ok: false, level: 'wrong', best: answers[0] };
-  for (const a of answers) if (sdClean(a) === got) return { ok: true, level: 'exact', best: a };
-  for (const a of answers) if (sdLoose(a) === sdLoose(got)) return { ok: true, level: 'punct', best: a };
-  for (const a of answers) if (sdLoose(a).toLowerCase() === sdLoose(got).toLowerCase()) return { ok: false, level: 'case', best: a };
+  const typed = a => toUmlauts(got, a);
+  for (const a of answers) if (sdClean(a) === typed(a)) return { ok: true, level: 'exact', best: a };
+  for (const a of answers) if (sdLoose(a) === sdLoose(typed(a))) return { ok: true, level: 'punct', best: a };
+  for (const a of answers) if (sdLoose(a).toLowerCase() === sdLoose(typed(a)).toLowerCase()) return { ok: false, level: 'case', best: a };
   for (const a of answers) if (sdFold(a) === sdFold(got)) return { ok: false, level: 'spell', best: a };
-  const best = answers.map(a => [a, sdDist(sdWords(a), sdWords(got))]).sort((x, y) => x[1] - y[1])[0][0];
+  const best = answers.map(a => [a, sdDist(sdWords(a), sdWords(typed(a)))]).sort((x, y) => x[1] - y[1])[0][0];
   return { ok: false, level: 'wrong', best };
 }
 const sdWords = s => sdClean(s).split(' ').filter(Boolean);
@@ -35,12 +36,12 @@ function sdLcs(a, b) { // word-level LCS table, comparing words without trailing
 const sdDist = (a, b) => a.length + b.length - 2 * sdLcs(a, b)[0][0];
 /* Marks the words that differ: yours (red) and the model answer (green). */
 function sdDiff(got, best) {
-  const a = sdWords(got), b = sdWords(best), t = sdLcs(a, b), keepA = new Set(), keepB = new Set();
+  const shown = sdWords(got), a = sdWords(toUmlauts(got, best)), b = sdWords(best), t = sdLcs(a, b), keepA = new Set(), keepB = new Set();
   for (let i = 0, j = 0; i < a.length && j < b.length;) {
     if (sdBare(a[i]) === sdBare(b[j])) { keepA.add(i++); keepB.add(j++); } else if (t[i + 1][j] >= t[i][j + 1]) i++; else j++;
   }
   return {
-    mine: a.map((w, i) => keepA.has(i) ? esc(w) : `<span class="sd-bad">${esc(w)}</span>`).join(' '),
+    mine: shown.map((w, i) => keepA.has(i) ? esc(w) : `<span class="sd-bad">${esc(w)}</span>`).join(' '),
     right: b.map((w, i) => keepB.has(i) ? esc(w) : `<b class="sd-good">${esc(w)}</b>`).join(' ')
   };
 }
@@ -102,7 +103,9 @@ function sdWire(it, onDone) {
       wrong: '❌ Noch nicht ganz.'
     }[r.level];
     const others = it.a.filter(a => a !== r.best);
+    const real = r.level === 'exact' && sdClean(ta.value) !== sdClean(r.best); // typed with ae/oe/ue/ss: still show the real spelling
     document.getElementById('fb').innerHTML = `<p class="feedback">${head}</p>
+      ${real ? `<p class="small muted">Mit Umlauten und ß: ${esc(r.best)}</p>` : ''}
       ${r.level === 'exact' ? '' : `<div class="morph sd-cmp"><div><span class="small muted">Du:</span> ${d.mine}</div><div style="margin-top:6px"><span class="small muted">Richtig:</span> ${d.right}</div></div>`}
       ${others.length ? `<p class="small muted" style="margin-top:6px">Auch richtig: ${others.map(esc).join(' · ')}</p>` : ''}
       <p class="small" style="margin-top:8px">${esc(it.w)}</p>${yourSlip(it)}
@@ -121,7 +124,7 @@ function schreibHome() {
   const weak = sdWeakCount();
   $app.innerHTML = `
     <div class="top"><button class="iconbtn" data-go="home" aria-label="Zurück">←</button><h1 style="flex:1">Mini-Schreiben</h1></div>
-    <p class="small muted" style="margin:10px 0 14px">Kurze Schreibübungen: ${SD_ROUND} Sätze zu einem Muster, etwa 2 bis 3 Minuten. Du schreibst immer den ganzen Satz. Groß/klein, ä ö ü und ß zählen wie in der Prüfung.</p>
+    <p class="small muted" style="margin:10px 0 14px">Kurze Schreibübungen: ${SD_ROUND} Sätze zu einem Muster, etwa 2 bis 3 Minuten. Du schreibst immer den ganzen Satz. Groß/klein und Schreibung zählen wie in der Prüfung. Ohne deutsche Tastatur geht auch ae, oe, ue und ss.</p>
     <button class="btn primary" id="sdmix">▶ Gemischt: deine schwächsten Sätze</button>
     <p class="muted small" style="text-align:center">${weak ? `${weak} Sätze noch schwach` : 'Aus allen Themen, Fehler kommen öfter'}</p>
     <div class="stack" style="margin-top:12px">${sdSets().map(s => { const st = sdSetStats(s); return `<button class="tile" data-sd="${s.id}" style="width:100%;min-height:0">
