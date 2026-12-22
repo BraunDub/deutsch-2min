@@ -478,7 +478,7 @@ function vLesen(c) {
 /* --- Hören (dictation) --- */
 function words(s) { return s.toLowerCase().replace(/[.,!?;:„“"()]/g, ' ').split(/\s+/).filter(Boolean); }
 function diffWords(expected, got) {
-  const a = words(expected), b = words(got), A = expected.replace(/[.,!?;:„“"()]/g, ' ').split(/\s+/).filter(Boolean);
+  const a = words(expected), b = words(toUmlauts(got, expected)), A = expected.replace(/[.,!?;:„“"()]/g, ' ').split(/\s+/).filter(Boolean);
   const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
   let i = 0, j = 0; const out = [];
@@ -538,7 +538,8 @@ function vSchreiben(c) {
 /* Feedback on free writing: copy a ready prompt and open Gemini, where Braun pastes it. */
 function askAI(task, text, model, kind) {
   if (!text || !text.trim()) return toast(kind === 'speak' ? 'Nimm zuerst etwas auf' : 'Schreib zuerst etwas');
-  const prompt = kind === 'telc' ? `Bitte bewerte meinen Brief wie ein Prüfer bei telc Deutsch B1 (Schriftlicher Ausdruck, max. 45 Punkte): Aufgabenbewältigung (A=15, B=9, C=3), Kommunikative Gestaltung, Wortschatz und Strukturelle Richtigkeit (je A=10, B=6, C=2). Prüfe, ob alle vier Leitpunkte behandelt sind und Anrede und Gruß passen. Dann: die wichtigsten Fehler mit Erklärung auf Englisch und eine verbesserte Version.\n\nAufgabe: ${task}\n\nMein Brief: ${text.trim()}` : `Ich lerne Deutsch (Niveau B1, Ziel C1). Bitte korrigiere meinen ${kind === 'speak' ? 'gesprochenen Text (automatisch transkribiert, Satzzeichen ignorieren)' : 'Text'} wie ein freundlicher Lehrer.\n\nAufgabe: ${task}\n\nMein Text: ${text.trim()}\n\nBitte: 1) korrigierte Version, 2) jeden Fehler kurz auf Englisch erklären (warum), 3) eine natürlichere Formulierung, wie Muttersprachler es sagen würden, 4) eine Note von 1 bis 5 für Grammatik und Natürlichkeit. ${model ? `Zum Vergleich, eine Musterlösung: ${model}` : ''}`;
+  const typing = 'Hinweis: Wenn ich ae, oe, ue oder ss statt ä, ö, ü oder ß tippe, werte das bitte nicht als Fehler.';
+  const prompt = kind === 'telc' ? `Bitte bewerte meinen Brief wie ein Prüfer bei telc Deutsch B1 (Schriftlicher Ausdruck, max. 45 Punkte): Aufgabenbewältigung (A=15, B=9, C=3), Kommunikative Gestaltung, Wortschatz und Strukturelle Richtigkeit (je A=10, B=6, C=2). Prüfe, ob alle vier Leitpunkte behandelt sind und Anrede und Gruß passen. ${typing} Dann: die wichtigsten Fehler mit Erklärung auf Englisch und eine verbesserte Version.\n\nAufgabe: ${task}\n\nMein Brief: ${text.trim()}` : `Ich lerne Deutsch (Niveau B1, Ziel C1). Bitte korrigiere meinen ${kind === 'speak' ? 'gesprochenen Text (automatisch transkribiert, Satzzeichen ignorieren)' : 'Text'} wie ein freundlicher Lehrer.\n\nAufgabe: ${task}\n\nMein Text: ${text.trim()}\n\n${kind === 'speak' ? '' : typing + '\n\n'}Bitte: 1) korrigierte Version, 2) jeden Fehler kurz auf Englisch erklären (warum), 3) eine natürlichere Formulierung, wie Muttersprachler es sagen würden, 4) eine Note von 1 bis 5 für Grammatik und Natürlichkeit. ${model ? `Zum Vergleich, eine Musterlösung: ${model}` : ''}`;
   if (navigator.clipboard) navigator.clipboard.writeText(prompt).then(() => toast('Prompt kopiert. In Gemini einfügen.'), () => toast('Kopieren ging nicht'));
   window.open('https://gemini.google.com/app', '_blank');
 }
@@ -692,7 +693,7 @@ function vWb(c) {
     document.getElementById('chk').onclick = function () {
       let right = 0;
       document.querySelectorAll('.gap').forEach(g => {
-        const want = z.ans[+g.dataset.n], ok = norm(g.value) === norm(want);
+        const want = z.ans[+g.dataset.n], ok = sameAnswer(g.value, want);
         if (ok) right++; g.classList.add(ok ? 'right' : 'wrong'); g.disabled = true;
         if (!ok) g.insertAdjacentHTML('afterend', ` <span class="small" style="color:var(--good)">${esc(want)}</span>`);
       });
@@ -708,7 +709,7 @@ function vWb(c) {
     document.getElementById('chk').onclick = function () {
       let right = 0;
       document.querySelectorAll('.gap').forEach(el => {
-        const it = g.items[+el.dataset.i], ok = [it.a, ...[].concat(it.alt || [])].some(a => norm(a) === norm(el.value));
+        const it = g.items[+el.dataset.i], ok = [it.a, ...[].concat(it.alt || [])].some(a => sameAnswer(el.value, a));
         if (ok) right++; el.classList.add(ok ? 'right' : 'wrong'); el.disabled = true;
         if (!ok) el.insertAdjacentHTML('afterend', ` <span class="small" style="color:var(--good)">${esc(it.a)}</span>`);
       });
@@ -731,6 +732,19 @@ function vWb(c) {
     };
   }
 }
+/* Typing without German keys: ae, oe, ue and ss count as ä, ö, ü and ß. Only words that match a word of the
+   expected answer are converted, so "schon" for "schön", "daß" for "dass" or a wrong ending still count as mistakes. */
+const plainDe = s => s.replace(/[äöüÄÖÜß]/g, c => ({ ä: 'ae', ö: 'oe', ü: 'ue', Ä: 'Ae', Ö: 'Oe', Ü: 'Ue', ß: 'ss' })[c]);
+const DE_WORD = /[A-Za-zÄÖÜäöüß]+/g;
+function toUmlauts(got, want) {
+  const targets = new Map((String(want || '').match(DE_WORD) || []).filter(w => /[äöüß]/i.test(w)).map(w => [plainDe(w).toLowerCase(), w]));
+  return String(got || '').replace(DE_WORD, g => {
+    const p = plainDe(g).replace(/^([AOU])E(?=[a-z])/, '$1e'), w = targets.get(p.toLowerCase());
+    if (!w || p.slice(1) !== plainDe(w).slice(1)) return g;
+    return (p[0] === p[0].toLowerCase() ? w[0].toLowerCase() : w[0].toUpperCase()) + w.slice(1); // keep the typed capital or small letter
+  });
+}
+const sameAnswer = (got, want) => norm(toUmlauts(got, want)) === norm(want);
 const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!?,]$/, '');
 
 /* Words Braun already studied in Quizlet start as known reviews, spread over two weeks. */

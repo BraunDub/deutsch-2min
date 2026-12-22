@@ -186,8 +186,12 @@ function renderBrief(){
 }
 
 /* quick scan for Braun's recurring slips: hints only */
+/* ae, oe, ue and ss are fine when typing: read them as ä, ö, ü, ß before the scan (zuerst, aktuell, neue stay as they are). */
+const toUmlauts=s=>s.replace(/[A-Za-zÄÖÜäöüß]+/g,w=>/uell|^zue|^Statue|^Michael|^Israel|^Poesie|^Duett/i.test(w)?w:w
+  .replace(/(?<![aeiq])(ue|oe|ae)/gi,m=>({u:'ü',o:'ö',a:'ä',U:'Ü',O:'Ö',A:'Ä'})[m[0]])
+  .replace(/(gr[uüoö]|stra|wei|hei|\bfu|\bfü|\bau(?=sser))ss(?!t)/gi,'$1ß'));
 function check(id){
-  const l=T.letters.find(x=>x.id===id),t=S.w[id]||'',out=[];
+  const l=T.letters.find(x=>x.id===id),raw=S.w[id]||'',t=toUmlauts(raw),out=[];
   const add=(cat,msg,hits)=>{if(hits&&hits.length)out.push({cat,msg,hits:[...new Set(hits)].slice(0,6)})};
   const wc=wcount(id);
   if(!t.trim()){$('#ck-'+id).innerHTML='<p class="note">Write your letter first.</p>';return}
@@ -203,8 +207,7 @@ function check(id){
   add('Verbposition','In a weil/dass/wenn/ob clause the conjugated verb goes to the end.',[...t.matchAll(/\b(weil|dass|obwohl|wenn|ob|damit|als)\s+([a-zäöüß]+|Sie)\s+(habe|hast|hat|haben|bin|bist|ist|sind|kann|kannst|können|muss|musst|müssen|will|willst|möchte|möchten|werde|wird|werden|war|hatte|darf|soll|gehe|geht|komme|kommt|arbeite)\s+[A-Za-zÄÖÜäöüß]+/g)].map(m=>m[0]+' …'));
   add('Kasus','These prepositions take Dativ: mir, dir, ihm, uns, einem, einer.',[...t.matchAll(/\b(mit|bei|von|zu|aus|nach|seit|gegenüber)\s+(mich|dich|ihn|einen)\b/gi)].map(m=>m[0]));
   add('Kasus','These prepositions take Akkusativ: mich, dich, ihn, einen, den.',[...t.matchAll(/\b(für|ohne|gegen|durch|um)\s+(mir|dir|ihm|dem|einem|meinem|deinem|seinem|ihrem|Ihrem|unserem|einer|meiner|deiner|Ihrer)\b/gi)].map(m=>m[0]));
-  add('Umlaut','Missing umlaut or ß?',[...t.matchAll(/\b(fur|uber|Grusse|Gruse|naturlich|konnen|mussen|Ausserdem|ausserdem|gross|grosse|Strasse|Mitgliedsbeitrage|spater|wahrend|gegenuber|Gebuhr|Gebuhren)\b/g)].map(m=>m[0]));
-  add('Umlaut','On paper write ü, ö, ä, never ue, oe, ae.',[...t.matchAll(/[A-Za-zÄÖÜäöüß]*(?<![aeiq])(?:ue|oe|ae)[A-Za-zÄÖÜäöüß]*/g)].map(m=>m[0]).filter(w=>!/uell|^zuerst$|^Statue|^Michael|^Israel|^Poesie|^Duett/i.test(w)));
+  add('Umlaut','Missing umlaut or ß?',[...raw.matchAll(/\b(fur|uber|Grusse|Gruse|naturlich|konnen|mussen|Mitgliedsbeitrage|spater|wahrend|gegenuber|Gebuhr|Gebuhren)\b/g)].map(m=>m[0]));
   add('Schreibung','It\'s Arzt (no t before the z).',[...t.matchAll(/\bArtzt\w*/gi)].map(m=>m[0]));
   add('Aufbau','The Gruß has no comma and freundlichen is lowercase.',[...t.matchAll(/Mit\s+(?:Freundlichen|freunlichen)\s+Grüßen,?|Mit freundlichen Grüßen,|Viele Grüße,|Liebe Grüße,/g)].map(m=>m[0]));
   if(l.formal){
@@ -251,7 +254,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.start){S.t[b.dataset.start]=Date.now();save();b.disabled=true;b.textContent='Läuft'}
   else if(b.id==='submit'){S.done=true;S.end=Date.now();save();renderLesen();renderStamps();$('#lres').scrollIntoView({block:'center'})}
   else if(b.dataset.check)check(b.dataset.check);
-  else if(b.dataset.copy){const id=b.dataset.copy,l=T.letters.find(x=>x.id===id);copyText(`Bitte bewerte meinen telc-B1-Brief (max. 45 Punkte).\n\nAufgabe:\n${l.p}\n\nMein Brief (${wcount(id)} Wörter):\n${S.w[id]||''}`,$('#cp-'+id))}
+  else if(b.dataset.copy){const id=b.dataset.copy,l=T.letters.find(x=>x.id===id);copyText(`Bitte bewerte meinen telc-B1-Brief (max. 45 Punkte). Hinweis: Wenn ich ae, oe, ue oder ss statt ä, ö, ü oder ß tippe, werte das bitte nicht als Fehler.\n\nAufgabe:\n${l.p}\n\nMein Brief (${wcount(id)} Wörter):\n${S.w[id]||''}`,$('#cp-'+id))}
   else if(b.id==='copy')copyText($('#sumtxt').textContent,$('#copied'));
   else if(b.id==='reset'){if(b.dataset.sure){try{localStorage.removeItem('telcprobe4')}catch(err){}location.hash='#lesen';location.reload()}else{b.dataset.sure='1';b.textContent='Wirklich? Nochmal tippen'}}});
 setInterval(()=>{document.querySelectorAll('.timer').forEach(el=>{const m=el.id.slice(3);if(!S.t[m])return;
