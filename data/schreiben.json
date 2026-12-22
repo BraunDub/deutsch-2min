@@ -1,6 +1,141 @@
 {
  "sets": [
   {
+   "id": "rf",
+   "mode": "en",
+   "focus": true,
+   "title": "Der formelle Rahmen",
+   "sub": "Anfang, Frage und Schluss auswendig",
+   "task": "Schreib die Zeile auf Deutsch, formell mit Sie.",
+   "rule": "<p>Diese Zeilen sind in jedem formellen Brief gleich. Lern sie auswendig, dann sind Anfang und Schluss sicher.</p><p><b>Anfang:</b> Sehr geehrte Damen und Herren,<br>ich schreibe <b>Ihnen</b>, weil … (Verb am Ende)</p><p><b>Frage:</b> Können Sie mir sagen, wann …?</p><p><b>Schluss:</b> Bitte <b>geben Sie mir</b> Bescheid.<br>Ich freue mich auf Ihre Antwort.<br>Mit freundlichen Grüßen</p><p class=\"small\">Nie: <s>ich schreibe Sie</s> · <s>Lass mir Bescheid</s></p>",
+   "items": [
+    {
+     "x": "formell · Anrede",
+     "p": "Dear Sir or Madam,",
+     "a": [
+      "Sehr geehrte Damen und Herren,"
+     ],
+     "w": "Feste Anrede, mit Komma am Ende.",
+     "id": "rf1"
+    },
+    {
+     "x": "formell · erste Zeile nach der Anrede (nach dem Komma klein weiter)",
+     "p": "I am writing to you because I have a question.",
+     "a": [
+      "ich schreibe Ihnen, weil ich eine Frage habe."
+     ],
+     "w": "schreiben + Dativ: wem? → Ihnen (nicht Sie). weil → habe ans Ende. Nach dem Komma in der Anrede: ich klein.",
+     "y": "ich schreibe Sie",
+     "f": 3,
+     "id": "rf2"
+    },
+    {
+     "x": "formell · erste Zeile nach der Anrede (nach dem Komma klein weiter)",
+     "p": "I am writing to you because I am interested in the course.",
+     "a": [
+      "ich schreibe Ihnen, weil ich mich für den Kurs interessiere.",
+      "ich schreibe Ihnen, weil ich Interesse an dem Kurs habe.",
+      "ich schreibe Ihnen, weil ich Interesse am Kurs habe."
+     ],
+     "w": "schreiben + Dativ → Ihnen. sich interessieren für + Akkusativ oder Interesse haben an + Dativ. Verb ans Ende.",
+     "y": "ich schreibe Sie, weil ich Interessa im Deutschkurs habe",
+     "f": 3,
+     "id": "rf3"
+    },
+    {
+     "x": "formell · Frage",
+     "p": "Can you tell me when the appointment is?",
+     "a": [
+      "Können Sie mir sagen, wann der Termin ist?",
+      "Könnten Sie mir sagen, wann der Termin ist?"
+     ],
+     "w": "Indirekte Frage: wann … ist, Verb am Ende.",
+     "id": "rf4"
+    },
+    {
+     "x": "formell · Frage",
+     "p": "Can you tell me how much the course costs?",
+     "a": [
+      "Können Sie mir sagen, wie viel der Kurs kostet?",
+      "Könnten Sie mir sagen, wie viel der Kurs kostet?",
+      "Können Sie mir sagen, was der Kurs kostet?",
+      "Könnten Sie mir sagen, was der Kurs kostet?"
+     ],
+     "w": "der Kurs ist das Subjekt → Nominativ. kostet ans Ende.",
+     "y": "vie wiel kostet den Kurs",
+     "id": "rf5"
+    },
+    {
+     "x": "formell · Schluss",
+     "p": "Please let me know.",
+     "a": [
+      "Bitte geben Sie mir Bescheid.",
+      "Geben Sie mir bitte Bescheid."
+     ],
+     "w": "Lass mir … ist du-Form und passt nie in einen formellen Brief. Formell: geben Sie mir Bescheid.",
+     "y": "Lass mir Bescheid",
+     "f": 3,
+     "id": "rf6"
+    },
+    {
+     "x": "formell · Schluss",
+     "p": "Please let me know in good time.",
+     "a": [
+      "Bitte geben Sie mir rechtzeitig Bescheid.",
+      "Geben Sie mir bitte rechtzeitig Bescheid."
+     ],
+     "w": "Bitte + geben Sie mir … Bescheid. rechtzeitig steht vor Bescheid.",
+     "y": "Lass mir Bescheid",
+     "f": 3,
+     "id": "rf7"
+    },
+    {
+     "x": "formell · Schluss",
+     "p": "Please let me know whether that is possible.",
+     "a": [
+      "Bitte geben Sie mir Bescheid, ob das möglich ist.",
+      "Geben Sie mir bitte Bescheid, ob das möglich ist."
+     ],
+     "w": "geben Sie mir Bescheid + ob → ist ans Ende.",
+     "y": "Lass mir Bescheid",
+     "f": 3,
+     "id": "rf8"
+    },
+    {
+     "x": "formell · Schluss",
+     "p": "I look forward to your reply.",
+     "a": [
+      "Ich freue mich auf Ihre Antwort.",
+      "Ich freue mich auf Ihre Rückmeldung."
+     ],
+     "w": "sich freuen auf + Akkusativ. Ihre groß.",
+     "id": "rf9"
+    },
+    {
+     "x": "formell · Schluss",
+     "p": "Yours sincerely",
+     "a": [
+      "Mit freundlichen Grüßen"
+     ],
+     "w": "freundlichen klein, Grüßen mit -n, ohne Komma danach.",
+     "y": "Mit Viele Grussen",
+     "f": 2,
+     "id": "rf10"
+    },
+    {
+     "x": "formell · Schluss · alle drei Zeilen",
+     "p": "Please let me know. / I look forward to your reply. / Yours sincerely",
+     "a": [
+      "Bitte geben Sie mir Bescheid. Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen",
+      "Geben Sie mir bitte Bescheid. Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen"
+     ],
+     "w": "Der ganze Schluss. Schreib ihn in der Prüfung zuerst, dann ist er sicher.",
+     "f": 2,
+     "id": "rf11"
+    }
+   ]
+  },
+  {
    "id": "p2",
    "mode": "start",
    "title": "Verb auf Platz 2",

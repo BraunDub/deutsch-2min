@@ -48,19 +48,28 @@ function sdDiff(got, best) {
 
 /* ---------- stats & picking (same weighting as Meine Fehler) ---------- */
 function sdRecord(id, ok) { const s = (S.sd ||= {})[id] ||= { ok: 0, miss: 0 }; if (ok) s.ok++; else s.miss++; save(); }
-const sdWeight = id => { const s = (S.sd || {})[id]; return s ? (1 + 3 * s.miss) / (1 + 2 * s.ok) : 3; };
+/* An item's `f` in the data multiplies its weight, for slips that keep coming back in the letters. */
+const sdWeight = it => { const s = (S.sd || {})[it.id]; return (it.f || 1) * (s ? (1 + 3 * s.miss) / (1 + 2 * s.ok) : 3); };
 const sdIsWeak = id => { const s = (S.sd || {})[id]; return !!s && s.miss > s.ok; };
 function sdPickN(pool, n, avoid) {
   let left = pool.filter(x => !(avoid || []).includes(x.it.id)); if (left.length < n) left = pool.slice();
   const out = [];
   while (out.length < n && left.length) {
-    let r = Math.random() * left.reduce((a, x) => a + sdWeight(x.it.id), 0), k = left.length - 1;
-    for (let i = 0; i < left.length; i++) { r -= sdWeight(left[i].it.id); if (r <= 0) { k = i; break; } }
-    out.push(left.splice(k, 1)[0]);
+    let r = Math.random() * left.reduce((a, x) => a + sdWeight(x.it), 0), k = left.length - 1;
+    for (let i = 0; i < left.length; i++) { r -= sdWeight(left[i].it); if (r <= 0) { k = i; break; } }
+    const [x] = left.splice(k, 1); out.push(x);
+    left = left.filter(y => y.it.a[0] !== x.it.a[0]); // some letter lines are in two sets
   }
   return out;
 }
-function sdPick() { return sdPickN(sdAll(), 1, (S.sdLast || []))[0]; } // one item for the 2-Minuten-Mix
+/* One item for the 2-Minuten-Mix. Every second mix takes it from the focus set (`focus: true` in the data). */
+function sdPick() {
+  const focus = sdAll().filter(x => x.set.focus);
+  S.sdMix = (S.sdMix || 0) + 1;
+  const x = sdPickN(focus.length && S.sdMix % 2 ? focus : sdAll(), 1, [...(S.sdLast || []), S.sdMixLast])[0];
+  S.sdMixLast = x.it.id; save();
+  return x;
+}
 function sdSetStats(set) {
   const st = S.sd || {}; let ok = 0, n = 0, weak = 0;
   set.items.forEach(it => { const s = st[it.id]; if (s) { ok += s.ok; n += s.ok + s.miss; if (s.miss > s.ok) weak++; } });
@@ -128,7 +137,7 @@ function schreibHome() {
     <button class="btn primary" id="sdmix">▶ Gemischt: deine schwächsten Sätze</button>
     <p class="muted small" style="text-align:center">${weak ? `${weak} Sätze noch schwach` : 'Aus allen Themen, Fehler kommen öfter'}</p>
     <div class="stack" style="margin-top:12px">${sdSets().map(s => { const st = sdSetStats(s); return `<button class="tile" data-sd="${s.id}" style="width:100%;min-height:0">
-      <b>${esc(s.title)}</b><span>${esc(s.sub)} · ${s.items.length} Sätze${st.n ? ` · ${st.ok}/${st.n} richtig` : ''}${st.weak ? ` · ${st.weak} schwach` : ''}</span></button>`; }).join('')}</div>`;
+      <b>${s.focus ? '⭐ ' : ''}${esc(s.title)}</b><span>${esc(s.sub)} · ${s.items.length} Sätze${st.n ? ` · ${st.ok}/${st.n} richtig` : ''}${st.weak ? ` · ${st.weak} schwach` : ''}</span></button>`; }).join('')}</div>`;
   document.getElementById('sdmix').onclick = () => sdStart(null);
   document.querySelectorAll('[data-sd]').forEach(b => b.onclick = () => sdStart(b.dataset.sd));
 }
