@@ -75,7 +75,8 @@
      "w": "Lass mir … ist du-Form und passt nie in einen formellen Brief. Formell: geben Sie mir Bescheid.",
      "y": "Lass mir Bescheid",
      "f": 3,
-     "id": "rf6"
+     "id": "rf6",
+     "daily": true
     },
     {
      "x": "formell · Schluss",
@@ -132,6 +133,156 @@
      "w": "Der ganze Schluss. Schreib ihn in der Prüfung zuerst, dann ist er sicher.",
      "f": 2,
      "id": "rf11"
+    }
+   ]
+  },
+  {
+   "id": "fs",
+   "mode": "en",
+   "focus": true,
+   "title": "Es fällt mir schwer, … zu …",
+   "sub": "Sagen, was schwer oder leicht ist",
+   "task": "Schreib den Satz auf Deutsch mit schwerfallen oder leichtfallen.",
+   "rule": "<p>„I have a hard time …“ heißt auf Deutsch <b>Es fällt mir schwer, … zu …</b> (wörtlich: it falls heavy to me). Nie <s>ich habe eine schwierige Zeit</s>.</p><p><b>Es fällt</b> + <b>Dativ</b> + <b>schwer / leicht</b>, + <b>zu + Infinitiv</b> am Ende.</p><p><i>Es fällt <b>mir</b> noch schwer, Deutsch <b>zu sprechen</b>.</i></p><p class=\"small\">Dativ: mir · dir · ihm · ihr · uns · euch · ihnen / Ihnen. Trennbar: früh auf<b>zu</b>stehen.</p>",
+   "items": [
+    {
+     "x": "schwerfallen · Deutsch sprechen",
+     "p": "It is still hard for me to speak German.",
+     "a": [
+      "Es fällt mir noch schwer, Deutsch zu sprechen."
+     ],
+     "w": "Es fällt + Dativ (mir) + schwer, dann zu + Infinitiv am Ende.",
+     "y": "ich habe eine schwierige Zeit Deutsch zu sprechen",
+     "f": 3,
+     "id": "fs1"
+    },
+    {
+     "x": "schwerfallen · die Artikel lernen",
+     "p": "It is hard for me to learn the articles.",
+     "a": [
+      "Es fällt mir schwer, die Artikel zu lernen."
+     ],
+     "w": "Wem fällt es schwer? → mir (Dativ). die Artikel steht vor zu lernen.",
+     "f": 2,
+     "id": "fs2"
+    },
+    {
+     "x": "schwerfallen · früh aufstehen",
+     "p": "It is hard for me to get up early.",
+     "a": [
+      "Es fällt mir schwer, früh aufzustehen."
+     ],
+     "w": "aufstehen ist trennbar: zu geht in die Mitte, aufzustehen.",
+     "id": "fs3"
+    },
+    {
+     "x": "leichtfallen · deutsche Texte lesen",
+     "p": "It is easy for me to read German texts.",
+     "a": [
+      "Es fällt mir leicht, deutsche Texte zu lesen."
+     ],
+     "w": "Das Gegenteil: leichtfallen. Der Satzbau ist gleich.",
+     "id": "fs4"
+    },
+    {
+     "x": "schwerfallen · am Telefon Deutsch sprechen",
+     "p": "It is hard for me to speak German on the phone.",
+     "a": [
+      "Es fällt mir schwer, am Telefon Deutsch zu sprechen.",
+      "Es fällt mir schwer, Deutsch am Telefon zu sprechen."
+     ],
+     "w": "Alles steht zwischen dem Komma und zu sprechen.",
+     "f": 2,
+     "id": "fs5"
+    },
+    {
+     "x": "schwerfallen · die Prüfung bestehen",
+     "p": "It is hard for him to pass the exam.",
+     "a": [
+      "Es fällt ihm schwer, die Prüfung zu bestehen."
+     ],
+     "w": "er → Dativ ihm. Das Verb bleibt fällt, weil es das Subjekt ist.",
+     "id": "fs6"
+    },
+    {
+     "x": "schwerfallen · Nein sagen",
+     "p": "It is hard for her to say no.",
+     "a": [
+      "Es fällt ihr schwer, Nein zu sagen.",
+      "Es fällt ihr schwer, nein zu sagen."
+     ],
+     "w": "sie → Dativ ihr.",
+     "id": "fs7"
+    },
+    {
+     "x": "leichtfallen · neue Leute kennenlernen",
+     "p": "It is easy for us to get to know new people.",
+     "a": [
+      "Es fällt uns leicht, neue Leute kennenzulernen."
+     ],
+     "w": "wir → Dativ uns. kennenlernen ist trennbar: kennenzulernen.",
+     "id": "fs8"
+    },
+    {
+     "x": "schwerfallen · Deutsch sprechen",
+     "p": "It was hard for me to speak German.",
+     "a": [
+      "Es fiel mir schwer, Deutsch zu sprechen.",
+      "Es ist mir schwergefallen, Deutsch zu sprechen."
+     ],
+     "w": "Vergangenheit: es fiel mir schwer (Präteritum) oder es ist mir schwergefallen (Perfekt mit sein).",
+     "id": "fs9"
+    },
+    {
+     "x": "Leider … · pünktlich kommen",
+     "p": "Unfortunately it is hard for me to come on time on Tuesdays. (dienstags)",
+     "a": [
+      "Leider fällt es mir schwer, dienstags pünktlich zu kommen.",
+      "Leider fällt es mir dienstags schwer, pünktlich zu kommen."
+     ],
+     "w": "Leider = Platz 1, fällt = Platz 2, dann es mir.",
+     "f": 2,
+     "id": "fs10"
+    },
+    {
+     "x": "Weil … · Ich möchte den Kurs machen",
+     "p": "I would like to do the course because it is still hard for me to speak German.",
+     "a": [
+      "Ich möchte den Kurs machen, weil es mir noch schwerfällt, Deutsch zu sprechen."
+     ],
+     "w": "weil → Verb ans Ende. Dort schreibt man es zusammen: schwerfällt.",
+     "y": "ich habe eine schwierige Zeit Deutsch zu sprechen",
+     "f": 2,
+     "id": "fs11"
+    },
+    {
+     "x": "schwerfallen · still sitzen",
+     "p": "It is hard for my son to sit still.",
+     "a": [
+      "Es fällt meinem Sohn schwer, still zu sitzen.",
+      "Meinem Sohn fällt es schwer, still zu sitzen."
+     ],
+     "w": "der Sohn → Dativ meinem Sohn. Die Person steht im Dativ, auch als Nomen.",
+     "id": "fs12"
+    },
+    {
+     "x": "schwerfallen · formell mit Sie · Deutsch sprechen",
+     "p": "Is it hard for you to speak German?",
+     "a": [
+      "Fällt es Ihnen schwer, Deutsch zu sprechen?"
+     ],
+     "w": "Ja/Nein-Frage: Das Verb steht auf Platz 1. Sie → Dativ Ihnen (groß).",
+     "id": "fs13"
+    },
+    {
+     "x": "schwerfallen · das Sprechen",
+     "p": "Speaking is still hard for me.",
+     "a": [
+      "Das Sprechen fällt mir noch schwer.",
+      "Sprechen fällt mir noch schwer."
+     ],
+     "w": "Mit einem Nomen brauchst du kein es und kein zu: Das Sprechen ist das Subjekt.",
+     "id": "fs14"
     }
    ]
   },

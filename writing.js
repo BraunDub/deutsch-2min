@@ -62,8 +62,11 @@ function sdPickN(pool, n, avoid) {
   }
   return out;
 }
-/* One item for the 2-Minuten-Mix. Every second mix takes it from the focus set (`focus: true` in the data). */
+/* One item for the 2-Minuten-Mix. The first mix of the day asks a `daily` line;
+   after that every second mix takes it from the focus sets (`focus: true` in the data). */
 function sdPick() {
+  const daily = sdAll().filter(x => x.it.daily);
+  if (daily.length && S.sdDaily !== today()) { S.sdDaily = today(); const x = sdPickN(daily, 1)[0]; S.sdMixLast = x.it.id; save(); return x; }
   const focus = sdAll().filter(x => x.set.focus);
   S.sdMix = (S.sdMix || 0) + 1;
   const x = sdPickN(focus.length && S.sdMix % 2 ? focus : sdAll(), 1, [...(S.sdLast || []), S.sdMixLast])[0];
