@@ -1,6 +1,292 @@
 {
  "sets": [
   {
+   "id": "rf",
+   "mode": "en",
+   "focus": true,
+   "title": "Der formelle Rahmen",
+   "sub": "Anfang, Frage und Schluss auswendig",
+   "task": "Schreib die Zeile auf Deutsch, formell mit Sie.",
+   "rule": "<p>Diese Zeilen sind in jedem formellen Brief gleich. Lern sie auswendig, dann sind Anfang und Schluss sicher.</p><p><b>Anfang:</b> Sehr geehrte Damen und Herren,<br>ich schreibe <b>Ihnen</b>, weil … (Verb am Ende)</p><p><b>Frage:</b> Können Sie mir sagen, wann …?</p><p><b>Schluss:</b> Bitte <b>geben Sie mir</b> Bescheid.<br>Ich freue mich auf Ihre Antwort.<br>Mit freundlichen Grüßen</p><p class=\"small\">Nie: <s>ich schreibe Sie</s> · <s>Lass mir Bescheid</s></p>",
+   "items": [
+    {
+     "x": "formell · Anrede",
+     "p": "Dear Sir or Madam,",
+     "a": [
+      "Sehr geehrte Damen und Herren,"
+     ],
+     "w": "Feste Anrede, mit Komma am Ende.",
+     "id": "rf1"
+    },
+    {
+     "x": "formell · erste Zeile nach der Anrede (nach dem Komma klein weiter)",
+     "p": "I am writing to you because I have a question.",
+     "a": [
+      "ich schreibe Ihnen, weil ich eine Frage habe."
+     ],
+     "w": "schreiben + Dativ: wem? → Ihnen (nicht Sie). weil → habe ans Ende. Nach dem Komma in der Anrede: ich klein.",
+     "y": "ich schreibe Sie",
+     "f": 3,
+     "id": "rf2"
+    },
+    {
+     "x": "formell · erste Zeile nach der Anrede (nach dem Komma klein weiter)",
+     "p": "I am writing to you because I am interested in the course.",
+     "a": [
+      "ich schreibe Ihnen, weil ich mich für den Kurs interessiere.",
+      "ich schreibe Ihnen, weil ich Interesse an dem Kurs habe.",
+      "ich schreibe Ihnen, weil ich Interesse am Kurs habe."
+     ],
+     "w": "schreiben + Dativ → Ihnen. sich interessieren für + Akkusativ oder Interesse haben an + Dativ. Verb ans Ende.",
+     "y": "ich schreibe Sie, weil ich Interessa im Deutschkurs habe",
+     "f": 3,
+     "id": "rf3"
+    },
+    {
+     "x": "formell · Frage",
+     "p": "Can you tell me when the appointment is?",
+     "a": [
+      "Können Sie mir sagen, wann der Termin ist?",
+      "Könnten Sie mir sagen, wann der Termin ist?"
+     ],
+     "w": "Indirekte Frage: wann … ist, Verb am Ende.",
+     "id": "rf4"
+    },
+    {
+     "x": "formell · Frage",
+     "p": "Can you tell me how much the course costs?",
+     "a": [
+      "Können Sie mir sagen, wie viel der Kurs kostet?",
+      "Könnten Sie mir sagen, wie viel der Kurs kostet?",
+      "Können Sie mir sagen, was der Kurs kostet?",
+      "Könnten Sie mir sagen, was der Kurs kostet?"
+     ],
+     "w": "der Kurs ist das Subjekt → Nominativ. kostet ans Ende.",
+     "y": "vie wiel kostet den Kurs",
+     "id": "rf5"
+    },
+    {
+     "x": "formell · Schluss",
+     "p": "Please let me know.",
+     "a": [
+      "Bitte geben Sie mir Bescheid.",
+      "Geben Sie mir bitte Bescheid."
+     ],
+     "w": "Lass mir … ist du-Form und passt nie in einen formellen Brief. Formell: geben Sie mir Bescheid.",
+     "y": "Lass mir Bescheid",
+     "f": 3,
+     "id": "rf6",
+     "daily": true
+    },
+    {
+     "x": "formell · Schluss",
+     "p": "Please let me know in good time.",
+     "a": [
+      "Bitte geben Sie mir rechtzeitig Bescheid.",
+      "Geben Sie mir bitte rechtzeitig Bescheid."
+     ],
+     "w": "Bitte + geben Sie mir … Bescheid. rechtzeitig steht vor Bescheid.",
+     "y": "Lass mir Bescheid",
+     "f": 3,
+     "id": "rf7"
+    },
+    {
+     "x": "formell · Schluss",
+     "p": "Please let me know whether that is possible.",
+     "a": [
+      "Bitte geben Sie mir Bescheid, ob das möglich ist.",
+      "Geben Sie mir bitte Bescheid, ob das möglich ist."
+     ],
+     "w": "geben Sie mir Bescheid + ob → ist ans Ende.",
+     "y": "Lass mir Bescheid",
+     "f": 3,
+     "id": "rf8"
+    },
+    {
+     "x": "formell · Schluss",
+     "p": "I look forward to your reply.",
+     "a": [
+      "Ich freue mich auf Ihre Antwort.",
+      "Ich freue mich auf Ihre Rückmeldung."
+     ],
+     "w": "sich freuen auf + Akkusativ. Ihre groß.",
+     "id": "rf9"
+    },
+    {
+     "x": "formell · Schluss",
+     "p": "Yours sincerely",
+     "a": [
+      "Mit freundlichen Grüßen"
+     ],
+     "w": "freundlichen klein, Grüßen mit -n, ohne Komma danach.",
+     "y": "Mit Viele Grussen",
+     "f": 2,
+     "id": "rf10"
+    },
+    {
+     "x": "formell · Schluss · alle drei Zeilen",
+     "p": "Please let me know. / I look forward to your reply. / Yours sincerely",
+     "a": [
+      "Bitte geben Sie mir Bescheid. Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen",
+      "Geben Sie mir bitte Bescheid. Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen"
+     ],
+     "w": "Der ganze Schluss. Schreib ihn in der Prüfung zuerst, dann ist er sicher.",
+     "f": 2,
+     "id": "rf11"
+    }
+   ]
+  },
+  {
+   "id": "fs",
+   "mode": "en",
+   "focus": true,
+   "title": "Es fällt mir schwer, … zu …",
+   "sub": "Sagen, was schwer oder leicht ist",
+   "task": "Schreib den Satz auf Deutsch mit schwerfallen oder leichtfallen.",
+   "rule": "<p>„I have a hard time …“ heißt auf Deutsch <b>Es fällt mir schwer, … zu …</b> (wörtlich: it falls heavy to me). Nie <s>ich habe eine schwierige Zeit</s>.</p><p><b>Es fällt</b> + <b>Dativ</b> + <b>schwer / leicht</b>, + <b>zu + Infinitiv</b> am Ende.</p><p><i>Es fällt <b>mir</b> noch schwer, Deutsch <b>zu sprechen</b>.</i></p><p class=\"small\">Dativ: mir · dir · ihm · ihr · uns · euch · ihnen / Ihnen. Trennbar: früh auf<b>zu</b>stehen.</p>",
+   "items": [
+    {
+     "x": "schwerfallen · Deutsch sprechen",
+     "p": "It is still hard for me to speak German.",
+     "a": [
+      "Es fällt mir noch schwer, Deutsch zu sprechen."
+     ],
+     "w": "Es fällt + Dativ (mir) + schwer, dann zu + Infinitiv am Ende.",
+     "y": "ich habe eine schwierige Zeit Deutsch zu sprechen",
+     "f": 3,
+     "id": "fs1"
+    },
+    {
+     "x": "schwerfallen · die Artikel lernen",
+     "p": "It is hard for me to learn the articles.",
+     "a": [
+      "Es fällt mir schwer, die Artikel zu lernen."
+     ],
+     "w": "Wem fällt es schwer? → mir (Dativ). die Artikel steht vor zu lernen.",
+     "f": 2,
+     "id": "fs2"
+    },
+    {
+     "x": "schwerfallen · früh aufstehen",
+     "p": "It is hard for me to get up early.",
+     "a": [
+      "Es fällt mir schwer, früh aufzustehen."
+     ],
+     "w": "aufstehen ist trennbar: zu geht in die Mitte, aufzustehen.",
+     "id": "fs3"
+    },
+    {
+     "x": "leichtfallen · deutsche Texte lesen",
+     "p": "It is easy for me to read German texts.",
+     "a": [
+      "Es fällt mir leicht, deutsche Texte zu lesen."
+     ],
+     "w": "Das Gegenteil: leichtfallen. Der Satzbau ist gleich.",
+     "id": "fs4"
+    },
+    {
+     "x": "schwerfallen · am Telefon Deutsch sprechen",
+     "p": "It is hard for me to speak German on the phone.",
+     "a": [
+      "Es fällt mir schwer, am Telefon Deutsch zu sprechen.",
+      "Es fällt mir schwer, Deutsch am Telefon zu sprechen."
+     ],
+     "w": "Alles steht zwischen dem Komma und zu sprechen.",
+     "f": 2,
+     "id": "fs5"
+    },
+    {
+     "x": "schwerfallen · die Prüfung bestehen",
+     "p": "It is hard for him to pass the exam.",
+     "a": [
+      "Es fällt ihm schwer, die Prüfung zu bestehen."
+     ],
+     "w": "er → Dativ ihm. Das Verb bleibt fällt, weil es das Subjekt ist.",
+     "id": "fs6"
+    },
+    {
+     "x": "schwerfallen · Nein sagen",
+     "p": "It is hard for her to say no.",
+     "a": [
+      "Es fällt ihr schwer, Nein zu sagen.",
+      "Es fällt ihr schwer, nein zu sagen."
+     ],
+     "w": "sie → Dativ ihr.",
+     "id": "fs7"
+    },
+    {
+     "x": "leichtfallen · neue Leute kennenlernen",
+     "p": "It is easy for us to get to know new people.",
+     "a": [
+      "Es fällt uns leicht, neue Leute kennenzulernen."
+     ],
+     "w": "wir → Dativ uns. kennenlernen ist trennbar: kennenzulernen.",
+     "id": "fs8"
+    },
+    {
+     "x": "schwerfallen · Deutsch sprechen",
+     "p": "It was hard for me to speak German.",
+     "a": [
+      "Es fiel mir schwer, Deutsch zu sprechen.",
+      "Es ist mir schwergefallen, Deutsch zu sprechen."
+     ],
+     "w": "Vergangenheit: es fiel mir schwer (Präteritum) oder es ist mir schwergefallen (Perfekt mit sein).",
+     "id": "fs9"
+    },
+    {
+     "x": "Leider … · pünktlich kommen",
+     "p": "Unfortunately it is hard for me to come on time on Tuesdays. (dienstags)",
+     "a": [
+      "Leider fällt es mir schwer, dienstags pünktlich zu kommen.",
+      "Leider fällt es mir dienstags schwer, pünktlich zu kommen."
+     ],
+     "w": "Leider = Platz 1, fällt = Platz 2, dann es mir.",
+     "f": 2,
+     "id": "fs10"
+    },
+    {
+     "x": "Weil … · Ich möchte den Kurs machen",
+     "p": "I would like to do the course because it is still hard for me to speak German.",
+     "a": [
+      "Ich möchte den Kurs machen, weil es mir noch schwerfällt, Deutsch zu sprechen."
+     ],
+     "w": "weil → Verb ans Ende. Dort schreibt man es zusammen: schwerfällt.",
+     "y": "ich habe eine schwierige Zeit Deutsch zu sprechen",
+     "f": 2,
+     "id": "fs11"
+    },
+    {
+     "x": "schwerfallen · still sitzen",
+     "p": "It is hard for my son to sit still.",
+     "a": [
+      "Es fällt meinem Sohn schwer, still zu sitzen.",
+      "Meinem Sohn fällt es schwer, still zu sitzen."
+     ],
+     "w": "der Sohn → Dativ meinem Sohn. Die Person steht im Dativ, auch als Nomen.",
+     "id": "fs12"
+    },
+    {
+     "x": "schwerfallen · formell mit Sie · Deutsch sprechen",
+     "p": "Is it hard for you to speak German?",
+     "a": [
+      "Fällt es Ihnen schwer, Deutsch zu sprechen?"
+     ],
+     "w": "Ja/Nein-Frage: Das Verb steht auf Platz 1. Sie → Dativ Ihnen (groß).",
+     "id": "fs13"
+    },
+    {
+     "x": "schwerfallen · das Sprechen",
+     "p": "Speaking is still hard for me.",
+     "a": [
+      "Das Sprechen fällt mir noch schwer.",
+      "Sprechen fällt mir noch schwer."
+     ],
+     "w": "Mit einem Nomen brauchst du kein es und kein zu: Das Sprechen ist das Subjekt.",
+     "id": "fs14"
+    }
+   ]
+  },
+  {
    "id": "p2",
    "mode": "start",
    "title": "Verb auf Platz 2",
@@ -397,7 +683,7 @@
    "id": "iq",
    "mode": "start",
    "title": "Höflich fragen",
-   "sub": "Können Sie mir sagen, wann …? ob …?",
+   "sub": "Können Sie mir sagen, …? Bescheid, ob …",
    "task": "Mach aus der Frage eine höfliche Frage. Beginne mit dem Satzanfang in Fett.",
    "rule": "<p>Höflich fragt man indirekt: <b>Können Sie mir sagen, … / Ich möchte wissen, …</b></p><p>W-Frage → das W-Wort bleibt. Ja/Nein-Frage → <b>ob</b>. Das Verb geht <b>ans Ende</b>.</p><p><i>Wann beginnt der Kurs? → Können Sie mir sagen, wann der Kurs <b>beginnt</b>?</i></p><p class=\"small\">Satzzeichen: Fragezeichen, wenn der Anfang eine Frage ist (Können Sie …?), sonst Punkt (Ich möchte wissen, … .)</p>",
    "items": [
@@ -491,6 +777,109 @@
      ],
      "w": "Ja/Nein-Frage → ob, gibt ans Ende.",
      "id": "iq10"
+    },
+    {
+     "p": "Passt mein Plan?",
+     "s": "Bitte geben Sie mir Bescheid,",
+     "a": [
+      "Bitte geben Sie mir Bescheid, ob mein Plan passt."
+     ],
+     "w": "whether = ob, nicht wenn. Komma davor, passt ans Ende.",
+     "y": "Bescheid wenn mein Plan moeglich ist",
+     "f": 3,
+     "id": "iq11"
+    },
+    {
+     "p": "Ist das Zimmer im März frei?",
+     "s": "Bitte geben Sie mir Bescheid,",
+     "a": [
+      "Bitte geben Sie mir Bescheid, ob das Zimmer im März frei ist."
+     ],
+     "w": "Ja/Nein-Frage → ob. ist ans Ende.",
+     "f": 2,
+     "id": "iq12"
+    },
+    {
+     "p": "Sind die Museen schon geöffnet?",
+     "s": "Können Sie mir sagen,",
+     "a": [
+      "Können Sie mir sagen, ob die Museen schon geöffnet sind?"
+     ],
+     "w": "Ja/Nein-Frage → ob. sind ans Ende.",
+     "id": "iq13"
+    }
+   ]
+  },
+  {
+   "id": "jf",
+   "mode": "fix",
+   "title": "Fragen: Verb zuerst",
+   "sub": "Kann ich …? Ist …? Gibt es …?",
+   "task": "In jedem Satz ist ein Fehler. Schreib den ganzen Satz richtig.",
+   "rule": "<p><b>Ja/Nein-Frage:</b> Das Verb steht ganz vorne. <i><b>Kann</b> ich außerdem die Gärten sehen?</i></p><p><b>W-Frage:</b> W-Wort, dann sofort das Verb. <i>Wann <b>beginnt</b> das Frühstück?</i></p><p class=\"small\">außerdem und auch stehen in der Frage nach dem Subjekt, nicht am Anfang.</p>",
+   "items": [
+    {
+     "p": "Außerdem kann ich die Gärten besuchen?",
+     "a": [
+      "Kann ich außerdem die Gärten besuchen?",
+      "Kann ich die Gärten außerdem besuchen?",
+      "Kann ich auch die Gärten besuchen?"
+     ],
+     "w": "Ja/Nein-Frage: kann steht auf Platz 1. außerdem kommt nach ich.",
+     "y": "Auesserdem kann ich die Gartens noch sehen?",
+     "f": 2,
+     "id": "jf1"
+    },
+    {
+     "p": "Das Museum ist im März geöffnet?",
+     "a": [
+      "Ist das Museum im März geöffnet?"
+     ],
+     "w": "Ja/Nein-Frage: ist steht auf Platz 1.",
+     "id": "jf2"
+    },
+    {
+     "p": "Ich kann mit dem Bus zum Hotel fahren?",
+     "a": [
+      "Kann ich mit dem Bus zum Hotel fahren?"
+     ],
+     "w": "Kann zuerst, dann ich. fahren bleibt am Ende.",
+     "id": "jf3"
+    },
+    {
+     "p": "Auch gibt es im Hotel Frühstück?",
+     "a": [
+      "Gibt es im Hotel auch Frühstück?",
+      "Gibt es auch im Hotel Frühstück?",
+      "Gibt es auch Frühstück im Hotel?"
+     ],
+     "w": "Gibt es … steht zuerst. auch kommt später.",
+     "id": "jf4"
+    },
+    {
+     "p": "Außerdem haben Sie einen Parkplatz?",
+     "a": [
+      "Haben Sie außerdem einen Parkplatz?",
+      "Haben Sie auch einen Parkplatz?"
+     ],
+     "w": "Haben zuerst, dann Sie, dann außerdem.",
+     "id": "jf5"
+    },
+    {
+     "p": "Wann das Frühstück beginnt?",
+     "a": [
+      "Wann beginnt das Frühstück?"
+     ],
+     "w": "Direkte W-Frage: Das Verb steht auf Platz 2. Am Ende steht es nur in der indirekten Frage.",
+     "id": "jf6"
+    },
+    {
+     "p": "Wie viel das Zimmer kostet?",
+     "a": [
+      "Wie viel kostet das Zimmer?"
+     ],
+     "w": "Wie viel = Platz 1, kostet = Platz 2.",
+     "id": "jf7"
     }
    ]
   },
@@ -608,6 +997,182 @@
      ],
      "w": "Wo hing er? → Dativ: die Tür → an der Tür.",
      "id": "pk13"
+    }
+   ]
+  },
+  {
+   "id": "fp",
+   "mode": "fix",
+   "title": "Feste Präpositionen",
+   "sub": "Fragen zu, Interesse an, warten auf …",
+   "task": "In jedem Satz ist ein Fehler. Schreib den ganzen Satz richtig.",
+   "rule": "<p>Diese Wörter haben immer dieselbe Präposition. Lern sie zusammen:</p><div class=\"gtable\"><div><b>+ Dativ</b><br>Fragen <b>zu</b><br>Interesse <b>an</b><br>teilnehmen <b>an</b></div><div><b>+ Akkusativ</b><br>warten <b>auf</b> · sich freuen <b>auf</b><br>sich interessieren <b>für</b><br>bitten <b>um</b> · traurig <b>über</b></div></div>",
+   "items": [
+    {
+     "p": "Ich habe noch Fragen über dem Hotel.",
+     "a": [
+      "Ich habe noch Fragen zum Hotel.",
+      "Ich habe noch Fragen zu dem Hotel."
+     ],
+     "w": "Fragen zu + Dativ: das Hotel → zum Hotel.",
+     "y": "Fragen ueber dem Ort",
+     "f": 2,
+     "id": "fp1"
+    },
+    {
+     "p": "Ich habe eine Frage für dem Preis.",
+     "a": [
+      "Ich habe eine Frage zum Preis.",
+      "Ich habe eine Frage zu dem Preis."
+     ],
+     "w": "eine Frage zu + Dativ: der Preis → zum Preis.",
+     "id": "fp2"
+    },
+    {
+     "p": "Ich bin nicht traurig über den Nachricht.",
+     "a": [
+      "Ich bin nicht traurig über die Nachricht."
+     ],
+     "w": "traurig über + Akkusativ. Es heißt die Nachricht, also über die Nachricht.",
+     "y": "ueber den Nachricht",
+     "id": "fp3"
+    },
+    {
+     "p": "Ich habe Interesse in dem Deutschkurs.",
+     "a": [
+      "Ich habe Interesse an dem Deutschkurs.",
+      "Ich habe Interesse am Deutschkurs."
+     ],
+     "w": "Interesse an + Dativ: an dem → am Deutschkurs.",
+     "y": "Interessa im Deutschkurs",
+     "f": 2,
+     "id": "fp4"
+    },
+    {
+     "p": "Ich warte für Ihre Antwort.",
+     "a": [
+      "Ich warte auf Ihre Antwort."
+     ],
+     "w": "warten auf + Akkusativ, nicht für.",
+     "id": "fp5"
+    },
+    {
+     "p": "Ich interessiere mich in das Angebot.",
+     "a": [
+      "Ich interessiere mich für das Angebot."
+     ],
+     "w": "sich interessieren für + Akkusativ.",
+     "id": "fp6"
+    },
+    {
+     "p": "Ich nehme gern in dem Ausflug teil.",
+     "a": [
+      "Ich nehme gern an dem Ausflug teil.",
+      "Ich nehme gern am Ausflug teil."
+     ],
+     "w": "teilnehmen an + Dativ: an dem → am Ausflug.",
+     "id": "fp7"
+    },
+    {
+     "p": "Ich möchte Sie für einen neuen Termin bitten.",
+     "a": [
+      "Ich möchte Sie um einen neuen Termin bitten."
+     ],
+     "w": "bitten um + Akkusativ.",
+     "id": "fp8"
+    }
+   ]
+  },
+  {
+   "id": "dv",
+   "mode": "fix",
+   "title": "Wem? mir, dir, Ihnen",
+   "sub": "schreiben, helfen, danken + Dativ",
+   "task": "In jedem Satz ist ein Fehler. Schreib den ganzen Satz richtig.",
+   "rule": "<p>Bei diesen Verben steht die Person im <b>Dativ</b> (Wem?): <b>schreiben, helfen, danken, antworten, schicken, gefallen, passen</b>.</p><p>mir · dir · ihm · ihr · uns · euch · <b>Ihnen</b></p><p><i>Ich schreibe <b>Ihnen</b>. Können Sie <b>mir</b> helfen?</i></p><p class=\"small\">Aber mit Akkusativ: <b>anrufen</b> und <b>fragen</b> → Ich rufe <b>Sie</b> an. Ich frage <b>Sie</b>.</p>",
+   "items": [
+    {
+     "p": "Ich schreibe Sie wegen meiner Reise.",
+     "a": [
+      "Ich schreibe Ihnen wegen meiner Reise."
+     ],
+     "w": "Wem schreibe ich? → Dativ: Ihnen.",
+     "y": "ich schreibe Sie",
+     "f": 3,
+     "id": "dv1"
+    },
+    {
+     "p": "Ich schreibe dich morgen eine E-Mail.",
+     "a": [
+      "Ich schreibe dir morgen eine E-Mail."
+     ],
+     "w": "Die Person im Dativ (dir), die Sache im Akkusativ (eine E-Mail).",
+     "f": 2,
+     "id": "dv2"
+    },
+    {
+     "p": "Können Sie mich bitte helfen?",
+     "a": [
+      "Können Sie mir bitte helfen?"
+     ],
+     "w": "helfen + Dativ: mir.",
+     "id": "dv3"
+    },
+    {
+     "p": "Ich danke Sie für die schnelle Antwort.",
+     "a": [
+      "Ich danke Ihnen für die schnelle Antwort."
+     ],
+     "w": "danken + Dativ: Ihnen.",
+     "id": "dv4"
+    },
+    {
+     "p": "Bitte antworten Sie mich bis Freitag.",
+     "a": [
+      "Bitte antworten Sie mir bis Freitag."
+     ],
+     "w": "antworten + Dativ: mir. Sie ist hier das Subjekt.",
+     "id": "dv5"
+    },
+    {
+     "p": "Das Zimmer gefällt mich sehr gut.",
+     "a": [
+      "Das Zimmer gefällt mir sehr gut."
+     ],
+     "w": "gefallen + Dativ: mir.",
+     "id": "dv6"
+    },
+    {
+     "p": "Passt Sie der Termin am Montag?",
+     "a": [
+      "Passt Ihnen der Termin am Montag?"
+     ],
+     "w": "passen + Dativ: Ihnen. Das Subjekt ist der Termin.",
+     "id": "dv7"
+    },
+    {
+     "p": "Ich schicke Sie morgen das Formular.",
+     "a": [
+      "Ich schicke Ihnen morgen das Formular."
+     ],
+     "w": "Wem? → Ihnen (Dativ). Was? → das Formular (Akkusativ).",
+     "id": "dv8"
+    },
+    {
+     "p": "Ich rufe Ihnen morgen an.",
+     "a": [
+      "Ich rufe Sie morgen an."
+     ],
+     "w": "Achtung: anrufen + Akkusativ → Sie.",
+     "id": "dv9"
+    },
+    {
+     "p": "Ich möchte Ihnen etwas fragen.",
+     "a": [
+      "Ich möchte Sie etwas fragen."
+     ],
+     "w": "Achtung: fragen + Akkusativ → Sie.",
+     "id": "dv10"
     }
    ]
   },
@@ -736,6 +1301,84 @@
      ],
      "w": "wünschen mit ü.",
      "id": "gs14"
+    }
+   ]
+  },
+  {
+   "id": "pl",
+   "mode": "fix",
+   "title": "Plural",
+   "sub": "Museen, Gärten, Züge …",
+   "task": "In jedem Satz ist ein Plural falsch. Schreib den ganzen Satz richtig.",
+   "rule": "<p>Nur wenige Nomen haben -s im Plural (Hotels, Autos, Handys). Lern den Plural immer mit dem Nomen.</p><div class=\"gtable\"><div>-um → <b>-en</b>: Museen<br>-er/-en: oft gleich: Zimmer<br>+ Umlaut: G<b>ä</b>rten</div><div>-e: Tage, Z<b>ü</b>ge, Freunde<br>-er: Kinder, H<b>ä</b>user<br>-n: Frage<b>n</b>, Woche<b>n</b></div></div>",
+   "items": [
+    {
+     "p": "Sind die Museos im März geöffnet?",
+     "a": [
+      "Sind die Museen im März geöffnet?"
+     ],
+     "w": "das Museum → die Museen.",
+     "y": "Museos",
+     "f": 2,
+     "id": "pl1"
+    },
+    {
+     "p": "Ich möchte die Gartens sehen.",
+     "a": [
+      "Ich möchte die Gärten sehen."
+     ],
+     "w": "der Garten → die Gärten. Nur der Umlaut ändert sich.",
+     "y": "Gartens",
+     "f": 2,
+     "id": "pl2"
+    },
+    {
+     "p": "Wir brauchen zwei Zimmers.",
+     "a": [
+      "Wir brauchen zwei Zimmer."
+     ],
+     "w": "das Zimmer → die Zimmer. Der Plural ist gleich.",
+     "id": "pl3"
+    },
+    {
+     "p": "Wir kommen mit drei Kinds.",
+     "a": [
+      "Wir kommen mit drei Kindern."
+     ],
+     "w": "das Kind → die Kinder. Nach mit steht Dativ Plural mit -n: Kindern.",
+     "id": "pl4"
+    },
+    {
+     "p": "Die Zugs fahren jede Stunde.",
+     "a": [
+      "Die Züge fahren jede Stunde."
+     ],
+     "w": "der Zug → die Züge.",
+     "id": "pl5"
+    },
+    {
+     "p": "Ich habe noch zwei Frage.",
+     "a": [
+      "Ich habe noch zwei Fragen."
+     ],
+     "w": "die Frage → die Fragen.",
+     "id": "pl6"
+    },
+    {
+     "p": "Die Hauses in der Altstadt sind sehr schön.",
+     "a": [
+      "Die Häuser in der Altstadt sind sehr schön."
+     ],
+     "w": "das Haus → die Häuser.",
+     "id": "pl7"
+    },
+    {
+     "p": "Am Wochenende besuchen mich zwei Freunden.",
+     "a": [
+      "Am Wochenende besuchen mich zwei Freunde."
+     ],
+     "w": "der Freund → die Freunde. -n kommt nur im Dativ dazu (mit Freunden).",
+     "id": "pl8"
     }
    ]
   },
@@ -1057,6 +1700,103 @@
      ],
      "w": "Für Freunde: Viele Grüße oder Liebe Grüße.",
      "id": "bb18"
+    }
+   ]
+  },
+  {
+   "id": "ab",
+   "mode": "en",
+   "title": "Ankommen, bleiben, abreisen",
+   "sub": "Wann, wie und wie lange?",
+   "task": "Schreib den Satz auf Deutsch. Die Wörter oben helfen dir.",
+   "rule": "<p><b>ankommen</b> passiert einmal: <i>Ich komme <b>am</b> 1. März <b>an</b>.</i></p><p><b>bleiben</b> dauert: <i>Ich bleibe <b>vom</b> 1. <b>bis zum</b> 7. März.</i></p><p><b>Wie?</b> mit dem Zug, mit dem Auto · <b>Wann genau?</b> gegen 15 Uhr</p><p class=\"small\">Fragt der Brief nach deiner Anreise? Dann schreib immer beides: wie du kommst und wann du ankommst.</p>",
+   "items": [
+    {
+     "x": "bleiben · 1.–7. März",
+     "p": "I would like to stay from the 1st to the 7th of March.",
+     "a": [
+      "Ich möchte vom 1. bis zum 7. März bleiben.",
+      "Ich möchte vom 1. bis 7. März bleiben.",
+      "Ich möchte vom 1. März bis zum 7. März bleiben.",
+      "Ich würde gern vom 1. bis zum 7. März bleiben.",
+      "Ich würde gerne vom 1. bis zum 7. März bleiben."
+     ],
+     "w": "Ein Zeitraum: vom … bis zum … + bleiben, nicht ankommen.",
+     "y": "ab 1. Maerz und bis 7. Maerz ankommen",
+     "f": 3,
+     "id": "ab1"
+    },
+    {
+     "x": "ankommen · 1. März",
+     "p": "I arrive on the 1st of March.",
+     "a": [
+      "Ich komme am 1. März an."
+     ],
+     "w": "Ein Tag: am. ankommen ist trennbar: komme … an.",
+     "id": "ab2"
+    },
+    {
+     "x": "kommen · der Zug",
+     "p": "I'm coming by train.",
+     "a": [
+      "Ich komme mit dem Zug."
+     ],
+     "w": "Wie? → mit + Dativ: mit dem Zug.",
+     "id": "ab3"
+    },
+    {
+     "x": "ankommen · 15 Uhr",
+     "p": "I arrive at around 3 p.m.",
+     "a": [
+      "Ich komme gegen 15 Uhr an.",
+      "Ich komme um etwa 15 Uhr an.",
+      "Ich komme ungefähr um 15 Uhr an."
+     ],
+     "w": "gegen 15 Uhr = ungefähr. an steht am Ende.",
+     "id": "ab4"
+    },
+    {
+     "x": "anreisen · der Zug · ankommen · 15 Uhr",
+     "p": "I'm travelling there by train and arriving at around 3 p.m.",
+     "a": [
+      "Ich reise mit dem Zug an und komme gegen 15 Uhr an.",
+      "Ich reise mit dem Zug an und komme um etwa 15 Uhr an."
+     ],
+     "w": "Ein Satz für den ganzen Punkt: wie (mit dem Zug) und wann (gegen 15 Uhr).",
+     "f": 2,
+     "id": "ab5"
+    },
+    {
+     "x": "bleiben · eine Woche",
+     "p": "I'm staying for one week.",
+     "a": [
+      "Ich bleibe eine Woche.",
+      "Ich bleibe für eine Woche."
+     ],
+     "w": "Dauer im Akkusativ: eine Woche, meist ohne für.",
+     "id": "ab6"
+    },
+    {
+     "x": "verschieben · März",
+     "p": "I would like to postpone my trip to March.",
+     "a": [
+      "Ich möchte meine Reise auf März verschieben.",
+      "Ich möchte meine Reise auf den März verschieben.",
+      "Ich möchte meine Reise gern auf März verschieben.",
+      "Ich würde meine Reise gern auf März verschieben.",
+      "Ich würde gern meine Reise auf März verschieben."
+     ],
+     "w": "verschieben auf + Akkusativ.",
+     "id": "ab7"
+    },
+    {
+     "x": "abreisen · 7. März",
+     "p": "I leave on the 7th of March.",
+     "a": [
+      "Ich reise am 7. März ab."
+     ],
+     "w": "abreisen ist trennbar: reise … ab.",
+     "id": "ab8"
     }
    ]
   }
