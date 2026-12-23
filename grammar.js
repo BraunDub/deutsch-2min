@@ -146,8 +146,8 @@ BANK_TOPICS.forEach(([id, title, sub, lv, rule]) => TOPICS.push({
 
 /* Meine Fehler: Braun's own slips from graded telc letters (data/grammar.json → fehler).
    Weighted pick: unseen 3, each miss adds weight, each right answer lowers it, so weak spots come back most. */
-function fehlerPick(excludeId) {
-  const L = G().fehler || [], st = S.fe || {};
+function fehlerPick(excludeId, L = G().fehler || []) {
+  const st = S.fe || {};
   const w = x => { const s = st[x.id]; return s ? (1 + 3 * s.miss) / (1 + s.ok) : 3; };
   const pool = L.length > 1 ? L.filter(x => x.id !== excludeId) : L;
   let r = Math.random() * pool.reduce((a, x) => a + w(x), 0);
@@ -173,6 +173,24 @@ TOPICS.unshift({
     const why = esc(x.w) + yourSlip(x);
     if (x.s && Math.random() < 0.5) return { order: { m: x.m, c: x.conj, s: x.s, en: x.en }, a: x.s.join(' '), why, src: x, fe: true };
     return { mc: x.o, html: x.t, tag: x.c, a: x.o[0], exact: true, why, src: x, fe: true };
+  }
+});
+
+/* Wortbank: the small words of Sprachbausteine Teil 2 that Braun mixes up (data/grammar.json → wortbank).
+   Same weighting and stats as Meine Fehler (S.fe, ids wb…). */
+const WORTBANK_RULE = `<p><b>1. Look at the verb after the gap.</b></p><div class="gtable"><div>Verb at the end:<br><b>weil, dass, ob, wenn, falls, sobald, damit</b></div><div>Normal order (verb 2nd):<br><b>denn, aber, und</b></div></div>
+  <p><b>2. damit or daran?</b> <b>damit</b> + subject … verb = <i>so that</i>. <b>daran, darauf, dafür</b> belong to a verb: denken <b>an</b> → <b>daran</b>, sich freuen <b>auf</b> → <b>darauf</b>, sich interessieren <b>für</b> → <b>dafür</b>.</p>
+  <p class="small">Exception: with <i>anfangen mit</i> and <i>einverstanden mit</i>, damit is a da-word too (= with it).</p>
+  <p><b>3. ob, dass or falls?</b> <b>ob</b> = whether · <b>dass</b> = that (Es ist möglich, <b>dass</b> …) · <b>falls / wenn</b> = if, in case</p>
+  <p><b>4. bei or mit?</b> <b>bei</b> + situation (bei Fragen, bei Regen) · <b>mit</b> + person or tool (mit Ihnen, mit Karte)</p>
+  <button class="btn" data-start="telc:sb2m" style="margin-top:8px;padding:10px">Mini-Texte mit Wortbank üben</button>`;
+TOPICS.splice(1, 0, {
+  id: 'wortbank', lv: 'B1', title: 'Wortbank (Sprachbausteine 2)', sub: 'damit oder daran? denn oder weil? ob oder falls?',
+  rule: WORTBANK_RULE,
+  gen() {
+    const last = drillState && drillState.it && drillState.it.src;
+    const x = fehlerPick(last && last.id, G().wortbank);
+    return { mc: x.o, html: esc(x.t), tag: x.c, a: x.o[0], exact: true, why: esc(x.w), src: x, fe: true };
   }
 });
 

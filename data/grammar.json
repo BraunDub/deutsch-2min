@@ -2952,5 +2952,415 @@
 "y": "(no questions for point 4)",
 "id": "f78"
 }
+],
+"wortbank": [
+{
+"id": "wb1",
+"c": "damit oder daran, darauf …",
+"t": "Ich schreibe Ihnen heute, ___ Sie genug Zeit für die Planung haben.",
+"o": [
+"damit",
+"daran",
+"dafür",
+"darauf"
+],
+"w": "damit = so that. It gives a purpose and sends the verb to the end: … haben."
+},
+{
+"id": "wb2",
+"c": "damit oder daran, darauf …",
+"t": "Bitte denken Sie ___, Ihren Ausweis mitzubringen.",
+"o": [
+"daran",
+"damit",
+"darauf",
+"dafür"
+],
+"w": "denken an → daran. The da-word points forward to the zu-clause."
+},
+{
+"id": "wb3",
+"c": "damit oder daran, darauf …",
+"t": "Ich freue mich schon ___, Sie bald kennenzulernen.",
+"o": [
+"darauf",
+"damit",
+"daran",
+"darum"
+],
+"w": "sich freuen auf (something in the future) → darauf."
+},
+{
+"id": "wb4",
+"c": "damit oder daran, darauf …",
+"t": "Ich interessiere mich ___, wie die Prüfung abläuft.",
+"o": [
+"dafür",
+"damit",
+"daran",
+"darauf"
+],
+"w": "sich interessieren für → dafür. The verb decides the preposition."
+},
+{
+"id": "wb5",
+"c": "damit oder daran, darauf …",
+"t": "Sprechen Sie bitte lauter, ___ alle Sie verstehen.",
+"o": [
+"damit",
+"daran",
+"dafür",
+"darauf"
+],
+"w": "Purpose (so that everyone understands) → damit, verb at the end."
+},
+{
+"id": "wb6",
+"c": "damit oder daran, darauf …",
+"t": "Meine Kinder warten ___, dass die Ferien beginnen.",
+"o": [
+"darauf",
+"damit",
+"daran",
+"dafür"
+],
+"w": "warten auf → darauf."
+},
+{
+"id": "wb7",
+"c": "damit oder daran, darauf …",
+"t": "Ich habe Ihren Vorschlag gelesen und bin ___ einverstanden.",
+"o": [
+"damit",
+"daran",
+"darauf",
+"dafür"
+],
+"w": "Here damit is a da-word: einverstanden mit → damit (= with it). No new clause follows it."
+},
+{
+"id": "wb8",
+"c": "damit oder daran, darauf …",
+"t": "Erinnern Sie mich bitte ___, dass ich morgen einen Termin habe.",
+"o": [
+"daran",
+"damit",
+"darauf",
+"dafür"
+],
+"w": "erinnern an → daran."
+},
+{
+"id": "wb9",
+"c": "damit oder daran, darauf …",
+"t": "Ich habe mich ___ geärgert, dass der Zug zu spät war.",
+"o": [
+"darüber",
+"damit",
+"daran",
+"darauf"
+],
+"w": "sich ärgern über → darüber."
+},
+{
+"id": "wb10",
+"c": "damit oder daran, darauf …",
+"t": "Ich stelle den Wecker auf sechs Uhr, ___ ich pünktlich bin.",
+"o": [
+"damit",
+"daran",
+"dafür",
+"darauf"
+],
+"w": "Purpose (so that I am on time) → damit + verb at the end."
+},
+{
+"id": "wb11",
+"c": "damit oder daran, darauf …",
+"t": "Wir bitten Sie ___, im Treppenhaus leise zu sein.",
+"o": [
+"darum",
+"damit",
+"daran",
+"dafür"
+],
+"w": "bitten um → darum."
+},
+{
+"id": "wb12",
+"c": "damit oder daran, darauf …",
+"t": "Morgen fangen wir ___ an, die Wohnung zu streichen.",
+"o": [
+"damit",
+"daran",
+"darauf",
+"dafür"
+],
+"w": "anfangen mit → damit. This damit means \"with it\", not \"so that\"."
+},
+{
+"id": "wb13",
+"c": "denn, weil, sobald …",
+"t": "Ich komme später, ___ mein Zug hat Verspätung.",
+"o": [
+"denn",
+"weil",
+"obwohl",
+"dass"
+],
+"w": "Look at the verb: hat is in its normal place (position 2), so denn. weil would need … Verspätung hat."
+},
+{
+"id": "wb14",
+"c": "denn, weil, sobald …",
+"t": "Ich komme später, ___ mein Zug Verspätung hat.",
+"o": [
+"weil",
+"denn",
+"deshalb",
+"trotzdem"
+],
+"w": "The verb hat is at the end, so weil. After denn the word order stays normal."
+},
+{
+"id": "wb15",
+"c": "denn, weil, sobald …",
+"t": "Wir bleiben zu Hause, ___ das Wetter ist schlecht.",
+"o": [
+"denn",
+"weil",
+"wenn",
+"dass"
+],
+"w": "ist is in position 2 → denn. All the others send the verb to the end."
+},
+{
+"id": "wb16",
+"c": "denn, weil, sobald …",
+"t": "Ich rufe Sie an, ___ ich zu Hause bin.",
+"o": [
+"sobald",
+"denn",
+"deshalb",
+"trotzdem"
+],
+"w": "sobald = as soon as, verb at the end (bin). denn would need: denn ich bin zu Hause."
+},
+{
+"id": "wb17",
+"c": "denn, weil, sobald …",
+"t": "Sie bekommen den Schlüssel, ___ Sie den Vertrag unterschrieben haben.",
+"o": [
+"sobald",
+"denn",
+"ob",
+"deshalb"
+],
+"w": "as soon as you have signed → sobald, verb at the end."
+},
+{
+"id": "wb18",
+"c": "denn, weil, sobald …",
+"t": "Mein Kind ist krank, ___ bleibe ich heute zu Hause.",
+"o": [
+"deshalb",
+"denn",
+"weil",
+"damit"
+],
+"w": "The verb bleibe comes straight after the gap → deshalb takes position 1."
+},
+{
+"id": "wb19",
+"c": "denn, weil, sobald …",
+"t": "Ich lerne jeden Tag, ___ ich möchte die Prüfung bestehen.",
+"o": [
+"denn",
+"weil",
+"damit",
+"dass"
+],
+"w": "möchte is in position 2 → denn. weil and damit need the verb at the end."
+},
+{
+"id": "wb20",
+"c": "denn, weil, sobald …",
+"t": "___ Sie noch Fragen haben, rufen Sie uns bitte an.",
+"o": [
+"Falls",
+"Denn",
+"Ob",
+"Deshalb"
+],
+"w": "in case / if → Falls. denn can never start a sentence like this."
+},
+{
+"id": "wb21",
+"c": "ob, dass oder falls",
+"t": "Wäre es möglich, ___ ich einen anderen Termin bekomme?",
+"o": [
+"dass",
+"ob",
+"falls",
+"denn"
+],
+"w": "Wäre es möglich, dass … is a fixed pair. The yes/no question is already in Wäre es möglich?, so no ob."
+},
+{
+"id": "wb22",
+"c": "ob, dass oder falls",
+"t": "Ist es möglich, ___ wir schon um neun Uhr kommen?",
+"o": [
+"dass",
+"ob",
+"denn",
+"damit"
+],
+"w": "Es ist möglich, dass … It names the thing that is possible."
+},
+{
+"id": "wb23",
+"c": "ob, dass oder falls",
+"t": "___ das nicht möglich ist, hätte ich gern mein Geld zurück.",
+"o": [
+"Falls",
+"Ob",
+"Dass",
+"Denn"
+],
+"w": "A condition (if = in case) → Falls or Wenn. ob only means whether."
+},
+{
+"id": "wb24",
+"c": "ob, dass oder falls",
+"t": "Ich weiß nicht, ___ das Konzert stattfindet.",
+"o": [
+"ob",
+"falls",
+"denn",
+"damit"
+],
+"w": "whether → ob. Test: if \"whether\" works in English, use ob."
+},
+{
+"id": "wb25",
+"c": "ob, dass oder falls",
+"t": "Ich möchte fragen, ___ der Kurs noch freie Plätze hat.",
+"o": [
+"ob",
+"falls",
+"dass",
+"damit"
+],
+"w": "fragen, ob … = to ask whether."
+},
+{
+"id": "wb26",
+"c": "ob, dass oder falls",
+"t": "Ich hoffe, ___ Sie eine Lösung finden.",
+"o": [
+"dass",
+"ob",
+"damit",
+"falls"
+],
+"w": "hoffen, dass … It is a statement, not a yes/no question."
+},
+{
+"id": "wb27",
+"c": "ob, dass oder falls",
+"t": "___ es morgen regnet, findet das Fest in der Halle statt.",
+"o": [
+"Wenn",
+"Ob",
+"Dass",
+"Denn"
+],
+"w": "A condition → Wenn (or Falls)."
+},
+{
+"id": "wb28",
+"c": "ob, dass oder falls",
+"t": "Können Sie mir sagen, ___ es noch Karten gibt?",
+"o": [
+"ob",
+"falls",
+"damit",
+"denn"
+],
+"w": "A yes/no question inside another question → ob."
+},
+{
+"id": "wb29",
+"c": "bei oder mit",
+"t": "___ Problemen mit der Heizung rufen Sie bitte den Hausmeister an.",
+"o": [
+"Bei",
+"Mit",
+"Auf",
+"Für"
+],
+"w": "bei + situation = in case of: bei Problemen, bei Fragen, bei Regen."
+},
+{
+"id": "wb30",
+"c": "bei oder mit",
+"t": "___ schlechtem Wetter findet das Fest in der Halle statt.",
+"o": [
+"Bei",
+"Mit",
+"Für",
+"Seit"
+],
+"w": "bei + situation: bei schlechtem Wetter = if the weather is bad."
+},
+{
+"id": "wb31",
+"c": "bei oder mit",
+"t": "Zeigen Sie ___ der Anmeldung bitte Ihren Ausweis.",
+"o": [
+"bei",
+"mit",
+"aus",
+"seit"
+],
+"w": "bei + event = during / when registering: bei der Anmeldung, bei einem Umzug."
+},
+{
+"id": "wb32",
+"c": "bei oder mit",
+"t": "Sie bezahlen am besten ___ Karte.",
+"o": [
+"mit",
+"bei",
+"von",
+"für"
+],
+"w": "mit = the tool or means: mit Karte, mit dem Bus."
+},
+{
+"id": "wb33",
+"c": "bei oder mit",
+"t": "Ich möchte gern persönlich ___ Ihnen sprechen.",
+"o": [
+"mit",
+"bei",
+"an",
+"zu"
+],
+"w": "sprechen mit + person."
+},
+{
+"id": "wb34",
+"c": "bei oder mit",
+"t": "Meine Schwester arbeitet ___ einer großen Firma.",
+"o": [
+"bei",
+"mit",
+"zu",
+"an"
+],
+"w": "arbeiten bei + company or person."
+}
 ]
 }

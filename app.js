@@ -193,7 +193,11 @@ function buildMix() {
   choose(decodePool(), 1, x => x.k).forEach(c => q.push({ t: 'decode', c }));
   const lidLeft = Math.max(1, Math.min(2, 5 - ((S.days[today()] || {}).lid || 0)));
   lidPick(lidLeft).forEach(c => q.push({ t: 'lid', c })); // continues where the lessons left off
-  if ((DATA.grammar.fehler || []).length) q.push({ t: 'fe', c: fehlerPick() }); // one of Braun's own letter mistakes per mix
+  // one of Braun's own letter mistakes per mix, or in every second mix a Wortbank sentence (Sprachbausteine 2)
+  S.feMix = (S.feMix || 0) + 1; save();
+  const wb = DATA.grammar.wortbank || [];
+  if (wb.length && S.feMix % 2) q.push({ t: 'fe', c: { ...fehlerPick(null, wb), tag: 'Wortbank' } });
+  else if ((DATA.grammar.fehler || []).length) q.push({ t: 'fe', c: fehlerPick() });
   if (sdSets().length) q.push({ t: 'sd', c: sdPick() }); // one short typed sentence (Mini-Schreiben) per mix
   const sk = nextSkill(); q.push(skillItem(sk));
   return q;
@@ -277,6 +281,7 @@ function home() {
       <button class="tile" data-go="exam"><b>🎯 telc B1</b><span>Lesen, Sprachbausteine, Hören, Brief, Sprechen im Prüfungsformat</span></button>
       <button class="tile" data-go="lid"><b>Leben in Deutschland</b><span>Lektionen + Fragen · ${lidDone}/${lidAll.length} beantwortet</span></button>
       <button class="tile" data-go="fehler"><b>✍️ Meine Fehler</b><span>${(DATA.grammar.fehler || []).length} Sätze aus deinen Briefen · ${fehlerWeak()} noch schwach</span></button>
+      <button class="tile" data-go="wortbank"><b>🧩 Wortbank</b><span>damit, daran, denn, ob … für Sprachbausteine 2</span></button>
       <button class="tile" data-go="schreib"><b>✏️ Mini-Schreiben</b><span>5 kurze Sätze zu einem Muster${sdWeakCount() ? ` · ${sdWeakCount()} noch schwach` : ''}</span></button>
       <button class="tile" data-go="grammar"><b>Grammatik-Training</b><span>Ein Thema, so lange du willst</span></button>
     </div>
@@ -427,7 +432,7 @@ function vTq(c) {
 
 /* --- Meine Fehler (one item in the mix) --- */
 function vFe(c) {
-  mc({ tag: `Meine Fehler · ${c.c}`, head: `<p class="sentence" style="font-size:19px">${c.t.replace(/___/g, '<b>_____</b>')}</p>`, options: c.o, answer: 0,
+  mc({ tag: `${c.tag || 'Meine Fehler'} · ${c.c}`, head: `<p class="sentence" style="font-size:19px">${c.t.replace(/___/g, '<b>_____</b>')}</p>`, options: c.o, answer: 0,
     after: `<p class="small" style="margin-top:8px">${esc(c.w)}</p>${yourSlip(c)}`, onDone: ok => { fehlerRecord(c.id, ok); next(ok); } });
 }
 
@@ -899,7 +904,7 @@ function countdownRow() {
 /* --- B1-Prüfung: telc Deutsch B1, the exam Braun is booked for --- */
 const EXAM = [
   { k: 'telc:lesen', t: 'Leseverstehen', time: '90 Min. (mit Sprachbausteinen) · 75 Punkte', parts: ['Teil 1: 5 kurze Texte, 10 Überschriften zuordnen', 'Teil 2: ein längerer Zeitungstext, 5 × a/b/c', 'Teil 3: 10 Situationen, 12 Anzeigen zuordnen (x = keine passt)'] },
-  { k: 'telc:sb', t: 'Sprachbausteine', time: '30 Punkte', parts: ['Teil 1: Brief mit 10 Lücken, je a/b/c', 'Teil 2: Text mit 10 Lücken, 15 Wörter zur Auswahl'] },
+  { k: 'telc:sb', t: 'Sprachbausteine', time: '30 Punkte', parts: ['Teil 1: Brief mit 10 Lücken, je a/b/c', 'Teil 2: Text mit 10 Lücken, 15 Wörter zur Auswahl'], more: '<button class="btn ghost" data-go="wortbank" style="margin-top:8px;padding:12px">🧩 Wortbank: einzelne Sätze</button><button class="btn ghost" data-start="telc:sb2m" style="margin-top:8px;padding:12px">🧩 Wortbank: 2 Mini-Texte</button>' },
   { k: 'telc:hoeren', t: 'Hörverstehen', time: 'ca. 30 Min. · 75 Punkte', parts: ['Teil 1: 5 kurze Aussagen, richtig/falsch, nur einmal hören', 'Teil 2: ein Interview, 10 × richtig/falsch, zweimal', 'Teil 3: 5 Ansagen und Nachrichten, richtig/falsch, zweimal'] },
   { k: 'test:tb', t: 'Schriftlicher Ausdruck', time: '30 Min. · 45 Punkte', parts: ['Ein Brief oder eine E-Mail mit 4 Leitpunkten, mindestens ca. 100 Wörter', 'Punkte: Leitpunkte 15, Aufbau 10, Wortschatz 10, Grammatik 10'] },
   { k: 'test:ts', t: 'Mündliche Prüfung', time: 'ca. 15 Min. zu zweit + 20 Min. Vorbereitung · 75 Punkte', parts: ['Teil 1: Kontaktaufnahme (sich kennenlernen)', 'Teil 2: Gespräch über ein Thema (kurzer Text, Meinung, Erfahrung)', 'Teil 3: gemeinsam etwas planen'] }
@@ -914,7 +919,7 @@ function examView() {
     <div class="stack">${EXAM.map(m => `<div class="tile" style="min-height:0">
       <b>${m.t} <span class="muted small">· ${m.time}</span></b>
       ${m.parts.map(p => `<span>${esc(p)}</span>`).join('')}
-      <button class="btn" data-start="${m.k}" style="margin-top:10px;padding:12px">${m.t} üben</button></div>`).join('')}</div>
+      <button class="btn" data-start="${m.k}" style="margin-top:10px;padding:12px">${m.t} üben</button>${m.more || ''}</div>`).join('')}</div>
     <button class="btn primary" data-go="tests" style="margin-top:12px">📝 Probetests mit Ergebnis</button>
     <h2>Was du dafür brauchst</h2>
     <div class="statline"><span>B1-Wörter (Wortliste + Kurs)</span><span>${sure} von ${words.length} sicher</span></div>
@@ -927,9 +932,10 @@ function examView() {
 const TELC_MODS = {
   lesen: { t: 'Leseverstehen', ks: ['lesen1', 'lesen2', 'lesen3'], time: '90 Min. mit Sprachbausteinen', pts: 75 },
   sb: { t: 'Sprachbausteine', ks: ['sb1', 'sb2'], time: 'in den 90 Min. Lesen', pts: 30 },
+  sb2m: { t: 'Wortbank-Mini', ks: ['sb2m', 'sb2m'], time: '2 kurze Texte', pts: 15 }, // training only, not part of the exam
   hoeren: { t: 'Hörverstehen', ks: ['hoeren1', 'hoeren2', 'hoeren3'], time: 'ca. 30 Min.', pts: 75 }
 };
-const TELC_QUICK = ['lesen2', 'sb1', 'hoeren1', 'hoeren3']; // short enough for the daily mix
+const TELC_QUICK = ['lesen2', 'sb1', 'sb2m', 'hoeren1', 'hoeren3']; // short enough for the daily mix
 function telcPart(k) {
   const list = DATA.telc.parts.map((c, i) => ({ c, i })).filter(x => x.c.k === k);
   if (!list.length) return null;
@@ -959,7 +965,7 @@ function vTelc(c) {
         <details class="ttr" style="display:none;background:var(--card2)"><summary class="small">Transkript</summary>${cl.lines.map(l => `<p class="small"><b>${esc(l.sp)}:</b> ${esc(l.t)}</p>`).join('')}</details></div>`).join('')
     : `${c.text ? `<div style="font-size:16px;background:var(--card2);padding:12px 14px;border-radius:14px;margin-top:10px">${nl2p(c.text)}</div>` : ''}
        ${c.opts && !c.text ? `<div style="font-size:15px;background:var(--card2);padding:12px 14px;border-radius:14px;margin-top:10px">${c.opts.map(o => `<p style="margin:3px 0">${esc(o)}</p>`).join('')}</div>` : ''}
-       ${c.opts && c.text && c.k === 'sb2' ? `<p class="small muted" style="margin-top:10px">${c.opts.map(esc).join(' · ')}</p>` : ''}
+       ${c.opts && c.text && c.k.startsWith('sb2') ? `<p class="small muted" style="margin-top:10px">${c.opts.map(esc).join(' · ')}</p>` : ''}
        ${items.map(itemHtml).join('')}`;
   $app.innerHTML = frame(`<div class="body" style="justify-content:flex-start">
     <p class="small muted">${esc(c.intro)} ${c.plays ? `In der Prüfung hörst du jeden Text <b>${c.plays === 1 ? 'nur einmal' : 'zweimal'}</b>.` : ''}</p>
@@ -978,12 +984,13 @@ function vTelc(c) {
       const right = v !== undefined && v !== '' && +v === it.a; if (right) ok++;
       const ans = it.o ? (it.o.length > 2 ? 'abc'[it.a] + ') ' : '') + it.o[it.a] : c.opts[it.a];
       el.querySelector('.tfb').innerHTML = right ? '<span style="color:var(--good)">✓ richtig</span>' : `<span style="color:var(--bad)">✗ Lösung: ${esc(ans)}</span>`;
+      if (it.w) el.querySelector('.tfb').innerHTML += `<br><span class="muted">${esc(it.w)}</span>`;
       if (session.test && !right) session.missed.push(`${c.mod}, Nr. ${el.dataset.n}: ${it.q.length > 90 ? it.q.slice(0, 90) + ' …' : it.q} → ${ans}`);
       el.querySelectorAll('input,select').forEach(x => x.disabled = true);
     });
     session.max += items.length * c.w; session.pts += ok * c.w;
     document.querySelectorAll('.ttr').forEach(d => d.style.display = '');
-    document.getElementById('fb').innerHTML = `<div class="feedback"><b>${ok} von ${items.length} richtig</b> · ${String(ok * c.w).replace('.', ',')} von ${items.length * c.w} Punkten${ok / items.length >= 0.6 ? ' ✅' : ' (Ziel: 60 %)'}</div>
+    document.getElementById('fb').innerHTML = `<div class="feedback"><b>${ok} von ${items.length} richtig</b> · ${String(ok * c.w).replace('.', ',')} von ${String(items.length * c.w).replace('.', ',')} Punkten${ok / items.length >= 0.6 ? ' ✅' : ' (Ziel: 60 %)'}</div>
       <button class="btn primary actions" id="nx">Weiter</button>`;
     this.remove();
     document.getElementById('nx').onclick = () => next(ok / items.length >= 0.6);
@@ -1136,7 +1143,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-start]'); if (s) return startSession(s.dataset.start);
   const g = e.target.closest('[data-go]'); if (!g) return;
   clearInterval(window._tick);
-  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler'), schreib: schreibHome, words: wordsView })[g.dataset.go]();
+  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler'), wortbank: () => drill('wortbank'), schreib: schreibHome, words: wordsView })[g.dataset.go]();
 });
 
 async function boot() {
