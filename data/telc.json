@@ -1375,6 +1375,190 @@
      ]
     }
    ]
+  },
+  {
+   "id": "SB2M-1",
+   "k": "sb2m",
+   "mod": "Sprachbausteine 2 · Mini",
+   "n0": 1,
+   "w": 1.5,
+   "intro": "Schließen Sie die Lücken 1–5. Jedes Wort passt nur einmal, drei Wörter bleiben übrig.",
+   "text": "Liebe Leserinnen und Leser,\nunsere Bibliothek zieht im Februar um. <b>(1)</b> Sie nichts verpassen, schicken wir Ihnen heute diese Information. Vom 1. bis 14. Februar bleibt die Bibliothek geschlossen, <b>(2)</b> wir müssen alle Bücher einpacken. Bitte denken Sie <b>(3)</b>, Ihre Bücher vorher zurückzugeben. <b>(4)</b> Sie das nicht schaffen, können Sie die Bücher online verlängern. <b>(5)</b> Fragen hilft Ihnen unser Team gern.",
+   "opts": [
+    "a) BEI",
+    "b) DAMIT",
+    "c) DARAN",
+    "d) DENN",
+    "e) FALLS",
+    "f) MIT",
+    "g) OB",
+    "h) WEIL"
+   ],
+   "items": [
+    {
+     "q": "Lücke 1",
+     "a": 1,
+     "w": "Purpose: so that you do not miss anything. Verb at the end."
+    },
+    {
+     "q": "Lücke 2",
+     "a": 3,
+     "w": "müssen is in position 2, so denn. weil would need the verb at the end."
+    },
+    {
+     "q": "Lücke 3",
+     "a": 2,
+     "w": "denken an → daran."
+    },
+    {
+     "q": "Lücke 4",
+     "a": 4,
+     "w": "A condition: in case you do not manage. ob only means whether."
+    },
+    {
+     "q": "Lücke 5",
+     "a": 0,
+     "w": "bei Fragen = if you have questions."
+    }
+   ]
+  },
+  {
+   "id": "SB2M-2",
+   "k": "sb2m",
+   "mod": "Sprachbausteine 2 · Mini",
+   "n0": 1,
+   "w": 1.5,
+   "intro": "Schließen Sie die Lücken 1–5. Jedes Wort passt nur einmal, drei Wörter bleiben übrig.",
+   "text": "Sehr geehrte Frau Lorenz,\nich habe am Donnerstag einen Termin bei Ihnen. Leider kann ich nicht kommen, <b>(1)</b> ich an diesem Tag arbeiten muss. Wäre es möglich, <b>(2)</b> ich nächste Woche komme? Ich weiß noch nicht, <b>(3)</b> mein Chef mir am Montag freigibt. <b>(4)</b> ich den neuen Arbeitsplan habe, rufe ich Sie an. Ich freue mich <b>(5)</b>, bald von Ihnen zu hören.",
+   "opts": [
+    "a) DAMIT",
+    "b) DARAN",
+    "c) DARAUF",
+    "d) DASS",
+    "e) DENN",
+    "f) OB",
+    "g) SOBALD",
+    "h) WEIL"
+   ],
+   "items": [
+    {
+     "q": "Lücke 1",
+     "a": 7,
+     "w": "muss is at the end → weil, not denn."
+    },
+    {
+     "q": "Lücke 2",
+     "a": 3,
+     "w": "Wäre es möglich, dass … is a fixed pair."
+    },
+    {
+     "q": "Lücke 3",
+     "a": 5,
+     "w": "I do not know whether → ob."
+    },
+    {
+     "q": "Lücke 4",
+     "a": 6,
+     "w": "as soon as I have the plan. Verb at the end."
+    },
+    {
+     "q": "Lücke 5",
+     "a": 2,
+     "w": "sich freuen auf → darauf."
+    }
+   ]
+  },
+  {
+   "id": "SB2M-3",
+   "k": "sb2m",
+   "mod": "Sprachbausteine 2 · Mini",
+   "n0": 1,
+   "w": 1.5,
+   "intro": "Schließen Sie die Lücken 1–5. Jedes Wort passt nur einmal, drei Wörter bleiben übrig.",
+   "text": "Liebe Mitglieder,\nam Samstag machen wir unseren Ausflug an den See. <b>(1)</b> gutem Wetter fahren wir mit dem Fahrrad. <b>(2)</b> es regnet, nehmen wir den Bus. Wir treffen uns schon um acht Uhr, <b>(3)</b> wir genug Zeit haben. Interessieren Sie sich auch <b>(4)</b>, wie man ein Boot fährt? Dann melden Sie sich für den kurzen Kurs an. Der Kurs kostet nichts, <b>(5)</b> die Plätze sind begrenzt.",
+   "opts": [
+    "a) ABER",
+    "b) BEI",
+    "c) DAFÜR",
+    "d) DAMIT",
+    "e) DARAN",
+    "f) MIT",
+    "g) OB",
+    "h) WENN"
+   ],
+   "items": [
+    {
+     "q": "Lücke 1",
+     "a": 1,
+     "w": "bei gutem Wetter = if the weather is good."
+    },
+    {
+     "q": "Lücke 2",
+     "a": 7,
+     "w": "A condition → wenn. ob only means whether."
+    },
+    {
+     "q": "Lücke 3",
+     "a": 3,
+     "w": "Purpose: so that we have enough time."
+    },
+    {
+     "q": "Lücke 4",
+     "a": 2,
+     "w": "sich interessieren für → dafür."
+    },
+    {
+     "q": "Lücke 5",
+     "a": 0,
+     "w": "A contrast with normal word order: die Plätze sind …"
+    }
+   ]
+  },
+  {
+   "id": "SB2M-4",
+   "k": "sb2m",
+   "mod": "Sprachbausteine 2 · Mini",
+   "n0": 1,
+   "w": 1.5,
+   "intro": "Schließen Sie die Lücken 1–5. Jedes Wort passt nur einmal, drei Wörter bleiben übrig.",
+   "text": "Liebe Kolleginnen und Kollegen,\nab Januar haben wir eine neue Kaffeemaschine. Wir bitten Sie <b>(1)</b>, die Maschine jeden Abend sauber zu machen. Viele haben gefragt, <b>(2)</b> der Kaffee kostenlos ist. Ja, er ist kostenlos, <b>(3)</b> die Firma bezahlt ihn. Rufen Sie bitte sofort die Technik an, <b>(4)</b> die Maschine nicht funktioniert. Wir hoffen, <b>(5)</b> Ihnen der Kaffee schmeckt!",
+   "opts": [
+    "a) DAMIT",
+    "b) DARAUF",
+    "c) DARUM",
+    "d) DASS",
+    "e) DENN",
+    "f) DESHALB",
+    "g) FALLS",
+    "h) OB"
+   ],
+   "items": [
+    {
+     "q": "Lücke 1",
+     "a": 2,
+     "w": "bitten um → darum."
+    },
+    {
+     "q": "Lücke 2",
+     "a": 7,
+     "w": "They asked whether → ob."
+    },
+    {
+     "q": "Lücke 3",
+     "a": 4,
+     "w": "bezahlt is in position 2 → denn."
+    },
+    {
+     "q": "Lücke 4",
+     "a": 6,
+     "w": "in case the machine does not work → falls."
+    },
+    {
+     "q": "Lücke 5",
+     "a": 3,
+     "w": "hoffen, dass …"
+    }
+   ]
   }
  ],
  "letters": [
