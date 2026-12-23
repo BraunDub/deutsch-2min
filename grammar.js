@@ -198,7 +198,7 @@ TOPICS.splice(1, 0, {
 const DAWORD_RULE = `<p>A <b>da-word</b> means "preposition + it/that". Three steps:</p>
   <p><b>1.</b> Which preposition does the verb take? warten <b>auf</b><br><b>2.</b> Put <b>da-</b> in front, with an <b>r</b> before a vowel: <b>darauf</b><br><b>3.</b> A person? Then no da-word: ich warte <b>auf ihn</b></p>
   <table class="gt"><tr><td><b>damit</b></td><td>zufrieden, einverstanden, anfangen, rechnen <b>mit</b></td></tr><tr><td><b>dafür</b></td><td>danken, bezahlen, sich interessieren, sich entschuldigen <b>für</b></td></tr><tr><td><b>darauf</b></td><td>warten, achten, sich vorbereiten, sich freuen <b>auf</b> (future)</td></tr><tr><td><b>darüber</b></td><td>sprechen, nachdenken, sich beschweren, sich freuen <b>über</b> (now or past)</td></tr><tr><td><b>daran</b></td><td>denken, sich erinnern, teilnehmen, Interesse <b>an</b></td></tr><tr><td><b>davon</b></td><td>abhängen, träumen, halten, hören <b>von</b></td></tr><tr><td><b>dazu</b></td><td>eine Frage, einladen, bereit <b>zu</b></td></tr></table>
-  <p class="small"><b>damit</b> has a second job: with a new subject and the verb at the end it means "so that" (…, damit ich pünktlich <b>bin</b>).</p>
+  <p class="small"><b>damit</b> has a second job: when a full clause follows (subject … verb at the end), it means "so that" (…, damit ich pünktlich <b>bin</b>).</p>
   <button class="btn" id="dawrite" style="margin-top:8px;padding:10px">Selbst schreiben: 5 Sätze</button>`;
 document.addEventListener('click', e => { if (e.target.id === 'dawrite') sdStart('da'); });
 TOPICS.splice(2, 0, {
