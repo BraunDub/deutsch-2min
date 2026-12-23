@@ -1084,6 +1084,107 @@
    ]
   },
   {
+   "id": "da",
+   "mode": "en",
+   "title": "damit, dafür, darauf …",
+   "sub": "Sätze mit da-Wörtern selbst schreiben",
+   "task": "Schreib den Satz auf Deutsch mit einem da-Wort. Die Wörter oben helfen dir.",
+   "rule": "<p><b>da + Präposition</b> des Verbs, mit <b>r</b> vor einem Vokal: für → <b>dafür</b>, mit → <b>damit</b>, auf → da<b>r</b>auf, an → da<b>r</b>an.</p><p>Danach kommt <b>dass …</b> (Verb am Ende) oder <b>zu + Infinitiv</b>.</p><p><i>Ich freue mich <b>darauf</b>, dich zu sehen.</i></p>",
+   "items": [
+    {
+     "x": "sich freuen auf · dich sehen",
+     "p": "I'm looking forward to seeing you.",
+     "a": [
+      "Ich freue mich darauf, dich zu sehen."
+     ],
+     "w": "sich freuen auf → darauf, dann zu + Infinitiv.",
+     "id": "da1"
+    },
+    {
+     "x": "Dank für · Sie · so schnell antworten",
+     "p": "Thank you for answering so quickly.",
+     "a": [
+      "Vielen Dank dafür, dass Sie so schnell geantwortet haben.",
+      "Danke dafür, dass Sie so schnell geantwortet haben.",
+      "Ich danke Ihnen dafür, dass Sie so schnell geantwortet haben."
+     ],
+     "w": "Dank für → dafür, dass … Verb am Ende.",
+     "id": "da2"
+    },
+    {
+     "x": "denken an · Ihren Ausweis mitbringen",
+     "p": "Please remember to bring your ID.",
+     "a": [
+      "Bitte denken Sie daran, Ihren Ausweis mitzubringen.",
+      "Denken Sie bitte daran, Ihren Ausweis mitzubringen."
+     ],
+     "w": "denken an → daran. mitbringen ist trennbar: mitzubringen.",
+     "id": "da3"
+    },
+    {
+     "x": "sich interessieren für · wie · der Kurs · funktionieren",
+     "p": "I'm interested in how the course works.",
+     "a": [
+      "Ich interessiere mich dafür, wie der Kurs funktioniert."
+     ],
+     "w": "sich interessieren für → dafür. funktioniert ans Ende.",
+     "id": "da4"
+    },
+    {
+     "x": "abhängen von · wie · das Wetter · werden",
+     "p": "It depends on how the weather will be.",
+     "a": [
+      "Es hängt davon ab, wie das Wetter wird.",
+      "Das hängt davon ab, wie das Wetter wird."
+     ],
+     "w": "abhängen von → davon. ab steht vor dem Komma.",
+     "id": "da5"
+    },
+    {
+     "x": "sich beschweren über · die Heizung · funktionieren",
+     "p": "I would like to complain that the heating doesn't work.",
+     "a": [
+      "Ich möchte mich darüber beschweren, dass die Heizung nicht funktioniert."
+     ],
+     "w": "sich beschweren über → darüber, dass …",
+     "id": "da6"
+    },
+    {
+     "x": "einverstanden sein mit",
+     "p": "I agree with that.",
+     "a": [
+      "Ich bin damit einverstanden.",
+      "Damit bin ich einverstanden."
+     ],
+     "w": "einverstanden mit → damit.",
+     "id": "da7"
+    },
+    {
+     "x": "eine Frage zu",
+     "p": "I still have a question about that.",
+     "a": [
+      "Ich habe noch eine Frage dazu.",
+      "Dazu habe ich noch eine Frage.",
+      "Ich habe dazu noch eine Frage."
+     ],
+     "w": "eine Frage zu → dazu.",
+     "id": "da8"
+    },
+    {
+     "x": "sich entschuldigen für · zu spät kommen",
+     "p": "I apologise for coming too late.",
+     "a": [
+      "Ich entschuldige mich dafür, dass ich zu spät komme.",
+      "Ich entschuldige mich dafür, dass ich zu spät gekommen bin.",
+      "Ich möchte mich dafür entschuldigen, dass ich zu spät komme.",
+      "Ich möchte mich dafür entschuldigen, dass ich zu spät gekommen bin."
+     ],
+     "w": "sich entschuldigen für → dafür, dass …",
+     "id": "da9"
+    }
+   ]
+  },
+  {
    "id": "dv",
    "mode": "fix",
    "title": "Wem? mir, dir, Ihnen",
