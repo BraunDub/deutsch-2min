@@ -193,9 +193,9 @@ function buildMix() {
   choose(decodePool(), 1, x => x.k).forEach(c => q.push({ t: 'decode', c }));
   const lidLeft = Math.max(1, Math.min(2, 5 - ((S.days[today()] || {}).lid || 0)));
   lidPick(lidLeft).forEach(c => q.push({ t: 'lid', c })); // continues where the lessons left off
-  // one of Braun's own letter mistakes per mix, or in every second mix a Wortbank sentence (Sprachbausteine 2)
+  // one of Braun's own letter mistakes per mix, or in every second mix a Wortbank or da-word sentence (Sprachbausteine 2)
   S.feMix = (S.feMix || 0) + 1; save();
-  const wb = DATA.grammar.wortbank || [];
+  const wb = [...(DATA.grammar.wortbank || []), ...(DATA.grammar.daword || [])];
   if (wb.length && S.feMix % 2) q.push({ t: 'fe', c: { ...fehlerPick(null, wb), tag: 'Wortbank' } });
   else if ((DATA.grammar.fehler || []).length) q.push({ t: 'fe', c: fehlerPick() });
   if (sdSets().length) q.push({ t: 'sd', c: sdPick() }); // one short typed sentence (Mini-Schreiben) per mix
@@ -282,6 +282,7 @@ function home() {
       <button class="tile" data-go="lid"><b>Leben in Deutschland</b><span>Lektionen + Fragen · ${lidDone}/${lidAll.length} beantwortet</span></button>
       <button class="tile" data-go="fehler"><b>✍️ Meine Fehler</b><span>${(DATA.grammar.fehler || []).length} Sätze aus deinen Briefen · ${fehlerWeak()} noch schwach</span></button>
       <button class="tile" data-go="wortbank"><b>🧩 Wortbank</b><span>damit, daran, denn, ob … für Sprachbausteine 2</span></button>
+      <button class="tile" data-go="daword"><b>🔗 damit, dafür, darauf</b><span>${(DATA.grammar.daword || []).length} Sätze: welches da-Wort passt?</span></button>
       <button class="tile" data-go="schreib"><b>✏️ Mini-Schreiben</b><span>5 kurze Sätze zu einem Muster${sdWeakCount() ? ` · ${sdWeakCount()} noch schwach` : ''}</span></button>
       <button class="tile" data-go="grammar"><b>Grammatik-Training</b><span>Ein Thema, so lange du willst</span></button>
     </div>
@@ -1143,7 +1144,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-start]'); if (s) return startSession(s.dataset.start);
   const g = e.target.closest('[data-go]'); if (!g) return;
   clearInterval(window._tick);
-  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler'), wortbank: () => drill('wortbank'), schreib: schreibHome, words: wordsView })[g.dataset.go]();
+  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler'), wortbank: () => drill('wortbank'), daword: () => drill('daword'), schreib: schreibHome, words: wordsView })[g.dataset.go]();
 });
 
 async function boot() {

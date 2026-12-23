@@ -3362,5 +3362,367 @@
 ],
 "w": "arbeiten bei + company or person."
 }
+],
+"daword": [
+{
+"id": "da1",
+"c": "Welches da-Wort?",
+"t": "Ich träume ___, am Meer zu wohnen.",
+"o": [
+"davon",
+"daran",
+"darauf",
+"damit"
+],
+"w": "träumen von → davon."
+},
+{
+"id": "da2",
+"c": "Welches da-Wort?",
+"t": "Das hängt ___ ab, wie das Wetter wird.",
+"o": [
+"davon",
+"daran",
+"darauf",
+"dafür"
+],
+"w": "abhängen von → davon. Das hängt davon ab = it depends."
+},
+{
+"id": "da3",
+"c": "Welches da-Wort?",
+"t": "Wir möchten umziehen. Was halten Sie ___?",
+"o": [
+"davon",
+"daran",
+"darauf",
+"damit"
+],
+"w": "halten von → davon. Was halten Sie davon? = What do you think of that?"
+},
+{
+"id": "da4",
+"c": "Welches da-Wort?",
+"t": "Haben Sie schon ___ gehört, dass die Straße gesperrt ist?",
+"o": [
+"davon",
+"daran",
+"darauf",
+"dafür"
+],
+"w": "hören von → davon."
+},
+{
+"id": "da5",
+"c": "Welches da-Wort?",
+"t": "Danke für die Information. Ich habe noch eine Frage ___.",
+"o": [
+"dazu",
+"dafür",
+"davon",
+"daran"
+],
+"w": "eine Frage zu → dazu."
+},
+{
+"id": "da6",
+"c": "Welches da-Wort?",
+"t": "Am Samstag feiern wir. Ich lade Sie herzlich ___ ein.",
+"o": [
+"dazu",
+"dafür",
+"daran",
+"darauf"
+],
+"w": "einladen zu → dazu."
+},
+{
+"id": "da7",
+"c": "Welches da-Wort?",
+"t": "Die Firma ist ___ bereit, die Kosten zu bezahlen.",
+"o": [
+"dazu",
+"daran",
+"davon",
+"darüber"
+],
+"w": "bereit zu → dazu."
+},
+{
+"id": "da8",
+"c": "Welches da-Wort?",
+"t": "Vielen Dank ___, dass Sie so schnell geantwortet haben.",
+"o": [
+"dafür",
+"damit",
+"daran",
+"darauf"
+],
+"w": "Dank für → dafür. Very useful in letters."
+},
+{
+"id": "da9",
+"c": "Welches da-Wort?",
+"t": "Ich möchte mich ___ entschuldigen, dass ich zu spät komme.",
+"o": [
+"dafür",
+"damit",
+"daran",
+"davon"
+],
+"w": "sich entschuldigen für → dafür."
+},
+{
+"id": "da10",
+"c": "Welches da-Wort?",
+"t": "Die Karten waren teuer. Ich habe 80 Euro ___ bezahlt.",
+"o": [
+"dafür",
+"damit",
+"daran",
+"darauf"
+],
+"w": "bezahlen für → dafür. Here dafür = for them (the tickets)."
+},
+{
+"id": "da11",
+"c": "Welches da-Wort?",
+"t": "Der Hausmeister ist ___ verantwortlich, dass das Licht funktioniert.",
+"o": [
+"dafür",
+"damit",
+"daran",
+"darüber"
+],
+"w": "verantwortlich für → dafür."
+},
+{
+"id": "da12",
+"c": "Welches da-Wort?",
+"t": "Achten Sie bitte ___, dass die Tür immer geschlossen ist.",
+"o": [
+"darauf",
+"daran",
+"dafür",
+"damit"
+],
+"w": "achten auf → darauf."
+},
+{
+"id": "da13",
+"c": "Welches da-Wort?",
+"t": "Im Januar ist die Prüfung. Ich bereite mich gut ___ vor.",
+"o": [
+"darauf",
+"daran",
+"damit",
+"davon"
+],
+"w": "sich vorbereiten auf → darauf."
+},
+{
+"id": "da14",
+"c": "Welches da-Wort?",
+"t": "Ich hoffe ___, bald eine Antwort zu bekommen.",
+"o": [
+"darauf",
+"daran",
+"dafür",
+"damit"
+],
+"w": "hoffen auf → darauf."
+},
+{
+"id": "da15",
+"c": "Welches da-Wort?",
+"t": "Ich habe mich gestern sehr ___ gefreut, dass Sie gekommen sind.",
+"o": [
+"darüber",
+"darauf",
+"daran",
+"damit"
+],
+"w": "It already happened → sich freuen über → darüber. For something in the future it is darauf."
+},
+{
+"id": "da16",
+"c": "Welches da-Wort?",
+"t": "Wir müssen noch ___ sprechen, wer das Essen kauft.",
+"o": [
+"darüber",
+"darauf",
+"daran",
+"dafür"
+],
+"w": "sprechen über → darüber."
+},
+{
+"id": "da17",
+"c": "Welches da-Wort?",
+"t": "Ich möchte mich ___ beschweren, dass die Heizung nicht funktioniert.",
+"o": [
+"darüber",
+"darauf",
+"damit",
+"dafür"
+],
+"w": "sich beschweren über → darüber."
+},
+{
+"id": "da18",
+"c": "Welches da-Wort?",
+"t": "Haben Sie schon ___ nachgedacht, in eine andere Stadt zu ziehen?",
+"o": [
+"darüber",
+"daran",
+"darauf",
+"damit"
+],
+"w": "nachdenken über → darüber. Compare: denken an → daran."
+},
+{
+"id": "da19",
+"c": "Welches da-Wort?",
+"t": "Ich erinnere mich gut ___, wie wir uns kennengelernt haben.",
+"o": [
+"daran",
+"darauf",
+"davon",
+"damit"
+],
+"w": "sich erinnern an → daran."
+},
+{
+"id": "da20",
+"c": "Welches da-Wort?",
+"t": "Am Freitag ist ein Ausflug. Leider kann ich nicht ___ teilnehmen.",
+"o": [
+"daran",
+"damit",
+"dazu",
+"darauf"
+],
+"w": "teilnehmen an → daran."
+},
+{
+"id": "da21",
+"c": "Welches da-Wort?",
+"t": "Ich habe großes Interesse ___, einen Deutschkurs zu machen.",
+"o": [
+"daran",
+"dafür",
+"darauf",
+"davon"
+],
+"w": "Interesse an → daran. But: sich interessieren für → dafür."
+},
+{
+"id": "da22",
+"c": "Welches da-Wort?",
+"t": "Ich bin sehr ___ zufrieden, wie Sie gearbeitet haben.",
+"o": [
+"damit",
+"daran",
+"darauf",
+"dafür"
+],
+"w": "zufrieden mit → damit (= with it)."
+},
+{
+"id": "da23",
+"c": "Welches da-Wort?",
+"t": "Das ist mein neues Fahrrad. Ich fahre jeden Tag ___ zur Arbeit.",
+"o": [
+"damit",
+"daran",
+"dafür",
+"davon"
+],
+"w": "fahren mit → damit (= with it)."
+},
+{
+"id": "da24",
+"c": "Welches da-Wort?",
+"t": "Rechnen Sie bitte ___, dass der Zug später kommt.",
+"o": [
+"damit",
+"daran",
+"darauf",
+"davon"
+],
+"w": "rechnen mit → damit = to expect."
+},
+{
+"id": "da25",
+"c": "Welches da-Wort?",
+"t": "Ich habe nichts ___, wenn Sie heute früher gehen.",
+"o": [
+"dagegen",
+"darauf",
+"daran",
+"darum"
+],
+"w": "etwas gegen etwas haben → dagegen."
+},
+{
+"id": "da26",
+"c": "Welches da-Wort?",
+"t": "Er hat ___ gefragt, wann der Kurs beginnt.",
+"o": [
+"danach",
+"daran",
+"davon",
+"damit"
+],
+"w": "fragen nach → danach."
+},
+{
+"id": "da27",
+"c": "Sache oder Person?",
+"t": "Das ist meine Chefin. Ich arbeite gern ___ zusammen.",
+"o": [
+"mit ihr",
+"damit",
+"mit sie",
+"daran"
+],
+"w": "A person → preposition + pronoun: mit ihr. da-words are only for things and ideas."
+},
+{
+"id": "da28",
+"c": "Sache oder Person?",
+"t": "Mein Sohn ist noch im Kino. Ich warte ___.",
+"o": [
+"auf ihn",
+"darauf",
+"auf ihm",
+"daran"
+],
+"w": "A person → auf ihn (warten auf + Akkusativ), not darauf."
+},
+{
+"id": "da29",
+"c": "Sache oder Person?",
+"t": "Der Bus hat Verspätung. Wir warten schon lange ___.",
+"o": [
+"darauf",
+"auf ihr",
+"daran",
+"dafür"
+],
+"w": "A thing → darauf (warten auf)."
+},
+{
+"id": "da30",
+"c": "Sache oder Person?",
+"t": "Anna hat Geburtstag. Das Geschenk ist ___.",
+"o": [
+"für sie",
+"dafür",
+"für ihr",
+"damit"
+],
+"w": "A person → für sie (für + Akkusativ), not dafür."
+}
 ]
 }
