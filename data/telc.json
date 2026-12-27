@@ -293,45 +293,56 @@
    "items": [
     {
      "q": "Lücke 31",
-     "a": 4
+     "a": 4,
+     "w": "stattfinden is separable: unser Kurs findet … statt."
     },
     {
      "q": "Lücke 32",
-     "a": 5
+     "a": 5,
+     "w": "Rooms and buildings use liegen: Der Raum liegt im zweiten Stock."
     },
     {
      "q": "Lücke 33",
-     "a": 2
+     "a": 2,
+     "w": "denken Sie daran, dass … It is a fact, with ist at the end."
     },
     {
      "q": "Lücke 34",
-     "a": 3
+     "a": 3,
+     "w": "That is why we ask you. deshalb can stand in the middle of the sentence."
     },
     {
      "q": "Lücke 35",
-     "a": 14
+     "a": 14,
+     "w": "A condition: if you want to take part → wenn."
     },
     {
      "q": "Lücke 36",
-     "a": 8
+     "a": 8,
+     "w": "im Sekretariat oder auf der Homepage: two choices."
     },
     {
      "q": "Lücke 37",
-     "a": 12
+     "a": 12,
+     "w": "Pay before the exam: zwei Wochen vor der Prüfung."
     },
     {
      "q": "Lücke 38",
-     "a": 1
+     "a": 1,
+     "w": "von 10 bis 13 Uhr."
     },
     {
      "q": "Lücke 39",
-     "a": 0
+     "a": 0,
+     "w": "die Zahl ist begrenzt = limited."
     },
     {
      "q": "Lücke 40",
-     "a": 13
+     "a": 13,
+     "w": "sich wenden an = to contact."
     }
-   ]
+   ],
+   "title": "Neuer Raum und Prüfung"
   },
   {
    "id": "H1-1",
@@ -985,45 +996,56 @@
    "items": [
     {
      "q": "Lücke 31",
-     "a": 5
+     "a": 5,
+     "w": "jemanden kennen: man kennt niemanden."
     },
     {
      "q": "Lücke 32",
-     "a": 2
+     "a": 2,
+     "w": "bei einem Verein mitmachen."
     },
     {
      "q": "Lücke 33",
-     "a": 13
+     "a": 13,
+     "w": "If you go regularly → wenn, verb at the end."
     },
     {
      "q": "Lücke 34",
-     "a": 9
+     "a": 9,
+     "w": "nicht nur …, sondern … auch is a fixed pair."
     },
     {
      "q": "Lücke 35",
-     "a": 10
+     "a": 10,
+     "w": "Die Kurse sind nicht teuer = expensive."
     },
     {
      "q": "Lücke 36",
-     "a": 11
+     "a": 11,
+     "w": "die Nachbarn nicht vergessen. sollte sends the infinitive to the end."
     },
     {
      "q": "Lücke 37",
-     "a": 4
+     "a": 4,
+     "w": "Informationen über → darüber = about that."
     },
     {
      "q": "Lücke 38",
-     "a": 8
+     "a": 8,
+     "w": "fragt, ob … = asks whether."
     },
     {
      "q": "Lücke 39",
-     "a": 1
+     "a": 1,
+     "w": "ansprechen is separable: sprechen Sie … an."
     },
     {
      "q": "Lücke 40",
-     "a": 0
+     "a": 0,
+     "w": "A contrast with normal word order: es lohnt sich."
     }
-   ]
+   ],
+   "title": "Neu in der Stadt"
   },
   {
    "id": "H1-2",
@@ -1420,7 +1442,8 @@
      "a": 0,
      "w": "bei Fragen = if you have questions."
     }
-   ]
+   ],
+   "title": "Die Bibliothek zieht um"
   },
   {
    "id": "SB2M-2",
@@ -1466,7 +1489,8 @@
      "a": 2,
      "w": "sich freuen auf → darauf."
     }
-   ]
+   ],
+   "title": "Termin absagen"
   },
   {
    "id": "SB2M-3",
@@ -1512,7 +1536,8 @@
      "a": 0,
      "w": "A contrast with normal word order: die Plätze sind …"
     }
-   ]
+   ],
+   "title": "Ausflug an den See"
   },
   {
    "id": "SB2M-4",
@@ -1557,6 +1582,481 @@
      "q": "Lücke 5",
      "a": 3,
      "w": "hoffen, dass …"
+    }
+   ],
+   "title": "Die neue Kaffeemaschine"
+  },
+  {
+   "id": "SB2-3",
+   "k": "sb2",
+   "mod": "Sprachbausteine 2",
+   "title": "Das Schwimmbad wird renoviert",
+   "n0": 31,
+   "w": 1.5,
+   "intro": "Lesen Sie den Text und schließen Sie die Lücken 31–40. Benutzen Sie die Wörter a–o. Jedes Wort passt nur einmal.",
+   "text": "Liebe Badegäste,\nunser Schwimmbad wird renoviert. <b>(31)</b> bleibt es vom 2. Februar bis zum 30. April geschlossen. Wir wissen, <b>(32)</b> das für viele von Ihnen nicht angenehm ist. Die Arbeiten sind aber nötig, <b>(33)</b> die Duschen sind sehr alt.\nHaben Sie eine Jahreskarte? Dann bekommen Sie drei Monate kostenlos <b>(34)</b>. Sie müssen nichts tun, <b>(35)</b> wir Ihre Karte automatisch verlängern.\n<b>(36)</b> der Renovierung können Sie das Hallenbad in Neustadt benutzen. Dort zahlen Sie mit Ihrer Karte nur die Hälfte. Fragen Sie bitte vorher an der Kasse, <b>(37)</b> noch Plätze in den Kursen frei sind.\nWir freuen uns schon <b>(38)</b>, Ihnen im Mai das neue Bad zu zeigen. <b>(39)</b> Sie Fragen haben, schreiben Sie uns eine E-Mail. Wir antworten Ihnen so schnell <b>(40)</b> möglich.",
+   "opts": [
+    "a) DARAN",
+    "b) DARAUF",
+    "c) DASS",
+    "d) DAZU",
+    "e) DENN",
+    "f) DESHALB",
+    "g) FALLS",
+    "h) GEGEN",
+    "i) OB",
+    "j) SONDERN",
+    "k) TROTZDEM",
+    "l) UM",
+    "m) WÄHREND",
+    "n) WEIL",
+    "o) WIE"
+   ],
+   "items": [
+    {
+     "q": "Lücke 31",
+     "a": 5,
+     "w": "A result, and the verb bleibt comes straight after the gap → deshalb."
+    },
+    {
+     "q": "Lücke 32",
+     "a": 2,
+     "w": "wissen, dass … It is a fact. The verb ist is at the end."
+    },
+    {
+     "q": "Lücke 33",
+     "a": 4,
+     "w": "sind is in position 2 → denn, not weil."
+    },
+    {
+     "q": "Lücke 34",
+     "a": 3,
+     "w": "dazubekommen = to get on top, as an extra."
+    },
+    {
+     "q": "Lücke 35",
+     "a": 13,
+     "w": "A reason with the verb at the end (verlängern) → weil."
+    },
+    {
+     "q": "Lücke 36",
+     "a": 12,
+     "w": "während + Genitiv (der Renovierung) = during."
+    },
+    {
+     "q": "Lücke 37",
+     "a": 8,
+     "w": "Ask whether → ob."
+    },
+    {
+     "q": "Lücke 38",
+     "a": 1,
+     "w": "sich freuen auf (future) → darauf."
+    },
+    {
+     "q": "Lücke 39",
+     "a": 6,
+     "w": "A condition: in case you have questions."
+    },
+    {
+     "q": "Lücke 40",
+     "a": 14,
+     "w": "so schnell wie möglich = as soon as possible."
+    }
+   ]
+  },
+  {
+   "id": "SB2-4",
+   "k": "sb2",
+   "mod": "Sprachbausteine 2",
+   "title": "Reparieren statt wegwerfen",
+   "n0": 31,
+   "w": 1.5,
+   "intro": "Lesen Sie den Text und schließen Sie die Lücken 31–40. Benutzen Sie die Wörter a–o. Jedes Wort passt nur einmal.",
+   "text": "<b>Reparieren statt wegwerfen</b>\nDer Toaster ist kaputt? Das Radio funktioniert nicht mehr? Viele Menschen kaufen <b>(31)</b> sofort ein neues Gerät. Im Reparaturcafé in der Gartenstraße gibt es eine andere Lösung: Hier helfen Freiwillige <b>(32)</b>, kaputte Dinge zu reparieren.\nDas Café ist jeden <b>(33)</b> Samstag im Monat geöffnet. Man braucht keinen Termin, <b>(34)</b> man sollte früh kommen. Oft sind schon um zehn Uhr alle Tische <b>(35)</b>.\n„Viele Geräte haben nur ein kleines Problem“, sagt Herbert Lang. Er war früher Elektriker und <b>(36)</b> seit drei Jahren mit. „Ich freue mich jedes Mal, <b>(37)</b> ein altes Radio wieder spielt.“\nDie Reparatur kostet nichts, die Gäste bezahlen nur die neuen Teile. Das Café ist auch beliebt, <b>(38)</b> es dort Kaffee und selbst gemachten Kuchen gibt. Viele Leute bleiben länger und lernen <b>(39)</b> kennen. Wer selbst gut reparieren kann, ist herzlich <b>(40)</b>.",
+   "opts": [
+    "a) ABER",
+    "b) BESETZT",
+    "c) DABEI",
+    "d) DANN",
+    "e) DARAUF",
+    "f) DENN",
+    "g) ERSTE",
+    "h) ERSTEN",
+    "i) IST",
+    "j) MACHT",
+    "k) OB",
+    "l) SICH",
+    "m) WEIL",
+    "n) WENN",
+    "o) WILLKOMMEN"
+   ],
+   "items": [
+    {
+     "q": "Lücke 31",
+     "a": 3,
+     "w": "dann = in that case, then."
+    },
+    {
+     "q": "Lücke 32",
+     "a": 2,
+     "w": "helfen bei → dabei, which points to the zu-clause."
+    },
+    {
+     "q": "Lücke 33",
+     "a": 7,
+     "w": "jeden + Akkusativ masculine: jeden ersten Samstag."
+    },
+    {
+     "q": "Lücke 34",
+     "a": 0,
+     "w": "A contrast with normal word order: man sollte …"
+    },
+    {
+     "q": "Lücke 35",
+     "a": 1,
+     "w": "Alle Tische sind besetzt = taken."
+    },
+    {
+     "q": "Lücke 36",
+     "a": 9,
+     "w": "mitmachen is separable: er macht … mit."
+    },
+    {
+     "q": "Lücke 37",
+     "a": 13,
+     "w": "jedes Mal, wenn … = every time (that)."
+    },
+    {
+     "q": "Lücke 38",
+     "a": 12,
+     "w": "A reason with the verb gibt at the end."
+    },
+    {
+     "q": "Lücke 39",
+     "a": 11,
+     "w": "sich kennenlernen: sie lernen sich kennen."
+    },
+    {
+     "q": "Lücke 40",
+     "a": 14,
+     "w": "herzlich willkommen is a fixed pair."
+    }
+   ]
+  },
+  {
+   "id": "SB2-5",
+   "k": "sb2",
+   "mod": "Sprachbausteine 2",
+   "title": "Einladung zum Hausfest",
+   "n0": 31,
+   "w": 1.5,
+   "intro": "Lesen Sie den Text und schließen Sie die Lücken 31–40. Benutzen Sie die Wörter a–o. Jedes Wort passt nur einmal.",
+   "text": "Liebe Nachbarinnen und Nachbarn,\nunser Haus wird dieses Jahr 50 Jahre alt! Das möchten wir zusammen mit Ihnen <b>(31)</b>. Wir laden Sie herzlich <b>(32)</b> unserem Hausfest am 13. Juni ein. Es beginnt <b>(33)</b> 15 Uhr im Hof.\nGetränke sind da. Es wäre schön, <b>(34)</b> jeder etwas zu essen mitbringt, zum Beispiel einen Salat oder einen Kuchen. Bitte schreiben Sie Ihren Namen auf die Liste im Eingang, <b>(35)</b> wir nicht zehn Kartoffelsalate bekommen!\nFür die Kinder gibt es Spiele, und Familie Aydin <b>(36)</b> Musik. <b>(37)</b> es regnet, feiern wir im Fahrradkeller. Wir suchen noch Leute, <b>(38)</b> am Vormittag helfen können. Haben Sie Zeit? Dann melden Sie sich bitte <b>(39)</b> Frau Schulz im zweiten Stock.\nWir hoffen <b>(40)</b> gutes Wetter und freuen uns auf Sie!",
+   "opts": [
+    "a) AN",
+    "b) AUF",
+    "c) BEI",
+    "d) DAMIT",
+    "e) DEN",
+    "f) DIE",
+    "g) FALLS",
+    "h) FEIERN",
+    "i) MACHT",
+    "j) OB",
+    "k) SEIT",
+    "l) SPIELEN",
+    "m) UM",
+    "n) WENN",
+    "o) ZU"
+   ],
+   "items": [
+    {
+     "q": "Lücke 31",
+     "a": 7,
+     "w": "einen Geburtstag feiern. möchten sends the infinitive to the end."
+    },
+    {
+     "q": "Lücke 32",
+     "a": 14,
+     "w": "einladen zu + Dativ: zu unserem Hausfest."
+    },
+    {
+     "q": "Lücke 33",
+     "a": 12,
+     "w": "Clock times take um: um 15 Uhr."
+    },
+    {
+     "q": "Lücke 34",
+     "a": 13,
+     "w": "Es wäre schön, wenn … is a fixed pair."
+    },
+    {
+     "q": "Lücke 35",
+     "a": 3,
+     "w": "Purpose: so that we do not get ten potato salads."
+    },
+    {
+     "q": "Lücke 36",
+     "a": 8,
+     "w": "Musik machen. Familie Aydin is singular."
+    },
+    {
+     "q": "Lücke 37",
+     "a": 6,
+     "w": "A condition: in case it rains."
+    },
+    {
+     "q": "Lücke 38",
+     "a": 5,
+     "w": "Relative clause: Leute, die … helfen können."
+    },
+    {
+     "q": "Lücke 39",
+     "a": 2,
+     "w": "sich melden bei + person."
+    },
+    {
+     "q": "Lücke 40",
+     "a": 1,
+     "w": "hoffen auf + Akkusativ."
+    }
+   ]
+  },
+  {
+   "id": "SB2-6",
+   "k": "sb2",
+   "mod": "Sprachbausteine 2",
+   "title": "Arbeiten von zu Hause",
+   "n0": 31,
+   "w": 1.5,
+   "intro": "Lesen Sie den Text und schließen Sie die Lücken 31–40. Benutzen Sie die Wörter a–o. Jedes Wort passt nur einmal.",
+   "text": "<b>Arbeiten von zu Hause</b>\nFrüher fuhren fast alle jeden Tag ins Büro. Heute arbeiten viele Menschen ein oder zwei Tage pro Woche zu Hause. Das hat Vorteile: Man spart Zeit, <b>(31)</b> man nicht im Stau steht, und man kann in der Pause schnell die Wäsche machen.\n<b>(32)</b> nicht alle sind zufrieden. Manche fühlen sich allein und vermissen <b>(33)</b> Gespräche mit den Kollegen. Anderen fällt es schwer, am Abend <b>(34)</b> der Arbeit aufzuhören. Eine Psychologin rät <b>(35)</b>, feste Zeiten zu planen. „Machen Sie den Computer um 18 Uhr aus und gehen Sie spazieren, <b>(36)</b> wenn es regnet“, sagt sie.\nWichtig ist auch ein guter Arbeitsplatz. Wer den ganzen Tag <b>(37)</b> dem Sofa sitzt, bekommt schnell Rückenschmerzen. Viele Firmen bezahlen <b>(38)</b> einen Tisch und einen Bildschirm.\nDie meisten möchten beides: ein paar Tage im Büro <b>(39)</b> ein paar Tage zu Hause. So können sie in Ruhe arbeiten und trotzdem ihre Kollegen <b>(40)</b>.",
+   "opts": [
+    "a) ABER",
+    "b) AUCH",
+    "c) AUF",
+    "d) BEGEGNEN",
+    "e) DARAUF",
+    "f) DAZU",
+    "g) DEN",
+    "h) DENN",
+    "i) DESHALB",
+    "j) DIE",
+    "k) MIT",
+    "l) TREFFEN",
+    "m) UND",
+    "n) VON",
+    "o) WEIL"
+   ],
+   "items": [
+    {
+     "q": "Lücke 31",
+     "a": 14,
+     "w": "A reason with the verb steht at the end → weil."
+    },
+    {
+     "q": "Lücke 32",
+     "a": 0,
+     "w": "A contrast: but not everyone is happy."
+    },
+    {
+     "q": "Lücke 33",
+     "a": 9,
+     "w": "vermissen + Akkusativ plural: die Gespräche."
+    },
+    {
+     "q": "Lücke 34",
+     "a": 10,
+     "w": "aufhören mit + Dativ: mit der Arbeit."
+    },
+    {
+     "q": "Lücke 35",
+     "a": 5,
+     "w": "raten zu → dazu, which points to the zu-clause."
+    },
+    {
+     "q": "Lücke 36",
+     "a": 1,
+     "w": "auch wenn = even if."
+    },
+    {
+     "q": "Lücke 37",
+     "a": 2,
+     "w": "auf dem Sofa sitzen: where? → Dativ."
+    },
+    {
+     "q": "Lücke 38",
+     "a": 8,
+     "w": "A result: that is why companies pay for a desk."
+    },
+    {
+     "q": "Lücke 39",
+     "a": 12,
+     "w": "beides: … und …"
+    },
+    {
+     "q": "Lücke 40",
+     "a": 11,
+     "w": "treffen + Akkusativ: ihre Kollegen. begegnen would need Dativ."
+    }
+   ]
+  },
+  {
+   "id": "SB2-7",
+   "k": "sb2",
+   "mod": "Sprachbausteine 2",
+   "title": "Busreise nach Hamburg",
+   "n0": 31,
+   "w": 1.5,
+   "intro": "Lesen Sie den Text und schließen Sie die Lücken 31–40. Benutzen Sie die Wörter a–o. Jedes Wort passt nur einmal.",
+   "text": "Liebe Reisegäste,\nin zwei Wochen fahren wir zusammen <b>(31)</b> Hamburg. Hier sind die wichtigsten Informationen.\nDer Bus fährt am Freitag um 7 Uhr vom Marktplatz <b>(32)</b>. Bitte seien Sie schon 15 Minuten <b>(33)</b> da, damit wir pünktlich starten können. Jeder Gast darf einen Koffer und eine kleine Tasche <b>(34)</b>.\nUnser Hotel liegt <b>(35)</b> der Nähe vom Hafen. Das Frühstück ist im Preis enthalten, das Abendessen <b>(36)</b> nicht. Am Samstag machen wir eine Stadtführung. <b>(37)</b> dauert ungefähr zwei Stunden. Danach haben Sie frei und können selbst entscheiden, <b>(38)</b> Sie machen möchten.\nZiehen Sie bitte warme Kleidung an, <b>(39)</b> am Hafen ist es oft windig. Wenn Sie krank werden und nicht mitfahren können, <b>(40)</b> Sie uns bitte sofort an.\nIhr Reiseteam",
+   "opts": [
+    "a) AB",
+    "b) ABER",
+    "c) AN",
+    "d) BEVOR",
+    "e) DASS",
+    "f) DENN",
+    "g) IN",
+    "h) MITNEHMEN",
+    "i) NACH",
+    "j) RUFEN",
+    "k) SIE",
+    "l) VORHER",
+    "m) WAS",
+    "n) WEIL",
+    "o) ZU"
+   ],
+   "items": [
+    {
+     "q": "Lücke 31",
+     "a": 8,
+     "w": "nach + city: nach Hamburg."
+    },
+    {
+     "q": "Lücke 32",
+     "a": 0,
+     "w": "abfahren is separable: der Bus fährt … ab."
+    },
+    {
+     "q": "Lücke 33",
+     "a": 11,
+     "w": "15 Minuten vorher = 15 minutes before. bevor would need a whole clause."
+    },
+    {
+     "q": "Lücke 34",
+     "a": 7,
+     "w": "darf + infinitive at the end: mitnehmen."
+    },
+    {
+     "q": "Lücke 35",
+     "a": 6,
+     "w": "in der Nähe von is a fixed phrase."
+    },
+    {
+     "q": "Lücke 36",
+     "a": 1,
+     "w": "A contrast. aber can stand in the middle: das Abendessen aber nicht."
+    },
+    {
+     "q": "Lücke 37",
+     "a": 10,
+     "w": "die Stadtführung → sie."
+    },
+    {
+     "q": "Lücke 38",
+     "a": 12,
+     "w": "decide what you want to do → was."
+    },
+    {
+     "q": "Lücke 39",
+     "a": 5,
+     "w": "ist is in position 2 → denn, not weil."
+    },
+    {
+     "q": "Lücke 40",
+     "a": 9,
+     "w": "anrufen is separable: rufen Sie uns … an."
+    }
+   ]
+  },
+  {
+   "id": "SB2-8",
+   "k": "sb2",
+   "mod": "Sprachbausteine 2",
+   "title": "Neues aus der Arztpraxis",
+   "n0": 31,
+   "w": 1.5,
+   "intro": "Lesen Sie den Text und schließen Sie die Lücken 31–40. Benutzen Sie die Wörter a–o. Jedes Wort passt nur einmal.",
+   "text": "Liebe Patientinnen und Patienten,\nunsere Praxis hat <b>(31)</b> dem 1. März neue Öffnungszeiten. Montags und donnerstags sind wir jetzt bis 19 Uhr für Sie da. Mittwochs bleibt die Praxis am Nachmittag <b>(32)</b>.\nTermine können Sie am Telefon <b>(33)</b> auf unserer Internetseite vereinbaren. Wenn Sie einen Termin nicht brauchen, sagen Sie ihn bitte <b>(34)</b>. So können wir anderen Patienten schneller helfen.\nKommen Sie zum ersten Mal zu uns? Dann bringen Sie bitte Ihre Versicherungskarte mit und sagen Sie uns, <b>(35)</b> Medikamente Sie nehmen.\nBrauchen Sie nur ein Rezept? Dafür müssen Sie nicht <b>(36)</b> dem Arzt sprechen. Rufen Sie einfach an, <b>(37)</b> können Sie das Rezept am nächsten Tag abholen.\nIn der Praxis kann es manchmal etwas länger dauern. Wir bitten Sie <b>(38)</b> Verständnis. <b>(39)</b> Sie am Wochenende dringend einen Arzt brauchen, wählen Sie die Nummer 116 117. <b>(40)</b> Notfall rufen Sie bitte immer die 112 an.\nIhr Praxisteam",
+   "opts": [
+    "a) AB",
+    "b) BEI",
+    "c) DANN",
+    "d) DARUM",
+    "e) FÜR",
+    "f) GESCHLOSSEN",
+    "g) IM",
+    "h) MIT",
+    "i) OB",
+    "j) ODER",
+    "k) SEIT",
+    "l) UM",
+    "m) WELCHE",
+    "n) WENN",
+    "o) WIE"
+   ],
+   "items": [
+    {
+     "q": "Lücke 31",
+     "a": 10,
+     "w": "It started on 1 March and is still true (jetzt) → seit + Dativ."
+    },
+    {
+     "q": "Lücke 32",
+     "a": 5,
+     "w": "bleibt … geschlossen = stays closed."
+    },
+    {
+     "q": "Lücke 33",
+     "a": 9,
+     "w": "Two choices: by phone or online."
+    },
+    {
+     "q": "Lücke 34",
+     "a": 0,
+     "w": "absagen is separable: sagen Sie ihn … ab = cancel."
+    },
+    {
+     "q": "Lücke 35",
+     "a": 12,
+     "w": "which medicines → welche + plural noun."
+    },
+    {
+     "q": "Lücke 36",
+     "a": 7,
+     "w": "sprechen mit + Dativ: mit dem Arzt."
+    },
+    {
+     "q": "Lücke 37",
+     "a": 2,
+     "w": "call, then you can collect it. The verb können follows directly."
+    },
+    {
+     "q": "Lücke 38",
+     "a": 11,
+     "w": "bitten um + Akkusativ: um Verständnis."
+    },
+    {
+     "q": "Lücke 39",
+     "a": 13,
+     "w": "A condition: if you need a doctor."
+    },
+    {
+     "q": "Lücke 40",
+     "a": 6,
+     "w": "im Notfall is a fixed phrase."
     }
    ]
   }

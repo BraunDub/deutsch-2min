@@ -281,7 +281,8 @@ function home() {
       <button class="tile" data-go="exam"><b>🎯 telc B1</b><span>Lesen, Sprachbausteine, Hören, Brief, Sprechen im Prüfungsformat</span></button>
       <button class="tile" data-go="lid"><b>Leben in Deutschland</b><span>Lektionen + Fragen · ${lidDone}/${lidAll.length} beantwortet</span></button>
       <button class="tile" data-go="fehler"><b>✍️ Meine Fehler</b><span>${(DATA.grammar.fehler || []).length} Sätze aus deinen Briefen · ${fehlerWeak()} noch schwach</span></button>
-      <button class="tile" data-go="wortbank"><b>🧩 Wortbank</b><span>damit, daran, denn, ob … für Sprachbausteine 2</span></button>
+      <button class="tile" data-go="gaps"><b>📄 Lückentexte</b><span>Ganze Texte, eine Wortliste für alle Lücken · ${Object.keys(S.gaps || {}).length}/${gapTexts('sb2').length + gapTexts('sb2m').length} gemacht</span></button>
+      <button class="tile" data-go="wortbank"><b>🧩 Wortbank</b><span>Einzelne Sätze: damit, daran, denn, ob … für Sprachbausteine 2</span></button>
       <button class="tile" data-go="daword"><b>🔗 damit, dafür, darauf</b><span>${(DATA.grammar.daword || []).length} Sätze: welches da-Wort passt?</span></button>
       <button class="tile" data-go="schreib"><b>✏️ Mini-Schreiben</b><span>5 kurze Sätze zu einem Muster${sdWeakCount() ? ` · ${sdWeakCount()} noch schwach` : ''}</span></button>
       <button class="tile" data-go="grammar"><b>Grammatik-Training</b><span>Ein Thema, so lange du willst</span></button>
@@ -301,6 +302,7 @@ const tile = (k, title, sub) => `<button class="tile" data-start="${k}"><b>${esc
 
 function startSession(kind) {
   if (kind.startsWith('test:')) return startTest(kind.slice(5));
+  if (kind === 'gaps' || kind.startsWith('gaps:')) return startGapText(kind.slice(5));
   if (kind.startsWith('telc:')) return startQueue(kind, telcModule(kind.slice(5)), {});
   const q = kind === 'mix' ? buildMix() : buildSection(kind);
   if (kind === 'mix') q.filter(x => SKILLS.includes(x.t)).forEach(x => { if (x.i !== undefined && x.t !== 'telc') markSeen(x.t, x.i); (S.seen._skills ||= {})[x.t] = (S.seen._skills[x.t] || 0) + 1; save(); });
@@ -905,7 +907,7 @@ function countdownRow() {
 /* --- B1-Prüfung: telc Deutsch B1, the exam Braun is booked for --- */
 const EXAM = [
   { k: 'telc:lesen', t: 'Leseverstehen', time: '90 Min. (mit Sprachbausteinen) · 75 Punkte', parts: ['Teil 1: 5 kurze Texte, 10 Überschriften zuordnen', 'Teil 2: ein längerer Zeitungstext, 5 × a/b/c', 'Teil 3: 10 Situationen, 12 Anzeigen zuordnen (x = keine passt)'] },
-  { k: 'telc:sb', t: 'Sprachbausteine', time: '30 Punkte', parts: ['Teil 1: Brief mit 10 Lücken, je a/b/c', 'Teil 2: Text mit 10 Lücken, 15 Wörter zur Auswahl'], more: '<button class="btn ghost" data-go="wortbank" style="margin-top:8px;padding:12px">🧩 Wortbank: einzelne Sätze</button><button class="btn ghost" data-start="telc:sb2m" style="margin-top:8px;padding:12px">🧩 Wortbank: 2 Mini-Texte</button>' },
+  { k: 'telc:sb', t: 'Sprachbausteine', time: '30 Punkte', parts: ['Teil 1: Brief mit 10 Lücken, je a/b/c', 'Teil 2: Text mit 10 Lücken, 15 Wörter zur Auswahl'], more: '<button class="btn ghost" data-go="wortbank" style="margin-top:8px;padding:12px">🧩 Wortbank: einzelne Sätze</button><button class="btn ghost" data-go="gaps" style="margin-top:8px;padding:12px">📄 Lückentexte (Teil 2)</button>' },
   { k: 'telc:hoeren', t: 'Hörverstehen', time: 'ca. 30 Min. · 75 Punkte', parts: ['Teil 1: 5 kurze Aussagen, richtig/falsch, nur einmal hören', 'Teil 2: ein Interview, 10 × richtig/falsch, zweimal', 'Teil 3: 5 Ansagen und Nachrichten, richtig/falsch, zweimal'] },
   { k: 'test:tb', t: 'Schriftlicher Ausdruck', time: '30 Min. · 45 Punkte', parts: ['Ein Brief oder eine E-Mail mit 4 Leitpunkten, mindestens ca. 100 Wörter', 'Punkte: Leitpunkte 15, Aufbau 10, Wortschatz 10, Grammatik 10'] },
   { k: 'test:ts', t: 'Mündliche Prüfung', time: 'ca. 15 Min. zu zweit + 20 Min. Vorbereitung · 75 Punkte', parts: ['Teil 1: Kontaktaufnahme (sich kennenlernen)', 'Teil 2: Gespräch über ein Thema (kurzer Text, Meinung, Erfahrung)', 'Teil 3: gemeinsam etwas planen'] }
@@ -949,6 +951,7 @@ function telcPart(k) {
 function telcModule(m) { return TELC_MODS[m].ks.map(telcPart).filter(Boolean); }
 const nl2p = s => String(s).split('\n').map(l => `<p style="margin:4px 0">${l}</p>`).join(''); // trusted app text, may hold <b>
 function vTelc(c) {
+  if (c.k.startsWith('sb2')) return vGapText(c);
   const plays = {};
   const items = c.clips ? c.clips.flatMap(cl => cl.items) : c.items;
   let n = c.n0 - 1;
@@ -966,7 +969,6 @@ function vTelc(c) {
         <details class="ttr" style="display:none;background:var(--card2)"><summary class="small">Transkript</summary>${cl.lines.map(l => `<p class="small"><b>${esc(l.sp)}:</b> ${esc(l.t)}</p>`).join('')}</details></div>`).join('')
     : `${c.text ? `<div style="font-size:16px;background:var(--card2);padding:12px 14px;border-radius:14px;margin-top:10px">${nl2p(c.text)}</div>` : ''}
        ${c.opts && !c.text ? `<div style="font-size:15px;background:var(--card2);padding:12px 14px;border-radius:14px;margin-top:10px">${c.opts.map(o => `<p style="margin:3px 0">${esc(o)}</p>`).join('')}</div>` : ''}
-       ${c.opts && c.text && c.k.startsWith('sb2') ? `<p class="small muted" style="margin-top:10px">${c.opts.map(esc).join(' · ')}</p>` : ''}
        ${items.map(itemHtml).join('')}`;
   $app.innerHTML = frame(`<div class="body" style="justify-content:flex-start">
     <p class="small muted">${esc(c.intro)} ${c.plays ? `In der Prüfung hörst du jeden Text <b>${c.plays === 1 ? 'nur einmal' : 'zweimal'}</b>.` : ''}</p>
@@ -985,7 +987,6 @@ function vTelc(c) {
       const right = v !== undefined && v !== '' && +v === it.a; if (right) ok++;
       const ans = it.o ? (it.o.length > 2 ? 'abc'[it.a] + ') ' : '') + it.o[it.a] : c.opts[it.a];
       el.querySelector('.tfb').innerHTML = right ? '<span style="color:var(--good)">✓ richtig</span>' : `<span style="color:var(--bad)">✗ Lösung: ${esc(ans)}</span>`;
-      if (it.w) el.querySelector('.tfb').innerHTML += `<br><span class="muted">${esc(it.w)}</span>`;
       if (session.test && !right) session.missed.push(`${c.mod}, Nr. ${el.dataset.n}: ${it.q.length > 90 ? it.q.slice(0, 90) + ' …' : it.q} → ${ans}`);
       el.querySelectorAll('input,select').forEach(x => x.disabled = true);
     });
@@ -1144,7 +1145,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-start]'); if (s) return startSession(s.dataset.start);
   const g = e.target.closest('[data-go]'); if (!g) return;
   clearInterval(window._tick);
-  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler'), wortbank: () => drill('wortbank'), daword: () => drill('daword'), schreib: schreibHome, words: wordsView })[g.dataset.go]();
+  ({ home, settings: settingsView, import: importView, progress: progressView, grammar: grammarHome, lid: lidHome, exam: examView, tests: testsView, fehler: () => drill('fehler'), gaps: gapsHome, wortbank: () => drill('wortbank'), daword: () => drill('daword'), schreib: schreibHome, words: wordsView })[g.dataset.go]();
 });
 
 async function boot() {

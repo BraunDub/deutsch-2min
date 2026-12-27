@@ -124,3 +124,13 @@ a{color:var(--accent)}
 .wd-body>.speak{position:absolute;right:0;top:4px}
 .wd-body>.speak+*{padding-right:40px;margin-top:0;min-height:30px}
 .wd-senses{margin:0 0 8px;padding-left:22px}
+/* Lückentexte */
+.gaptext{font-size:16px;line-height:2;background:var(--card2);padding:12px 14px;border-radius:14px;margin-top:10px}
+.tgap{display:inline-block;padding:0 10px;min-width:58px;line-height:1.6;border-radius:8px;border:1px dashed var(--muted,#8a8aa8);background:var(--card);font-size:15px;text-align:center}
+.tgap.full{border-style:solid;font-weight:600}.tgap.on{border:2px solid #7c83ff}
+.tgap.right{border-color:var(--good)}.tgap.wrong{border-color:var(--bad)}
+.tgap small{opacity:.6;font-weight:400}.tgap s{opacity:.6;font-weight:400}
+.gapbank{position:sticky;bottom:0;background:var(--card);padding:8px 0 12px;margin-top:8px;border-top:1px solid var(--line)}
+.gapbank .chip{padding:7px 10px;font-size:14px;margin:5px 5px 0 0}
+.gapwhy{list-style:none;padding:0;margin:12px 0 0}.gapwhy li{padding:8px 0;border-top:1px solid var(--line)}
+.gapwhy .ok b{color:var(--good)}.gapwhy .no b{color:var(--bad)}
