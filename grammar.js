@@ -183,7 +183,7 @@ const WORTBANK_RULE = `<p><b>1. Look at the verb after the gap.</b></p><div clas
   <p class="small">Exception: with <i>anfangen mit</i> and <i>einverstanden mit</i>, damit is a da-word too (= with it).</p>
   <p><b>3. ob, dass or falls?</b> <b>ob</b> = whether · <b>dass</b> = that (Es ist möglich, <b>dass</b> …) · <b>falls / wenn</b> = if, in case</p>
   <p><b>4. bei or mit?</b> <b>bei</b> + situation (bei Fragen, bei Regen) · <b>mit</b> + person or tool (mit Ihnen, mit Karte)</p>
-  <button class="btn" data-start="telc:sb2m" style="margin-top:8px;padding:10px">Mini-Texte mit Wortbank üben</button>`;
+  <button class="btn" data-go="gaps" style="margin-top:8px;padding:10px">📄 Ganze Lückentexte üben</button>`;
 TOPICS.splice(1, 0, {
   id: 'wortbank', lv: 'B1', title: 'Wortbank (Sprachbausteine 2)', sub: 'damit oder daran? denn oder weil? ob oder falls?',
   rule: WORTBANK_RULE,
